@@ -1,0 +1,54 @@
+# ============================================================
+# AgNbO3 - cubic perovskite - SCF
+# Initial calculation for plane-wave convergence
+# Space group: Pm-3m
+# ============================================================
+
+# ---------- General ----------
+acell  3*3.96 Angstrom
+rprim
+  1.0  0.0  0.0
+  0.0  1.0  0.0
+  0.0  0.0  1.0
+
+# ---------- Atomic structure ----------
+natom  5
+ntypat 3
+
+znucl  47  41  8
+
+# Ag = 1, Nb = 2, O = 3
+typat  1  2  3  3  3
+
+xred
+  0.0  0.0  0.0
+  0.5  0.5  0.5
+  0.5  0.5  0.0
+  0.5  0.0  0.5
+  0.0  0.5  0.5
+
+# ---------- Pseudopotentials ----------
+pp_dirpath "/packages/pseudos/NC/PBEsol_SR_standard"
+pseudos "Ag.psp8, Nb.psp8, O.psp8"
+
+# ---------- Plane-wave basis ----------
+ecut 30
+
+# ---------- Brillouin-zone sampling ----------
+kptopt  1
+ngkpt   6 6 6
+nshiftk 1
+shiftk  0.0 0.0 0.0
+
+# ---------- Electronic structure ----------
+occopt  1
+iscf    7
+nstep   100
+
+# ---------- SCF convergence ----------
+tolvrs  1.0d-10
+
+# ---------- Output ----------
+prtden  1
+prtwf   1
+prtgeo  1
