@@ -1,0 +1,1105 @@
+  ABINIT 10.0.0.3
+  
+-instrng: 54 lines of input have been read from file ag_scfcv.abi
+
+
+.Version 10.0.0.3 of ABINIT, released May 2025.
+.(MPI version, prepared for a x86_64_linux_gnu11.4 computer) 
+
+.Copyright (C) 1998-2025 ABINIT group . 
+ ABINIT comes with ABSOLUTELY NO WARRANTY.
+ It is free software, and you are welcome to redistribute it
+ under certain conditions (GNU General Public License,
+ see ~abinit/COPYING or http://www.gnu.org/copyleft/gpl.txt).
+
+ ABINIT is a project of the Universite Catholique de Louvain,
+ Corning Inc. and other collaborators, see ~abinit/doc/developers/contributors.txt .
+ Please read https://docs.abinit.org/theory/acknowledgments for suggested
+ acknowledgments of the ABINIT effort.
+ For more information, see https://www.abinit.org .
+
+.Starting date : Fri 20 Nov 2026.
+- ( at 18h19 )
+  
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+ === Build Information === 
+  Version       : 10.0.0.3
+  Build target  : x86_64_linux_gnu11.4
+  Build date    : 20250523
+
+ === Compiler Suite === 
+  C compiler       : gnu11.4
+  C++ compiler     : gnu11.4
+  Fortran compiler : gnu11.4
+  CFLAGS           : -g -O2  -O3 -march=x86-64-v3
+  CXXFLAGS         : -g -O2  -O2 -march=x86-64-v3
+  FCFLAGS          : -g -ffree-line-length-none -fallow-argument-mismatch -fopenmp  -ffr ...
+  FC_LDFLAGS       : 
+
+ === Optimizations === 
+  Debug level        : basic
+  Optimization level : safe
+  Architecture       : unknown_unknown
+
+ === Multicore === 
+  Parallel build : yes
+  Parallel I/O   : yes
+  openMP support : yes
+  GPU support    : 
+
+ === Connectors / Fallbacks === 
+  LINALG flavor  : auto
+  FFT flavor     : fftw3
+  HDF5           : yes
+  NetCDF         : yes
+  NetCDF Fortran : yes
+  LibXC          : yes
+  Wannier90      : no
+
+ === Experimental features === 
+  Exports             : @enable_exports@
+  GW double-precision : 
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Default optimizations:
+   -O2
+
+
+ Optimizations for 43_ptgroups:
+   -O0
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ CPP options activated during the build:
+
+                    CC_GNU                   CXX_GNU                    FC_GNU
+ 
+ HAVE_FC_ALLOCATABLE_DT...             HAVE_FC_ASYNC         HAVE_FC_BACKTRACE
+ 
+  HAVE_FC_COMMAND_ARGUMENT      HAVE_FC_COMMAND_LINE        HAVE_FC_CONTIGUOUS
+ 
+           HAVE_FC_CPUTIME              HAVE_FC_EXIT             HAVE_FC_FLUSH
+ 
+             HAVE_FC_GAMMA            HAVE_FC_GETENV   HAVE_FC_IEEE_ARITHMETIC
+ 
+   HAVE_FC_IEEE_EXCEPTIONS          HAVE_FC_INT_QUAD             HAVE_FC_IOMSG
+ 
+     HAVE_FC_ISO_C_BINDING  HAVE_FC_ISO_FORTRAN_2008        HAVE_FC_LONG_LINES
+ 
+        HAVE_FC_MOVE_ALLOC  HAVE_FC_ON_THE_FLY_SHAPE           HAVE_FC_PRIVATE
+ 
+         HAVE_FC_PROTECTED           HAVE_FC_SHIFTLR         HAVE_FC_STREAM_IO
+ 
+            HAVE_FC_SYSTEM                HAVE_FFTW3        HAVE_FFTW3_THREADS
+ 
+          HAVE_FORTRAN2003                 HAVE_HDF5             HAVE_HDF5_MPI
+ 
+        HAVE_LIBPAW_ABINIT      HAVE_LIBTETRA_ABINIT                HAVE_LIBXC
+ 
+         HAVE_LINALG_AXPBY        HAVE_LINALG_GEMM3M HAVE_LINALG_OPENBLAS_T...
+ 
+     HAVE_LINALG_SCALAPACK                  HAVE_MPI                 HAVE_MPI2
+ 
+         HAVE_MPI2_INPLACE       HAVE_MPI_IALLGATHER       HAVE_MPI_IALLREDUCE
+ 
+        HAVE_MPI_IALLTOALL       HAVE_MPI_IALLTOALLV           HAVE_MPI_IBCAST
+ 
+         HAVE_MPI_IGATHERV        HAVE_MPI_INTEGER16               HAVE_MPI_IO
+ 
+ HAVE_MPI_TYPE_CREATE_S...               HAVE_NETCDF       HAVE_NETCDF_FORTRAN
+ 
+                HAVE_NUMPY         HAVE_OMP_COLLAPSE               HAVE_OPENMP
+ 
+             HAVE_OS_LINUX         HAVE_TIMER_ABINIT                  HAVE_XML
+ 
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+- input  file    -> ag_scfcv.abi
+- output file    -> ag_scfcv.abo
+- root for input  files -> ag_scfcvi
+- root for output files -> ag_scfcvo
+
+ abinit : after writing the name of files
+-instrng: 54 lines of input have been read from file ag_scfcv.abi
+
+ For atom type 1, psp file is /packages/pseudos/NC/PBEsol_SR_standard/Ag.psp8
+ For atom type 2, psp file is /packages/pseudos/NC/PBEsol_SR_standard/Nb.psp8
+ For atom type 3, psp file is /packages/pseudos/NC/PBEsol_SR_standard/O.psp8
+  read the values zionpsp= 19.0 , pspcod=   8 , lmax=   2
+  read the values zionpsp= 13.0 , pspcod=   8 , lmax=   2
+  read the values zionpsp=  6.0 , pspcod=   8 , lmax=   2
+
+ inpspheads: deduce mpsang = 3, n1xccc = 2501.
+
+======================================================= 
+ invars1m : enter jdtset= 0
+  xred   is defined in input file
+ ingeo: takes atomic coordinates from input array xred
+
+--- !COMMENT
+src_file: m_symfind.F90
+src_line: 831
+message: |
+    The tolerance on symmetries =   1.000E-05 is bigger than 1.0e-8.
+    In order to avoid spurious effects, the atomic coordinates have been
+    symmetrized before storing them in the dataset internal variable.
+    So, do not be surprised by the fact that your input variables (xcart, xred, ...)
+    do not correspond exactly to the ones echoed by ABINIT, the latter being used to do the calculations.
+    This is not a problem per se.
+    Still, in order to avoid this symmetrization (e.g. for specific debugging/development), decrease tolsym to 1.0e-8 or lower,
+    or (much preferred) use input primitive vectors that are accurate to better than 1.0e-8.
+    This message will only be printed once, even if there are other datasets where tolsym is bigger than 1.0e-8.
+...
+
+
+ symlatt: the Bravais lattice is cP (primitive cubic)
+ symspgr: spgroup= 221  Pm -3 m   (=Oh^1)
+ symspgr: optical characteristics = isotropic
+ invars2: take the default value of fband=  1.25000000E-01
+ Perdew, Burke & Ernzerhof SOL
+ J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke, Phys. Rev. Lett. 100, 136406 (2008)
+ Perdew, Burke & Ernzerhof SOL
+ J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke, Phys. Rev. Lett. 100, 136406 (2008)
+
+ For input ecut=  5.000000E+00 best grid ngfft=      16      16      16
+       max ecut=  5.639773E+00
+
+ ==== FFT mesh ====
+  FFT mesh divisions ........................    16   16   16
+  Augmented FFT divisions ...................    17   17   16
+  FFT algorithm .............................   312
+  FFT cache size ............................    16
+ getmpw: optimal value of mpw= 232
+ Symmetries : space group Pm -3 m (#221); Bravais cP (primitive cubic)
+
+ getdim_nloc: deduce lmnmax  =  18, lnmax  =   6,
+                      lmnmaxso=  18, lnmaxso=   6.
+memory: analysis of memory needs
+================================================================================
+ Values of the parameters that define the memory need of the present run
+     intxc =       0    ionmov =       0      iscf =       7    lmnmax =       6
+     lnmax =       6     mgfft =      16  mpssoang =       3    mqgrid =    3001
+     natom =       5  nloc_mem =       1    nspden =       1   nspinor =       1
+    nsppol =       1      nsym =      48    n1xccc =    2501    ntypat =       3
+    occopt =       1   xclevel =       2
+-    mband =          26        mffmem =           1         mkmem =          20
+       mpw =         232          nfft =        4096          nkpt =          20
+================================================================================
+P This job should need less than                       5.006 Mbytes of memory.
+  Rough estimation (10% accuracy) of disk space for files :
+_ WF disk file :      1.843 Mbytes ; DEN or POT disk file :      0.033 Mbytes.
+================================================================================
+
+ Biggest array : cg(disk), with      1.8428 MBytes.
+ memana : allocated an array of      1.843 Mbytes, for testing purposes.
+ memana: allocated       5.006Mbytes, for testing purposes. 
+ The job will continue.
+--------------------------------------------------------------------------------
+------------- Echo of variables that govern the present computation ------------
+--------------------------------------------------------------------------------
+-
+- outvars: echo of selected default values
+-   iomode0 =  0 , fftalg0 =312 , wfoptalg0 =  0
+-
+- outvars: echo of global parameters not present in the input file
+-  max_nthreads =    1
+-
+ -outvars: echo values of preprocessed input variables --------
+ 
+ These variables are accessible in NetCDF format (ag_scfcvo_OUT.nc)
+
+            acell      7.4833154862E+00  7.4833154862E+00  7.4833154862E+00 Bohr
+              amu      1.07868200E+02  9.29063800E+01  1.59994000E+01
+             ecut      5.00000000E+00 Hartree
+-          fftalg         312
+           istwfk        2    0    0    3    0    0    0    0    0    7
+                         0    0    0    0    0    0    0    0    0    9
+              ixc     -116133
+              kpt      0.00000000E+00  0.00000000E+00  0.00000000E+00
+                       1.66666667E-01  0.00000000E+00  0.00000000E+00
+                       3.33333333E-01  0.00000000E+00  0.00000000E+00
+                       5.00000000E-01  0.00000000E+00  0.00000000E+00
+                       1.66666667E-01  1.66666667E-01  0.00000000E+00
+                       3.33333333E-01  1.66666667E-01  0.00000000E+00
+                       5.00000000E-01  1.66666667E-01  0.00000000E+00
+                       3.33333333E-01  3.33333333E-01  0.00000000E+00
+                       5.00000000E-01  3.33333333E-01  0.00000000E+00
+                       5.00000000E-01  5.00000000E-01  0.00000000E+00
+                       1.66666667E-01  1.66666667E-01  1.66666667E-01
+                       3.33333333E-01  1.66666667E-01  1.66666667E-01
+                       5.00000000E-01  1.66666667E-01  1.66666667E-01
+                       3.33333333E-01  3.33333333E-01  1.66666667E-01
+                       5.00000000E-01  3.33333333E-01  1.66666667E-01
+                       5.00000000E-01  5.00000000E-01  1.66666667E-01
+                       3.33333333E-01  3.33333333E-01  3.33333333E-01
+                       5.00000000E-01  3.33333333E-01  3.33333333E-01
+                       5.00000000E-01  5.00000000E-01  3.33333333E-01
+                       5.00000000E-01  5.00000000E-01  5.00000000E-01
+         kptrlatt        6    0    0      0    6    0      0    0    6
+          kptrlen      4.48998929E+01
+P           mkmem          20
+            natom           5
+            nband          26
+            ngfft          16      16      16
+             nkpt          20
+            nstep         100
+             nsym          48
+           ntypat           3
+              occ      2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  0.000000
+           prtgeo           1
+          spgroup         221
+           symrel      1  0  0   0  1  0   0  0  1      -1  0  0   0 -1  0   0  0 -1
+                      -1  0  0   0  1  0   0  0 -1       1  0  0   0 -1  0   0  0  1
+                      -1  0  0   0 -1  0   0  0  1       1  0  0   0  1  0   0  0 -1
+                       1  0  0   0 -1  0   0  0 -1      -1  0  0   0  1  0   0  0  1
+                       0  1  0   1  0  0   0  0  1       0 -1  0  -1  0  0   0  0 -1
+                       0 -1  0   1  0  0   0  0 -1       0  1  0  -1  0  0   0  0  1
+                       0 -1  0  -1  0  0   0  0  1       0  1  0   1  0  0   0  0 -1
+                       0  1  0  -1  0  0   0  0 -1       0 -1  0   1  0  0   0  0  1
+                       0  0  1   1  0  0   0  1  0       0  0 -1  -1  0  0   0 -1  0
+                       0  0 -1   1  0  0   0 -1  0       0  0  1  -1  0  0   0  1  0
+                       0  0 -1  -1  0  0   0  1  0       0  0  1   1  0  0   0 -1  0
+                       0  0  1  -1  0  0   0 -1  0       0  0 -1   1  0  0   0  1  0
+                       1  0  0   0  0  1   0  1  0      -1  0  0   0  0 -1   0 -1  0
+                      -1  0  0   0  0  1   0 -1  0       1  0  0   0  0 -1   0  1  0
+                      -1  0  0   0  0 -1   0  1  0       1  0  0   0  0  1   0 -1  0
+                       1  0  0   0  0 -1   0 -1  0      -1  0  0   0  0  1   0  1  0
+                       0  1  0   0  0  1   1  0  0       0 -1  0   0  0 -1  -1  0  0
+                       0 -1  0   0  0  1  -1  0  0       0  1  0   0  0 -1   1  0  0
+                       0 -1  0   0  0 -1   1  0  0       0  1  0   0  0  1  -1  0  0
+                       0  1  0   0  0 -1  -1  0  0       0 -1  0   0  0  1   1  0  0
+                       0  0  1   0  1  0   1  0  0       0  0 -1   0 -1  0  -1  0  0
+                       0  0 -1   0  1  0  -1  0  0       0  0  1   0 -1  0   1  0  0
+                       0  0 -1   0 -1  0   1  0  0       0  0  1   0  1  0  -1  0  0
+                       0  0  1   0 -1  0  -1  0  0       0  0 -1   0  1  0   1  0  0
+           tolvrs      1.00000000E-10
+            typat      1  2  3  3  3
+              wtk        0.00463    0.02778    0.02778    0.01389    0.05556    0.11111
+                         0.05556    0.05556    0.05556    0.01389    0.03704    0.11111
+                         0.05556    0.11111    0.11111    0.02778    0.03704    0.05556
+                         0.02778    0.00463
+           xangst      0.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+                       1.9800000000E+00  1.9800000000E+00  1.9800000000E+00
+                       1.9800000000E+00  1.9800000000E+00  0.0000000000E+00
+                       1.9800000000E+00  0.0000000000E+00  1.9800000000E+00
+                       0.0000000000E+00  1.9800000000E+00  1.9800000000E+00
+            xcart      0.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+                       3.7416577431E+00  3.7416577431E+00  3.7416577431E+00
+                       3.7416577431E+00  3.7416577431E+00  0.0000000000E+00
+                       3.7416577431E+00  0.0000000000E+00  3.7416577431E+00
+                       0.0000000000E+00  3.7416577431E+00  3.7416577431E+00
+             xred      0.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+                       5.0000000000E-01  5.0000000000E-01  5.0000000000E-01
+                       5.0000000000E-01  5.0000000000E-01  0.0000000000E+00
+                       5.0000000000E-01  0.0000000000E+00  5.0000000000E-01
+                       0.0000000000E+00  5.0000000000E-01  5.0000000000E-01
+            znucl       47.00000   41.00000    8.00000
+
+================================================================================
+
+ chkinp: Checking input parameters for consistency.
+ Perdew, Burke & Ernzerhof SOL
+ J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke, Phys. Rev. Lett. 100, 136406 (2008)
+ Perdew, Burke & Ernzerhof SOL
+ J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke, Phys. Rev. Lett. 100, 136406 (2008)
+
+ DATA TYPE INFORMATION: 
+ REAL:      Data type name: REAL(DP) 
+            Kind value:      8
+            Precision:      15
+            Smallest nonnegligible quantity relative to 1:  0.22204460E-015
+            Smallest positive number:                       0.22250739E-307
+            Largest representable number:                   0.17976931E+309
+ INTEGER:   Data type name: INTEGER(default) 
+            Kind value: 4
+            Bit size:   32
+            Largest representable number: 2147483647
+ LOGICAL:   Data type name: LOGICAL 
+            Kind value: 4
+ CHARACTER: Data type name: CHARACTER             Kind value: 1
+
+  ==== OpenMP parallelism is ON ====
+- Max_threads:       1
+- Num_threads:       1
+- Num_procs:         48
+- Dynamic:           F
+ 
+  ==== Using MPI-2 specifications ==== 
+  MPI-IO support is ON
+  xmpi_tag_ub ................   2147483647
+  xmpi_bsize_ch ..............            1
+  xmpi_bsize_int .............            4
+  xmpi_bsize_sp ..............            4
+  xmpi_bsize_dp ..............            8
+  xmpi_bsize_spc .............            8
+  xmpi_bsize_dpc .............           16
+  xmpio_bsize_frm ............            4
+  xmpi_address_kind ..........            8
+  xmpi_offset_kind ...........            8
+  MPI_WTICK ..................    1.0000000000000001E-009
+
+================================================================================
+== DATASET  1 ==================================================================
+-   mpi_nproc: 1, omp_nthreads: 1 (-1 if OMP is not activated)
+
+
+--- !COMMENT
+src_file: m_xgScalapack.F90
+src_line: 241
+message: |
+    xgScalapack in auto mode
+...
+
+
+ getdim_nloc: deduce lmnmax  =  18, lnmax  =   6,
+                      lmnmaxso=  18, lnmaxso=   6.
+ Perdew, Burke & Ernzerhof SOL
+ J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke, Phys. Rev. Lett. 100, 136406 (2008)
+ Perdew, Burke & Ernzerhof SOL
+ J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke, Phys. Rev. Lett. 100, 136406 (2008)
+
+ Unit cell volume ucvol=  4.1906575E+02 bohr^3
+ Angles (23,13,12)=  9.00000000E+01  9.00000000E+01  9.00000000E+01 degrees
+
+ getcut: wavevector=  0.0000  0.0000  0.0000  ngfft=  16  16  16
+         ecut(hartree)=      5.000   => boxcut(ratio)=   2.12410
+- pspini: atom type   1  psp file is /packages/pseudos/NC/PBEsol_SR_standard/Ag.psp8
+- pspatm: opening atomic psp file    /packages/pseudos/NC/PBEsol_SR_standard/Ag.psp8
+- Ag    ONCVPSP-3.3.0  r_core=   1.41384   1.46535   1.61207
+- 47.00000  19.00000    180112                znucl, zion, pspdat
+    8 -116133    2    4       600   0.00000   pspcod,pspxc,lmax,lloc,mmax,r2well
+    5.99000000000000    7.00000000000000    0.00000000000000   rchrg,fchrg,qchrg
+     nproj     2     2     2
+     extension_switch     1
+  valence charge (before rescaling) integrates to:    18.965719459533858     
+  pspatm : epsatm=   27.64581383
+         --- l  ekb(1:nproj) -->
+             0    9.559407   -0.398585
+             1    3.418858   -0.136622
+             2   -1.644397   -0.401551
+ pspatm: atomic psp has been read  and splines computed
+
+- pspini: atom type   2  psp file is /packages/pseudos/NC/PBEsol_SR_standard/Nb.psp8
+- pspatm: opening atomic psp file    /packages/pseudos/NC/PBEsol_SR_standard/Nb.psp8
+- Nb    ONCVPSP-3.3.0  r_core=   1.50879   1.40458   1.40458
+- 41.00000  13.00000    180112                znucl, zion, pspdat
+    8 -116133    2    4       600   0.00000   pspcod,pspxc,lmax,lloc,mmax,r2well
+    5.99000000000000    5.00000000000000    0.00000000000000   rchrg,fchrg,qchrg
+     nproj     2     2     2
+     extension_switch     1
+  valence charge (before rescaling) integrates to:    12.888176262818170     
+  pspatm : epsatm=   15.66753381
+         --- l  ekb(1:nproj) -->
+             0   12.953547    1.345168
+             1    7.772306    0.779703
+             2    3.518917    1.091480
+ pspatm: atomic psp has been read  and splines computed
+
+- pspini: atom type   3  psp file is /packages/pseudos/NC/PBEsol_SR_standard/O.psp8
+- pspatm: opening atomic psp file    /packages/pseudos/NC/PBEsol_SR_standard/O.psp8
+- O     ONCVPSP-3.3.0  r_core=   1.35509   1.45563   1.26150
+-  8.00000   6.00000    180112                znucl, zion, pspdat
+    8 -116133    2    4       600   0.00000   pspcod,pspxc,lmax,lloc,mmax,r2well
+    5.99000000000000    4.00000000000000    0.00000000000000   rchrg,fchrg,qchrg
+     nproj     2     2     1
+     extension_switch     1
+  valence charge (before rescaling) integrates to:    5.9990494529924749     
+  pspatm : epsatm=    6.22910522
+         --- l  ekb(1:nproj) -->
+             0    6.050032    0.820363
+             1   -4.739617   -1.153841
+             2   -1.335834
+ pspatm: atomic psp has been read  and splines computed
+
+   3.10003316E+03                                ecore*ucvol(ha*bohr**3)
+ ==== Info on pseudopotentials ====
+  Norm-conserving pseudopotentials
+  Number of pseudopotentials ..    3
+  Number of types of atoms   ..    3
+  Scalar calculation (no spin-orbit term)
+  Nonlocal part applied using Legendre polynomials
+  Max number of non-local projectors over l and type   2
+  Highest angular momentum +1 .......   3
+  Max number of (l,n)   components ..   6
+  Max number of (l,m,n) components ..   6
+
+ Pseudo-Core Charge Info: 
+   Number of radial points for pseudo-core charge .. 2501
+   XC core-correction treatment (optnlxccc) ........    1
+   Radius for pseudo-core charge for each type ..... 
+
+  - Atom type    1 has pseudo-core radius ..       5.9900
+  - Atom type    2 has pseudo-core radius ..       5.9900
+  - Atom type    3 has pseudo-core radius ..       5.9900
+
+ Info on the Q-grid used for form factors in spline form: 
+   Number of q-points for radial functions ffspl ..   3001
+   Number of q-points for vlspl ...................   3001
+   vloc is computed in Reciprocal Space
+   model core charge treated in real-space
+
+  XC functional for type 1 is -116133
+  Pseudo valence available: yes
+  XC functional for type 2 is -116133
+  Pseudo valence available: yes
+  XC functional for type 3 is -116133
+  Pseudo valence available: yes
+
+ symatm: atom number 1 is reached starting at atom
+   1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+   1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1  1
+ symatm: atom number 2 is reached starting at atom
+   2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2
+   2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2
+ symatm: atom number 3 is reached starting at atom
+   3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  5  5  5  5  5  5  5  5
+   4  4  4  4  4  4  4  4  4  4  4  4  4  4  4  4  5  5  5  5  5  5  5  5
+ symatm: atom number 4 is reached starting at atom
+   4  4  4  4  4  4  4  4  5  5  5  5  5  5  5  5  3  3  3  3  3  3  3  3
+   3  3  3  3  3  3  3  3  5  5  5  5  5  5  5  5  4  4  4  4  4  4  4  4
+ symatm: atom number 5 is reached starting at atom
+   5  5  5  5  5  5  5  5  4  4  4  4  4  4  4  4  4  4  4  4  4  4  4  4
+   5  5  5  5  5  5  5  5  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3  3
+ wfconv:    26 bands initialized randomly with npw=   126, for ikpt=     1
+ wfconv:    26 bands initialized randomly with npw=   227, for ikpt=     2
+ wfconv:    26 bands initialized randomly with npw=   220, for ikpt=     3
+ wfconv:    26 bands initialized randomly with npw=   108, for ikpt=     4
+ wfconv:    26 bands initialized randomly with npw=   225, for ikpt=     5
+ wfconv:    26 bands initialized randomly with npw=   224, for ikpt=     6
+ wfconv:    26 bands initialized randomly with npw=   220, for ikpt=     7
+ wfconv:    26 bands initialized randomly with npw=   223, for ikpt=     8
+ wfconv:    26 bands initialized randomly with npw=   224, for ikpt=     9
+ wfconv:    26 bands initialized randomly with npw=   114, for ikpt=    10
+ wfconv:    26 bands initialized randomly with npw=   227, for ikpt=    11
+ wfconv:    26 bands initialized randomly with npw=   226, for ikpt=    12
+ wfconv:    26 bands initialized randomly with npw=   220, for ikpt=    13
+ wfconv:    26 bands initialized randomly with npw=   222, for ikpt=    14
+ wfconv:    26 bands initialized randomly with npw=   228, for ikpt=    15
+ wfconv:    26 bands initialized randomly with npw=   224, for ikpt=    16
+ wfconv:    26 bands initialized randomly with npw=   223, for ikpt=    17
+ wfconv:    26 bands initialized randomly with npw=   232, for ikpt=    18
+ wfconv:    26 bands initialized randomly with npw=   224, for ikpt=    19
+ wfconv:    26 bands initialized randomly with npw=   104, for ikpt=    20
+_setup2: Arith. and geom. avg. npw (full set) are     224.486     224.454
+ initro: for itypat=  1, take pseudo charge density from pp file
+ initro: for itypat=  2, take pseudo charge density from pp file
+ initro: for itypat=  3, take pseudo charge density from pp file
+
+================================================================================
+
+ getcut: wavevector=  0.0000  0.0000  0.0000  ngfft=  16  16  16
+         ecut(hartree)=      5.000   => boxcut(ratio)=   2.12410
+
+ 1/G**2 cut-off applied in the following step : cutoff-mode = CRYSTAL
+
+ 1/G**2 cut-off applied in the following step : cutoff-mode = CRYSTAL
+
+ 1/G**2 cut-off applied in the following step : cutoff-mode = CRYSTAL
+
+--- !WARNING
+src_file: m_drivexc.F90
+src_line: 828
+message: |
+    Density went too small (lower than xc_denpos) at 155 points
+    and was set to xc_denpos =   1.00E-14. Lowest was  -0.53E-01.
+    This might be due to (1) too low boxcut or (2) too low ecut for
+     pseudopotential core charge, or (3) too low ecut for estimated initial density.
+     Possible workarounds : increase ecut, or define the input variable densty,
+     with a value larger than the guess for the decay length, or initialize your,
+     density with a preliminary LDA or GGA-PBE if you are using a more exotic xc functional.
+...
+
+
+ ITER STEP NUMBER     1
+ Max number of non-self-consistent loops: 2
+ Total charge density [el/Bohr^3]
+)     Maximum=    6.8944E-01  at reduced coord.    0.0000    0.0000    0.9375
+)     Minimum=    3.3394E-02  at reduced coord.    0.5000    0.1250    0.1250
+   Integrated=    5.0000E+01
+
+ 1/G**2 cut-off applied in the following step : cutoff-mode = CRYSTAL
+ ETOT  1  -235.74742741846    -2.357E+02 3.452E-02 2.869E+03
+ scprqt: <Vxc>= -5.1092815E-01 hartree
+
+ Simple mixing update:
+  residual square of the potential:    959.42313336914583
+{SCF_istep: 1 , Vnl|psi>: 5023 , wall_time: '  0.57 [s] '} <<< TIME
+
+ ITER STEP NUMBER     2
+ Max number of non-self-consistent loops: 2
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.5897E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.4625E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  2  -242.06474162173    -6.317E+00 4.027E-02 9.257E+02
+ scprqt: <Vxc>= -4.8086933E-01 hartree
+
+ Pulay update with  1 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.714      0.286
+{SCF_istep: 2 , Vnl|psi>: 5006 , wall_time: '  0.61 [s] '} <<< TIME
+
+ ITER STEP NUMBER     3
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.4094E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.1944E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  3  -243.48801116325    -1.423E+00 5.418E-02 9.400E+01
+ scprqt: <Vxc>= -4.7655855E-01 hartree
+
+ Pulay update with  2 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.36     -0.385      0.265E-01
+{SCF_istep: 3 , Vnl|psi>: 2432 , wall_time: '  0.27 [s] '} <<< TIME
+
+ ITER STEP NUMBER     4
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.2492E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.2933E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  4  -243.57132902221    -8.332E-02 7.794E-03 4.774E+01
+ scprqt: <Vxc>= -4.7995556E-01 hartree
+
+ Pulay update with  3 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.472      0.620     -0.907E-01 -0.751E-03
+{SCF_istep: 4 , Vnl|psi>: 2429 , wall_time: '  0.25 [s] '} <<< TIME
+
+ ITER STEP NUMBER     5
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.3148E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.2807E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  5  -243.71605437215    -1.447E-01 2.076E-03 1.187E+00
+ scprqt: <Vxc>= -4.7876165E-01 hartree
+
+ Pulay update with  4 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.637      0.289      0.567E-01  0.224E-01 -0.530E-02
+{SCF_istep: 5 , Vnl|psi>: 2407 , wall_time: '  0.28 [s] '} <<< TIME
+
+ ITER STEP NUMBER     6
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.3184E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.2748E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  6  -243.71731961283    -1.265E-03 1.279E-04 1.383E+00
+ scprqt: <Vxc>= -4.7834557E-01 hartree
+
+ Pulay update with  5 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.03     -0.112      0.111     -0.251E-01 -0.381E-02
+{SCF_istep: 6 , Vnl|psi>: 2422 , wall_time: '  0.31 [s] '} <<< TIME
+
+ ITER STEP NUMBER     7
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.3070E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.2853E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  7  -243.72108334291    -3.764E-03 4.427E-05 1.122E-02
+ scprqt: <Vxc>= -4.7859384E-01 hartree
+
+ Pulay update with  6 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.05     -0.148E-01 -0.343E-01 -0.646E-02  0.105E-01
+{SCF_istep: 7 , Vnl|psi>: 2374 , wall_time: '  0.30 [s] '} <<< TIME
+
+ ITER STEP NUMBER     8
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.3037E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.2865E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  8  -243.72094010380     1.432E-04 2.215E-06 6.212E-02
+ scprqt: <Vxc>= -4.7870042E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.562      0.336      0.155     -0.588E-01  0.410E-02
+{SCF_istep: 8 , Vnl|psi>: 2371 , wall_time: '  0.30 [s] '} <<< TIME
+
+ ITER STEP NUMBER     9
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.3066E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.2848E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  9  -243.72110159844    -1.615E-04 1.089E-06 4.647E-03
+ scprqt: <Vxc>= -4.7856928E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.765      0.357     -0.144      0.208E-01  0.530E-02
+{SCF_istep: 9 , Vnl|psi>: 2418 , wall_time: '  0.31 [s] '} <<< TIME
+
+ ITER STEP NUMBER    10
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.3065E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.2848E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 10  -243.72110779228    -6.194E-06 2.350E-08 1.879E-03
+ scprqt: <Vxc>= -4.7857426E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.47     -0.686      0.170      0.382E-01  0.119E-01
+{SCF_istep: 10 , Vnl|psi>: 2406 , wall_time: '  0.31 [s] '} <<< TIME
+
+ ITER STEP NUMBER    11
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.3063E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.2849E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 11  -243.72111137689    -3.585E-06 2.207E-08 3.849E-04
+ scprqt: <Vxc>= -4.7858207E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.66     -0.536     -0.146      0.136E-01  0.937E-02
+{SCF_istep: 11 , Vnl|psi>: 2418 , wall_time: '  0.31 [s] '} <<< TIME
+
+ ITER STEP NUMBER    12
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.3062E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.2849E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 12  -243.72111228438    -9.075E-07 1.272E-08 3.540E-06
+ scprqt: <Vxc>= -4.7858757E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.14     -0.211      0.765E-01 -0.753E-02  0.257E-02
+{SCF_istep: 12 , Vnl|psi>: 2414 , wall_time: '  0.31 [s] '} <<< TIME
+
+ ITER STEP NUMBER    13
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.3062E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.2849E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 13  -243.72111229247    -8.085E-09 3.322E-10 1.102E-07
+ scprqt: <Vxc>= -4.7858800E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.950      0.803E-01 -0.450E-01  0.160E-01 -0.232E-02
+{SCF_istep: 13 , Vnl|psi>: 2451 , wall_time: '  0.31 [s] '} <<< TIME
+
+ ITER STEP NUMBER    14
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.3062E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.2850E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 14  -243.72111229272    -2.528E-10 4.851E-11 5.806E-09
+ scprqt: <Vxc>= -4.7858808E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.24     -0.239     -0.421E-02  0.273E-03  0.517E-04
+{SCF_istep: 14 , Vnl|psi>: 2438 , wall_time: '  0.31 [s] '} <<< TIME
+
+ ITER STEP NUMBER    15
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.3062E-01  at reduced coord.    0.0000    0.9375    0.9375
+)     Minimum=    1.2850E-02  at reduced coord.    0.4375    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 15  -243.72111229274    -1.432E-11 3.565E-11 2.131E-12
+ scprqt: <Vxc>= -4.7858810E-01 hartree
+
+ At SCF step   15       vres2   =  2.13E-12 < tolvrs=  1.00E-10 =>converged.
+ 
+ -------------------------------------------------------------------------------------------------
+ Ekinetic   = :     6.910558E+01 Ha ,    1.880458E+03 eV
+ Evext_l    = :    -1.334132E+02 Ha ,   -3.630357E+03 eV
+ Evext_nl   = :     1.122100E+01 Ha ,    3.053389E+02 eV
+ Epsp_core  = :     7.397486E+00 Ha ,    2.012958E+02 eV
+ Ehartree   = :     3.092089E+01 Ha ,    8.414002E+02 eV
+ Exc_ks     = :    -4.350581E+01 Ha ,   -1.183853E+03 eV
+ Enn        = :    -1.854471E+02 Ha ,   -5.046271E+03 eV
+ -------------------------------------------------------------------------------------------------
+ Etot       = :    -2.437211E+02 Ha ,   -6.631989E+03 eV
+ -------------------------------------------------------------------------------------------------
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)=  4.67469997E-02  sigma(3 2)=  0.00000000E+00
+  sigma(2 2)=  4.67469997E-02  sigma(3 1)=  0.00000000E+00
+  sigma(3 3)=  4.67469997E-02  sigma(2 1)=  0.00000000E+00
+
+
+ fftdatar_write: About to write data to: ag_scfcvo_DEN with iomode: IO_MODE_FORTRAN
+ IO operation , wall:  0.00 [s] , cpu:  0.00 [s] <<< TIME
+ bonds_lgth_angles : about to open file ag_scfcvo_GEO
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         14.87878838
+    2        2.00000          9.27502216
+    3        2.00000          5.91461758
+    4        2.00000          5.91461758
+    5        2.00000          5.91461758
+- Creating HDf5 file WITHOUT MPI-IO support: ag_scfcvo_GSR.nc
+================================================================================
+
+ ----iterations are completed or convergence reached----
+
+ Mean square residual over all n,k,spin=   12.791E-14; max=  35.649E-12
+   0.0000  0.0000  0.0000    1  4.52036E-14 kpt; spin; max resid(k); each band:
+  2.71E-16 2.94E-15 2.94E-15 2.94E-15 1.65E-14 4.52E-14 4.52E-14 4.52E-14
+  9.41E-17 9.41E-17 1.59E-14 1.40E-15 1.02E-15 1.02E-15 1.02E-15 3.55E-14
+  3.55E-14 3.55E-14 3.01E-16 3.01E-16 3.25E-16 1.41E-16 8.81E-17 3.70E-14
+  3.94E-14 3.93E-14
+   0.1667  0.0000  0.0000    1  9.16533E-14 kpt; spin; max resid(k); each band:
+  5.07E-16 1.93E-15 1.93E-15 1.33E-14 2.63E-14 9.17E-14 4.56E-14 4.56E-14
+  7.80E-17 9.16E-15 6.32E-14 2.15E-14 2.04E-14 2.04E-14 7.00E-14 4.15E-14
+  8.59E-14 8.59E-14 2.14E-14 3.49E-14 8.81E-14 8.88E-14 8.19E-14 4.90E-14
+  5.45E-14 4.71E-14
+   0.3333  0.0000  0.0000    1  3.56495E-11 kpt; spin; max resid(k); each band:
+  2.84E-16 4.14E-16 4.14E-16 7.07E-15 2.25E-14 1.52E-13 4.15E-14 4.15E-14
+  1.14E-14 4.48E-17 1.40E-13 3.39E-14 2.31E-14 7.19E-15 7.19E-15 5.06E-14
+  9.57E-14 9.57E-14 2.51E-14 6.69E-15 4.66E-14 1.48E-13 3.21E-13 1.02E-13
+  4.36E-13 3.56E-11
+   0.5000  0.0000  0.0000    1  1.26875E-12 kpt; spin; max resid(k); each band:
+  1.21E-16 5.28E-16 5.28E-16 1.78E-15 1.75E-14 1.67E-13 4.21E-14 4.21E-14
+  4.19E-17 1.07E-14 1.63E-13 8.22E-15 7.15E-15 1.52E-15 1.52E-15 5.25E-14
+  8.09E-14 8.09E-14 1.50E-16 6.18E-15 1.20E-13 1.20E-13 5.26E-14 8.77E-14
+  1.27E-12 3.27E-14
+   0.1667  0.1667  0.0000    1  1.46736E-13 kpt; spin; max resid(k); each band:
+  3.85E-16 1.63E-15 1.98E-15 8.41E-15 2.45E-14 8.68E-14 4.49E-14 9.46E-14
+  5.07E-15 5.56E-14 7.09E-14 4.57E-14 3.53E-14 8.39E-14 5.36E-14 8.60E-14
+  8.98E-14 1.47E-13 2.30E-14 2.66E-14 9.69E-14 7.19E-14 1.01E-13 5.37E-14
+  4.30E-14 6.66E-14
+   0.3333  0.1667  0.0000    1  1.62760E-13 kpt; spin; max resid(k); each band:
+  2.60E-16 6.39E-16 5.97E-16 4.30E-15 2.12E-14 1.29E-13 1.03E-13 4.22E-14
+  6.36E-15 5.82E-14 1.33E-13 5.73E-14 4.85E-14 1.03E-13 7.07E-14 6.49E-14
+  1.04E-13 1.14E-13 8.17E-14 7.28E-14 6.95E-14 1.23E-13 1.63E-13 1.34E-13
+  4.48E-14 7.04E-14
+   0.5000  0.1667  0.0000    1  2.40652E-13 kpt; spin; max resid(k); each band:
+  1.66E-16 1.52E-15 3.08E-16 4.02E-16 1.85E-14 1.54E-13 4.19E-14 8.86E-14
+  6.45E-15 6.49E-14 1.50E-13 6.75E-14 7.61E-15 5.26E-14 5.32E-14 1.06E-13
+  1.06E-13 4.85E-14 7.62E-14 4.26E-14 5.45E-14 5.98E-14 6.73E-14 2.41E-13
+  5.49E-14 5.81E-14
+   0.3333  0.3333  0.0000    1  1.53701E-13 kpt; spin; max resid(k); each band:
+  1.94E-16 2.25E-16 2.25E-15 2.66E-16 1.91E-14 1.42E-13 1.35E-13 3.84E-14
+  5.98E-15 1.25E-13 1.30E-13 7.27E-14 1.05E-14 6.61E-14 7.59E-14 8.54E-14
+  5.81E-14 3.48E-14 3.32E-14 5.25E-14 7.83E-14 8.83E-14 1.38E-13 1.54E-13
+  5.76E-14 4.09E-14
+   0.5000  0.3333  0.0000    1  1.49227E-13 kpt; spin; max resid(k); each band:
+  1.62E-16 7.61E-16 2.96E-17 7.22E-16 1.72E-14 1.49E-13 1.47E-13 3.83E-14
+  5.74E-15 1.36E-13 1.46E-13 8.23E-14 4.23E-15 6.94E-14 7.10E-14 9.43E-14
+  3.10E-14 3.38E-14 1.04E-14 6.10E-14 5.76E-14 7.30E-14 1.00E-13 5.12E-14
+  5.65E-14 5.38E-14
+   0.5000  0.5000  0.0000    1  1.57071E-13 kpt; spin; max resid(k); each band:
+  1.85E-16 2.87E-16 2.87E-16 1.23E-18 1.72E-14 1.57E-13 1.57E-13 3.84E-14
+  5.70E-15 1.55E-13 1.55E-13 8.53E-14 9.69E-16 4.18E-14 9.41E-14 9.41E-14
+  3.49E-15 3.50E-15 3.03E-14 7.73E-15 5.28E-16 9.64E-14 9.64E-14 3.84E-14
+  8.93E-14 5.25E-16
+   0.1667  0.1667  0.1667    1  1.44220E-13 kpt; spin; max resid(k); each band:
+  2.48E-16 4.75E-16 4.75E-16 4.00E-15 2.12E-14 8.39E-14 8.39E-14 9.25E-14
+  5.46E-14 5.46E-14 7.30E-14 5.63E-14 6.17E-14 6.17E-14 9.37E-14 9.37E-14
+  1.35E-13 1.44E-13 1.44E-13 1.00E-13 7.57E-14 7.57E-14 5.55E-14 6.83E-17
+  1.07E-13 1.07E-13
+   0.3333  0.1667  0.1667    1  1.44764E-13 kpt; spin; max resid(k); each band:
+  2.01E-16 9.74E-16 5.56E-16 1.64E-15 2.00E-14 1.35E-13 8.45E-14 8.47E-14
+  5.78E-14 5.46E-14 1.29E-13 6.60E-14 6.84E-14 5.15E-14 7.98E-14 1.17E-13
+  1.42E-13 1.18E-13 1.06E-13 8.13E-14 9.70E-14 1.45E-13 9.10E-14 4.59E-14
+  6.46E-14 1.17E-13
+   0.5000  0.1667  0.1667    1  1.58155E-13 kpt; spin; max resid(k); each band:
+  1.57E-16 9.71E-17 5.13E-16 7.08E-16 1.91E-14 1.58E-13 7.85E-14 8.22E-14
+  5.35E-14 5.86E-14 1.54E-13 7.17E-14 7.77E-15 4.50E-14 6.84E-14 9.08E-14
+  1.01E-13 8.68E-14 4.61E-14 6.87E-14 1.26E-13 6.85E-14 1.29E-13 5.11E-14
+  8.00E-14 6.24E-14
+   0.3333  0.3333  0.1667    1  1.44361E-13 kpt; spin; max resid(k); each band:
+  1.76E-16 2.13E-16 3.20E-16 1.26E-15 1.92E-14 1.44E-13 1.32E-13 1.03E-13
+  6.24E-14 1.36E-13 1.33E-13 7.87E-14 6.20E-14 4.80E-14 5.02E-14 3.67E-14
+  1.23E-13 6.47E-14 4.72E-14 1.19E-13 4.84E-14 5.71E-14 1.07E-13 8.19E-14
+  6.80E-14 5.83E-14
+   0.5000  0.3333  0.1667    1  1.61577E-13 kpt; spin; max resid(k); each band:
+  1.73E-16 3.32E-16 1.90E-16 1.59E-16 1.84E-14 1.49E-13 1.40E-13 8.37E-14
+  6.03E-14 1.30E-13 1.46E-13 7.67E-14 6.79E-15 4.67E-14 5.27E-14 4.85E-14
+  7.48E-14 1.13E-13 1.62E-13 1.17E-14 1.26E-13 4.90E-14 7.50E-14 8.44E-14
+  6.88E-14 5.03E-14
+   0.5000  0.5000  0.1667    1  1.60063E-13 kpt; spin; max resid(k); each band:
+  1.70E-16 1.40E-16 1.40E-16 5.04E-17 1.80E-14 1.60E-13 1.60E-13 8.56E-14
+  6.39E-14 1.59E-13 1.59E-13 7.46E-14 1.02E-15 4.29E-14 4.29E-14 2.92E-14
+  6.11E-14 6.11E-14 1.06E-13 9.44E-14 3.80E-14 3.63E-15 7.36E-14 9.51E-14
+  9.51E-14 3.60E-15
+   0.3333  0.3333  0.3333    1  1.45247E-13 kpt; spin; max resid(k); each band:
+  1.62E-16 4.76E-16 3.62E-15 3.62E-15 1.89E-14 1.45E-13 1.45E-13 1.37E-13
+  1.30E-13 1.32E-13 1.32E-13 6.90E-14 3.50E-14 3.50E-14 1.98E-14 1.98E-14
+  4.45E-14 6.12E-14 4.65E-14 4.65E-14 2.48E-14 2.48E-14 8.19E-14 4.83E-14
+  4.83E-14 7.03E-17
+   0.5000  0.3333  0.3333    1  1.59258E-13 kpt; spin; max resid(k); each band:
+  1.68E-16 2.11E-16 5.93E-16 6.20E-16 1.88E-14 1.27E-13 1.59E-13 1.32E-13
+  1.20E-13 1.20E-13 1.56E-13 6.10E-14 7.24E-15 1.79E-14 2.54E-14 1.02E-14
+  2.47E-14 2.00E-14 4.28E-14 3.14E-14 4.45E-14 4.85E-14 5.30E-14 3.29E-15
+  3.04E-14 4.43E-14
+   0.5000  0.5000  0.3333    1  1.74998E-13 kpt; spin; max resid(k); each band:
+  1.62E-16 2.50E-16 3.22E-16 3.22E-16 1.75E-14 1.33E-13 1.75E-13 1.75E-13
+  1.24E-13 1.73E-13 1.73E-13 5.22E-14 1.21E-14 1.21E-14 1.49E-15 1.59E-14
+  2.19E-14 5.39E-14 2.12E-14 2.12E-14 3.43E-15 1.48E-14 2.96E-14 1.09E-14
+  1.09E-14 2.96E-14
+   0.5000  0.5000  0.5000    1  1.80487E-13 kpt; spin; max resid(k); each band:
+  1.21E-16 3.28E-16 3.28E-16 3.28E-16 1.76E-14 1.80E-13 1.80E-13 1.80E-13
+  1.78E-13 1.78E-13 1.78E-13 6.54E-16 6.54E-16 6.54E-16 8.91E-16 8.91E-16
+  1.79E-14 1.62E-16 3.74E-15 3.74E-15 3.74E-15 9.53E-18 1.76E-17 9.23E-18
+  9.29E-18 9.28E-18
+
+   outwf: writing wavefunctions to: ag_scfcvo_WFK with iomode: IO_MODE_FORTRAN_MASTER
+ WFK output , wall:  0.02 [s] , cpu:  0.00 [s] <<< TIME
+ prteigrs : about to open file ag_scfcvo_EIG
+ Fermi (or HOMO) energy (hartree) =   0.44874   Average Vxc (hartree)=  -0.47859
+ Eigenvalues (hartree) for nkpt=  20  k points:
+ kpt#   1, nband= 26, wtk=  0.00463, kpt=  0.0000  0.0000  0.0000 (reduced coord)
+  -5.00830   -2.39921   -2.39921   -2.39921   -1.60799   -0.93589   -0.93589   -0.93589
+  -0.69605   -0.69605   -0.69032    0.20352    0.21004    0.21004    0.21004    0.26300
+   0.26300    0.26300    0.28449    0.28449    0.33148    0.33148    0.33148    0.38537
+   0.38537    0.38537
+ kpt#   2, nband= 26, wtk=  0.02778, kpt=  0.1667  0.0000  0.0000 (reduced coord)
+  -4.96722   -2.24800   -2.24800   -2.22735   -1.59557   -0.90772   -0.90487   -0.90487
+  -0.68949   -0.68943   -0.67374    0.20375    0.27276    0.27276    0.28845    0.29169
+   0.30274    0.30274    0.30797    0.31598    0.36021    0.36021    0.36285    0.38824
+   0.38864    0.38864
+ kpt#   3, nband= 26, wtk=  0.02778, kpt=  0.3333  0.0000  0.0000 (reduced coord)
+  -4.95590   -2.21612   -2.21612   -2.15566   -1.59324   -0.90512   -0.89715   -0.89715
+  -0.68751   -0.68699   -0.64179    0.18202    0.23759    0.26689    0.26689    0.28717
+   0.29231    0.29231    0.30694    0.34613    0.38433    0.38926    0.38926    0.39858
+   0.39858    0.42177
+ kpt#   4, nband= 26, wtk=  0.01389, kpt=  0.5000  0.0000  0.0000 (reduced coord)
+  -4.94678   -2.19152   -2.19152   -2.12072   -1.59285   -0.90349   -0.89354   -0.89354
+  -0.68937   -0.68414   -0.62724    0.17487    0.19409    0.26938    0.26938    0.27168
+   0.28992    0.28992    0.32167    0.33510    0.38725    0.38725    0.41559    0.44874
+   0.44874    0.44883
+ kpt#   5, nband= 26, wtk=  0.05556, kpt=  0.1667  0.1667  0.0000 (reduced coord)
+  -4.96324   -2.24894   -2.23345   -2.19401   -1.59514   -0.90705   -0.90509   -0.90196
+  -0.68853   -0.67355   -0.67238    0.18706    0.26788    0.27618    0.27933    0.28909
+   0.29094    0.31012    0.31410    0.32085    0.35135    0.35686    0.36711    0.37924
+   0.38116    0.40120
+ kpt#   6, nband= 26, wtk=  0.11111, kpt=  0.3333  0.1667  0.0000 (reduced coord)
+  -4.96101   -2.23806   -2.23362   -2.18176   -1.59553   -0.90947   -0.90601   -0.90198
+  -0.68832   -0.67331   -0.64442    0.16777    0.22670    0.25631    0.25660    0.26981
+   0.27798    0.32085    0.32095    0.32850    0.35135    0.35344    0.37754    0.38315
+   0.40179    0.41573
+ kpt#   7, nband= 26, wtk=  0.05556, kpt=  0.5000  0.1667  0.0000 (reduced coord)
+  -4.95223   -2.22018   -2.19300   -2.15308   -1.59439   -0.91870   -0.89311   -0.88858
+  -0.68684   -0.67140   -0.63315    0.16243    0.18101    0.24895    0.25348    0.27561
+   0.28651    0.31983    0.33041    0.33785    0.36043    0.37747    0.38837    0.39480
+   0.41397    0.43419
+ kpt#   8, nband= 26, wtk=  0.05556, kpt=  0.3333  0.3333  0.0000 (reduced coord)
+  -4.95721   -2.22931   -2.20145   -2.19165   -1.59545   -0.91990   -0.91054   -0.88904
+  -0.68855   -0.64631   -0.64379    0.14172    0.21671    0.24314    0.25511    0.25777
+   0.27151    0.28264    0.31575    0.34996    0.35668    0.36996    0.37020    0.38496
+   0.40348    0.41206
+ kpt#   9, nband= 26, wtk=  0.05556, kpt=  0.5000  0.3333  0.0000 (reduced coord)
+  -4.95880   -2.25152   -2.21652   -2.17476   -1.59556   -0.92299   -0.90758   -0.89480
+  -0.68914   -0.64257   -0.63536    0.13650    0.17501    0.23736    0.25184    0.25270
+   0.26413    0.29694    0.32104    0.34366    0.35117    0.36760    0.36769    0.37350
+   0.39868    0.41195
+ kpt#  10, nband= 26, wtk=  0.01389, kpt=  0.5000  0.5000  0.0000 (reduced coord)
+  -4.96668   -2.24169   -2.24169   -2.23180   -1.59665   -0.92608   -0.92608   -0.89922
+  -0.68863   -0.63037   -0.63037    0.11537    0.15867    0.21489    0.24113    0.24113
+   0.28553    0.28553    0.32010    0.33292    0.33446    0.36272    0.36272    0.36894
+   0.37358    0.40021
+ kpt#  11, nband= 26, wtk=  0.03704, kpt=  0.1667  0.1667  0.1667 (reduced coord)
+  -4.96685   -2.27777   -2.27777   -2.15779   -1.59696   -0.91794   -0.91794   -0.89212
+  -0.67382   -0.67382   -0.67242    0.17492    0.24156    0.24156    0.28145    0.28145
+   0.28466    0.30719    0.30719    0.32346    0.34866    0.34866    0.36036    0.36566
+   0.39678    0.39678
+ kpt#  12, nband= 26, wtk=  0.11111, kpt=  0.3333  0.1667  0.1667 (reduced coord)
+  -4.96400   -2.24393   -2.22850   -2.21605   -1.59680   -0.91830   -0.90828   -0.90528
+  -0.67465   -0.67453   -0.64523    0.16255    0.21741    0.22019    0.24104    0.28058
+   0.29410    0.30886    0.32382    0.33509    0.34031    0.35009    0.35849    0.38654
+   0.39784    0.40253
+ kpt#  13, nband= 26, wtk=  0.05556, kpt=  0.5000  0.1667  0.1667 (reduced coord)
+  -4.95196   -2.20671   -2.18425   -2.17971   -1.59479   -0.91109   -0.89980   -0.89812
+  -0.67523   -0.67212   -0.63215    0.16077    0.18920    0.22167    0.24836    0.28835
+   0.30263    0.32115    0.33003    0.33428    0.33886    0.35795    0.36105    0.40086
+   0.43284    0.43872
+ kpt#  14, nband= 26, wtk=  0.11111, kpt=  0.3333  0.3333  0.1667 (reduced coord)
+  -4.95355   -2.22368   -2.20328   -2.16350   -1.59487   -0.91947   -0.90667   -0.90129
+  -0.67235   -0.64284   -0.64055    0.14421    0.21222    0.21738    0.22468    0.24191
+   0.29842    0.30762    0.31216    0.33536    0.35190    0.35395    0.39181    0.39234
+   0.41161    0.42031
+ kpt#  15, nband= 26, wtk=  0.11111, kpt=  0.5000  0.3333  0.1667 (reduced coord)
+  -4.96442   -2.26431   -2.23123   -2.21362   -1.59737   -0.92654   -0.91973   -0.90264
+  -0.67423   -0.64419   -0.63533    0.13579    0.17387    0.20640    0.21582    0.23422
+   0.29299    0.30696    0.31175    0.31753    0.33607    0.34890    0.37209    0.38308
+   0.38395    0.40531
+ kpt#  16, nband= 26, wtk=  0.02778, kpt=  0.5000  0.5000  0.1667 (reduced coord)
+  -4.95598   -2.22562   -2.22562   -2.16960   -1.59545   -0.92347   -0.92347   -0.89178
+  -0.67196   -0.62734   -0.62734    0.12399    0.15957    0.21441    0.21441    0.21752
+   0.31718    0.31718    0.31873    0.32134    0.32932    0.33476    0.37918    0.38758
+   0.38758    0.40195
+ kpt#  17, nband= 26, wtk=  0.03704, kpt=  0.3333  0.3333  0.3333 (reduced coord)
+  -4.95114   -2.19981   -2.19883   -2.19883   -1.59543   -0.91023   -0.91023   -0.90962
+  -0.64677   -0.64209   -0.64209    0.15796    0.18951    0.18951    0.21204    0.21204
+   0.25266    0.32157    0.33280    0.33280    0.33766    0.33766    0.38634    0.39877
+   0.39877    0.40887
+ kpt#  18, nband= 26, wtk=  0.05556, kpt=  0.5000  0.3333  0.3333 (reduced coord)
+  -4.96724   -2.28392   -2.25609   -2.23330   -1.59884   -0.92615   -0.92483   -0.92316
+  -0.65094   -0.64654   -0.62986    0.14330    0.17472    0.17499    0.18701    0.19978
+   0.23984    0.29420    0.30171    0.30226    0.32494    0.33376    0.34298    0.40032
+   0.40181    0.40298
+ kpt#  19, nband= 26, wtk=  0.02778, kpt=  0.5000  0.5000  0.3333 (reduced coord)
+  -4.94937   -2.29289   -2.14647   -2.14647   -1.59561   -0.93083   -0.91257   -0.91257
+  -0.64359   -0.61901   -0.61901    0.15214    0.16703    0.16703    0.18913    0.19723
+   0.23124    0.30330    0.32212    0.32212    0.33999    0.35276    0.38393    0.40646
+   0.40646    0.42693
+ kpt#  20, nband= 26, wtk=  0.00463, kpt=  0.5000  0.5000  0.5000 (reduced coord)
+  -4.91837   -2.08874   -2.08874   -2.08874   -1.58935   -0.90251   -0.90251   -0.90251
+  -0.61299   -0.61299   -0.61299    0.17595    0.17595    0.17595    0.19779    0.19779
+   0.23038    0.29314    0.37017    0.37017    0.37017    0.39502    0.39502    0.43563
+   0.43563    0.43563
+ Total charge density [el/Bohr^3]
+)     Maximum=    8.3062E-01  at reduced coord.    0.0000    0.9375    0.9375
+)Next maximum=    8.3062E-01  at reduced coord.    0.0000    0.0625    0.9375
+)     Minimum=    1.2850E-02  at reduced coord.    0.4375    0.0000    0.0000
+)Next minimum=    1.2850E-02  at reduced coord.    0.5625    0.0000    0.0000
+   Integrated=    5.0000E+01
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)=  4.67469997E-02  sigma(3 2)=  0.00000000E+00
+  sigma(2 2)=  4.67469997E-02  sigma(3 1)=  0.00000000E+00
+  sigma(3 3)=  4.67469997E-02  sigma(2 1)=  0.00000000E+00
+
+-Cartesian components of stress tensor (GPa)         [Pressure= -1.3753E+03 GPa]
+- sigma(1 1)=  1.37534398E+03  sigma(3 2)=  0.00000000E+00
+- sigma(2 2)=  1.37534398E+03  sigma(3 1)=  0.00000000E+00
+- sigma(3 3)=  1.37534398E+03  sigma(2 1)=  0.00000000E+00
+ dataset: 1 , wall:  5.74 [s] , cpu:  5.64 [s] <<< TIME
+
+== END DATASET(S) ==============================================================
+================================================================================
+  
+ -outvars: echo values of variables after computation  --------
+ 
+ These variables are accessible in NetCDF format (ag_scfcvo_OUT.nc)
+
+            acell      7.4833154862E+00  7.4833154862E+00  7.4833154862E+00 Bohr
+              amu      1.07868200E+02  9.29063800E+01  1.59994000E+01
+             ecut      5.00000000E+00 Hartree
+           etotal     -2.4372111229E+02
+            fcart     -0.0000000000E+00 -0.0000000000E+00 -0.0000000000E+00
+                      -0.0000000000E+00 -0.0000000000E+00 -0.0000000000E+00
+                      -0.0000000000E+00 -0.0000000000E+00 -0.0000000000E+00
+                      -0.0000000000E+00 -0.0000000000E+00 -0.0000000000E+00
+                      -0.0000000000E+00 -0.0000000000E+00 -0.0000000000E+00
+-          fftalg         312
+           istwfk        2    0    0    3    0    0    0    0    0    7
+                         0    0    0    0    0    0    0    0    0    9
+              ixc     -116133
+              kpt      0.00000000E+00  0.00000000E+00  0.00000000E+00
+                       1.66666667E-01  0.00000000E+00  0.00000000E+00
+                       3.33333333E-01  0.00000000E+00  0.00000000E+00
+                       5.00000000E-01  0.00000000E+00  0.00000000E+00
+                       1.66666667E-01  1.66666667E-01  0.00000000E+00
+                       3.33333333E-01  1.66666667E-01  0.00000000E+00
+                       5.00000000E-01  1.66666667E-01  0.00000000E+00
+                       3.33333333E-01  3.33333333E-01  0.00000000E+00
+                       5.00000000E-01  3.33333333E-01  0.00000000E+00
+                       5.00000000E-01  5.00000000E-01  0.00000000E+00
+                       1.66666667E-01  1.66666667E-01  1.66666667E-01
+                       3.33333333E-01  1.66666667E-01  1.66666667E-01
+                       5.00000000E-01  1.66666667E-01  1.66666667E-01
+                       3.33333333E-01  3.33333333E-01  1.66666667E-01
+                       5.00000000E-01  3.33333333E-01  1.66666667E-01
+                       5.00000000E-01  5.00000000E-01  1.66666667E-01
+                       3.33333333E-01  3.33333333E-01  3.33333333E-01
+                       5.00000000E-01  3.33333333E-01  3.33333333E-01
+                       5.00000000E-01  5.00000000E-01  3.33333333E-01
+                       5.00000000E-01  5.00000000E-01  5.00000000E-01
+         kptrlatt        6    0    0      0    6    0      0    0    6
+          kptrlen      4.48998929E+01
+P           mkmem          20
+            natom           5
+            nband          26
+            ngfft          16      16      16
+             nkpt          20
+            nstep         100
+             nsym          48
+           ntypat           3
+              occ      2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  0.000000
+           prtgeo           1
+          spgroup         221
+           strten      4.6746999660E-02  4.6746999660E-02  4.6746999660E-02
+                       0.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+           symrel      1  0  0   0  1  0   0  0  1      -1  0  0   0 -1  0   0  0 -1
+                      -1  0  0   0  1  0   0  0 -1       1  0  0   0 -1  0   0  0  1
+                      -1  0  0   0 -1  0   0  0  1       1  0  0   0  1  0   0  0 -1
+                       1  0  0   0 -1  0   0  0 -1      -1  0  0   0  1  0   0  0  1
+                       0  1  0   1  0  0   0  0  1       0 -1  0  -1  0  0   0  0 -1
+                       0 -1  0   1  0  0   0  0 -1       0  1  0  -1  0  0   0  0  1
+                       0 -1  0  -1  0  0   0  0  1       0  1  0   1  0  0   0  0 -1
+                       0  1  0  -1  0  0   0  0 -1       0 -1  0   1  0  0   0  0  1
+                       0  0  1   1  0  0   0  1  0       0  0 -1  -1  0  0   0 -1  0
+                       0  0 -1   1  0  0   0 -1  0       0  0  1  -1  0  0   0  1  0
+                       0  0 -1  -1  0  0   0  1  0       0  0  1   1  0  0   0 -1  0
+                       0  0  1  -1  0  0   0 -1  0       0  0 -1   1  0  0   0  1  0
+                       1  0  0   0  0  1   0  1  0      -1  0  0   0  0 -1   0 -1  0
+                      -1  0  0   0  0  1   0 -1  0       1  0  0   0  0 -1   0  1  0
+                      -1  0  0   0  0 -1   0  1  0       1  0  0   0  0  1   0 -1  0
+                       1  0  0   0  0 -1   0 -1  0      -1  0  0   0  0  1   0  1  0
+                       0  1  0   0  0  1   1  0  0       0 -1  0   0  0 -1  -1  0  0
+                       0 -1  0   0  0  1  -1  0  0       0  1  0   0  0 -1   1  0  0
+                       0 -1  0   0  0 -1   1  0  0       0  1  0   0  0  1  -1  0  0
+                       0  1  0   0  0 -1  -1  0  0       0 -1  0   0  0  1   1  0  0
+                       0  0  1   0  1  0   1  0  0       0  0 -1   0 -1  0  -1  0  0
+                       0  0 -1   0  1  0  -1  0  0       0  0  1   0 -1  0   1  0  0
+                       0  0 -1   0 -1  0   1  0  0       0  0  1   0  1  0  -1  0  0
+                       0  0  1   0 -1  0  -1  0  0       0  0 -1   0  1  0   1  0  0
+           tolvrs      1.00000000E-10
+            typat      1  2  3  3  3
+              wtk        0.00463    0.02778    0.02778    0.01389    0.05556    0.11111
+                         0.05556    0.05556    0.05556    0.01389    0.03704    0.11111
+                         0.05556    0.11111    0.11111    0.02778    0.03704    0.05556
+                         0.02778    0.00463
+           xangst      0.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+                       1.9800000000E+00  1.9800000000E+00  1.9800000000E+00
+                       1.9800000000E+00  1.9800000000E+00  0.0000000000E+00
+                       1.9800000000E+00  0.0000000000E+00  1.9800000000E+00
+                       0.0000000000E+00  1.9800000000E+00  1.9800000000E+00
+            xcart      0.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+                       3.7416577431E+00  3.7416577431E+00  3.7416577431E+00
+                       3.7416577431E+00  3.7416577431E+00  0.0000000000E+00
+                       3.7416577431E+00  0.0000000000E+00  3.7416577431E+00
+                       0.0000000000E+00  3.7416577431E+00  3.7416577431E+00
+             xred      0.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+                       5.0000000000E-01  5.0000000000E-01  5.0000000000E-01
+                       5.0000000000E-01  5.0000000000E-01  0.0000000000E+00
+                       5.0000000000E-01  0.0000000000E+00  5.0000000000E-01
+                       0.0000000000E+00  5.0000000000E-01  5.0000000000E-01
+            znucl       47.00000   41.00000    8.00000
+
+================================================================================
+
+ symlatt: the Bravais lattice is cP (primitive cubic)
+ symspgr: spgroup= 221  Pm -3 m   (=Oh^1)
+ symspgr: optical characteristics = isotropic
+ Symmetries : space group Pm -3 m (#221); Bravais cP (primitive cubic)
+
+================================================================================
+  
+ Proc.   0 individual time (sec): cpu=          5.7  wall=          5.9
+
+ Calculation completed.
+.Delivered   1 WARNINGs and   2 COMMENTs to log file.
+
+--- !FinalSummary
+program: abinit
+version: 10.0.0.3
+start_datetime: Fri Nov 20 18:19:18 2026
+end_datetime: Fri Nov 20 18:19:24 2026
+overall_cpu_time:           5.7
+overall_wall_time:           5.9
+exit_requested_by_user: no 
+timelimit: 0
+pseudos: 
+    Ag  : b78013ec0dbcbffec63182725f9b226a
+    Nb  : 4840866cd0ae603b5e21d416c1e2660a
+    O   : 04a1db0de9507da3b14189085638b3ef
+usepaw: 0
+mpi_procs: 1
+omp_threads: 1
+num_warnings: 1
+num_comments: 2
+...
