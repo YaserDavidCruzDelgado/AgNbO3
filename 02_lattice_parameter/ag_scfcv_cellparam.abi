@@ -1,0 +1,64 @@
+
+# ============================================================
+# AgNbO3 - Cubic perovskite - Equation of State
+# Space group: Pm-3m
+# 21 datasets: a = 3.71 to 4.21 Angstrom
+# ============================================================
+
+# ---------- Multi-dataset EOS scan ----------
+ndtset 21
+
+acell:  3*3.71 Angstrom
+acell+  3*0.025 Angstrom
+
+getwfk -1
+
+# ---------- General cell geometry ----------
+rprim
+  1.0  0.0  0.0
+  0.0  1.0  0.0
+  0.0  0.0  1.0
+
+# ---------- Atomic structure ----------
+natom  5
+ntypat 3
+
+znucl  47  41  8
+
+# Ag = 1, Nb = 2, O = 3
+typat  1  2  3  3  3
+
+# Keep fractional coordinates fixed
+xred
+  0.0  0.0  0.0
+  0.5  0.5  0.5
+  0.5  0.5  0.0
+  0.5  0.0  0.5
+  0.0  0.5  0.5
+
+# ---------- Pseudopotentials ----------
+pp_dirpath "/packages/pseudos/NC/PBEsol_SR_standard"
+pseudos "Ag.psp8, Nb.psp8, O.psp8"
+
+# ---------- Plane-wave basis ----------
+# Replace with the converged cutoff from 01_convergence
+ecut  30.0
+
+# ---------- Brillouin-zone sampling ----------
+kptopt  1
+ngkpt   6 6 6
+nshiftk 1
+shiftk  0.0 0.0 0.0
+
+# ---------- Electronic structure ----------
+occopt  1
+iscf    7
+nstep   100
+
+# ---------- SCF convergence ----------
+tolvrs  1.0d-10
+
+# ---------- Output ----------
+prtden  0
+prtwf   1
+prtgeo  1
