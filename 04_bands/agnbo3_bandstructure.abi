@@ -1,0 +1,101 @@
+
+# ============================================================
+# AgNbO3 - Cubic perovskite - Electronic band structure
+# Space group: Pm-3m
+# Dataset 1: SCF density calculation
+# Dataset 2: NSCF band structure calculation
+# ============================================================
+
+ndtset 2
+
+# ---------- General ----------
+
+acell  3*3.9487 Angstrom
+
+rprim
+  1.0  0.0  0.0
+  0.0  1.0  0.0
+  0.0  0.0  1.0
+
+# ---------- Atomic structure ----------
+
+natom  5
+ntypat 3
+
+znucl  47  41  8
+
+# Ag = 1, Nb = 2, O = 3
+typat  1  2  3  3  3
+
+xred
+  0.0  0.0  0.0
+  0.5  0.5  0.5
+  0.5  0.5  0.0
+  0.5  0.0  0.5
+  0.0  0.5  0.5
+
+# ---------- Pseudopotentials ----------
+
+pp_dirpath "/packages/pseudos/NC/PBEsol_SR_standard"
+pseudos "Ag.psp8, Nb.psp8, O.psp8"
+
+# ---------- Plane-wave basis ----------
+
+ecut 40.0
+
+# ============================================================
+# DATASET 1: SELF-CONSISTENT CALCULATION (SCF)
+# ============================================================
+
+# Regular k-point grid
+kptopt1  1
+ngkpt1   6 6 6
+nshiftk1 1
+shiftk1  0.0 0.0 0.0
+
+# Electronic structure
+occopt1  1
+iscf1    7
+
+# SCF convergence
+nstep1   100
+tolvrs1  1.0d-10
+
+# Output density for Dataset 2
+prtden1  1
+
+# ============================================================
+# DATASET 2: NON-SELF-CONSISTENT BAND STRUCTURE (NSCF)
+# ============================================================
+
+# Read the density from Dataset 1
+iscf2    -2
+getden2  -1
+
+# Number of bands
+nband2   52
+nbdbuf2  2
+
+# High-symmetry k-path
+kptopt2  -7
+ndivsm2  10
+
+kptbounds2
+  0.000000000  0.000000000  0.000000000
+  0.000000000  0.500000000  0.000000000
+  0.500000000  0.500000000  0.000000000
+  0.000000000  0.000000000  0.000000000
+  0.500000000  0.500000000  0.500000000
+  0.000000000  0.500000000  0.000000000
+  0.500000000  0.500000000  0.000000000
+  0.500000000  0.500000000  0.500000000
+
+# NSCF convergence
+nstep2   100
+tolwfr2  1.0d-12
+
+# Energy output in eV
+enunit2  1
+
+# Print eigenvalues
+prteig2  1
