@@ -1,0 +1,105 @@
+
+# ============================================================
+# AgNbO3 - Cubic perovskite - DFPT phonons
+# Space group: Pm-3m
+# q-grid: 1x1x1 (Gamma)
+#
+# Dataset 1: Ground state calculation
+# Dataset 2: Wavefunction convergence
+# Dataset 3: Phonon response
+# ============================================================
+
+ndtset 3
+
+# ============================================================
+# COMMON PARAMETERS
+# ============================================================
+
+# ---------- Crystal structure ----------
+
+acell 3*3.9487 Angstrom
+
+rprim
+  1.0  0.0  0.0
+  0.0  1.0  0.0
+  0.0  0.0  1.0
+
+natom 5
+ntypat 3
+
+znucl 47 41 8
+
+typat 1 2 3 3 3
+
+xred
+  0.0  0.0  0.0
+  0.5  0.5  0.5
+  0.5  0.5  0.0
+  0.5  0.0  0.5
+  0.0  0.5  0.5
+
+# ---------- Pseudopotentials ----------
+
+pp_dirpath "/packages/pseudos/NC/PBEsol_SR_standard"
+pseudos "Ag.psp8, Nb.psp8, O.psp8"
+
+# ---------- Plane-wave basis ----------
+
+ecut 40.0
+
+# ---------- Electronic k-point grid ----------
+
+ngkpt 6 6 6
+nshiftk 1
+shiftk 0.0 0.0 0.0
+
+# ---------- Electronic structure ----------
+
+occopt 1
+iscf 7
+nstep 100
+
+
+# ============================================================
+# DATASET 1: GROUND STATE CALCULATION
+# ============================================================
+
+kptopt1 1
+
+tolvrs1 1.0d-12
+
+prtden1 1
+
+
+# ============================================================
+# DATASET 2: WAVEFUNCTION CONVERGENCE
+# ============================================================
+
+kptopt2 1
+
+getden2 -1
+
+tolwfr2 1.0d-18
+
+prtwf2 1
+
+
+# ============================================================
+# DATASET 3: PHONON RESPONSE AT GAMMA
+# ============================================================
+
+rfphon3 1
+
+rfatpol3 1 5
+
+rfdir3 1 1 1
+
+nqpt3 1
+
+qpt3 0.0 0.0 0.0
+
+getwfk3 -1
+
+kptopt3 2
+
+tolvrs3 1.0d-18
