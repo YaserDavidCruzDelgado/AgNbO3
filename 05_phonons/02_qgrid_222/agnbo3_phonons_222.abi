@@ -1,0 +1,132 @@
+
+# ============================================================
+# AgNbO3 - Cubic perovskite - DFPT phonon calculation
+# Space group: Pm-3m
+# q-grid: 2x2x2
+#
+# Dataset 1: Gamma
+# Dataset 2: X
+# Dataset 3: M
+# Dataset 4: R
+#
+# Ground-state WFK read from DS99
+# ============================================================
+
+ndtset 4
+
+
+# ============================================================
+# COMMON PARAMETERS
+# ============================================================
+
+# ---------- Crystal structure ----------
+
+acell 3*3.9487 Angstrom
+
+rprim
+  1.0  0.0  0.0
+  0.0  1.0  0.0
+  0.0  0.0  1.0
+
+natom 5
+ntypat 3
+
+znucl 47 41 8
+
+# Ag = 1, Nb = 2, O = 3
+typat 1 2 3 3 3
+
+xred
+  0.0  0.0  0.0
+  0.5  0.5  0.5
+  0.5  0.5  0.0
+  0.5  0.0  0.5
+  0.0  0.5  0.5
+
+# ---------- Pseudopotentials ----------
+
+pp_dirpath "/packages/pseudos/NC/PBEsol_SR_standard"
+pseudos "Ag.psp8, Nb.psp8, O.psp8"
+
+# ---------- Plane-wave basis ----------
+
+ecut 40.0
+nband 26
+# ---------- Electronic k-point grid ----------
+
+ngkpt 6 6 6
+nshiftk 1
+shiftk 0.0 0.0 0.0
+
+# ---------- Electronic structure ----------
+
+occopt 1
+iscf 7
+nstep 100
+
+
+# ============================================================
+# q-POINT GRID: 2x2x2
+# ============================================================
+
+nqpt 1
+
+qptopt 1
+ngqpt 2 2 2
+
+nshiftq 1
+shiftq 0.0 0.0 0.0
+
+# Automatically iterate over irreducible q-points
+iqpt: 1
+iqpt+ 1
+
+
+# ============================================================
+# GROUND-STATE WAVEFUNCTIONS
+# ============================================================
+
+# Read the previously generated high-accuracy WFK
+getwfk 99
+
+
+# ============================================================
+# ELECTRONIC k-POINT SAMPLING FOR DFPT
+# ============================================================
+
+# Full k-point set for finite-q response
+kptopt 3
+
+# Gamma dataset: use time-reversal symmetry
+kptopt1 2
+
+
+# ============================================================
+# PHONON RESPONSE
+# ============================================================
+
+rfphon 1
+
+# Consider all five atoms
+rfatpol 1 5
+
+# Atomic displacements along x, y and z
+rfdir 1 1 1
+
+
+# ============================================================
+# DFPT CONVERGENCE
+# ============================================================
+
+tolvrs 1.0d-18
+
+
+# ============================================================
+# OUTPUT CONTROL
+# We are interested in the DDB files
+# ============================================================
+
+prtwf 0
+prtden 0
+prtpot 0
+prteig 0
