@@ -1,0 +1,61 @@
+
+# ============================================================
+# AgNbO3 - DDK wavefunction calculation
+# Preparation for electric-field response
+# ============================================================
+
+# ---------- Crystal structure ----------
+
+acell 3*3.9487 Angstrom
+
+rprim
+  1.0 0.0 0.0
+  0.0 1.0 0.0
+  0.0 0.0 1.0
+
+natom 5
+ntypat 3
+
+znucl 47 41 8
+typat 1 2 3 3 3
+
+xred
+  0.0 0.0 0.0
+  0.5 0.5 0.5
+  0.5 0.5 0.0
+  0.5 0.0 0.5
+  0.0 0.5 0.5
+
+# ---------- Pseudopotentials ----------
+
+pp_dirpath "/packages/pseudos/NC/PBEsol_SR_standard"
+pseudos "Ag.psp8, Nb.psp8, O.psp8"
+
+# ---------- Plane-wave basis ----------
+
+ecut 40.0
+nband 26
+
+# ---------- Electronic k-point grid ----------
+
+kptopt 2
+ngkpt 6 6 6
+
+nshiftk 1
+shiftk 0.0 0.0 0.0
+
+# ---------- Ground-state wavefunctions ----------
+
+getwfk 99
+
+# ---------- DDK response ----------
+
+rfelfd 2
+rfdir 1 1 1
+
+iscf -3
+nstep 100
+
+# ---------- Convergence ----------
+
+tolwfr 1.0d-20
