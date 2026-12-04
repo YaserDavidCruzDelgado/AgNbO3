@@ -1,0 +1,72 @@
+# ============================================================ 
+# AgNbO3 - Gamma point electric-field response Born effective 
+# charges and electronic dielectric tensor 
+# ============================================================ 
+# ---------- File handling ----------
+indata_prefix "agnbo3_dipolar_222o" 
+outdata_prefix "agnbo3_dipolar_222_EF" 
+
+output_file "agnbo3_dipolar_222_EF.abo"
+
+# ---------- Crystal structure ----------
+acell 3*3.9487 Angstrom 
+
+rprim 
+  1.0 0.0 0.0 
+  0.0 1.0 0.0 
+  0.0 0.0 1.0
+
+natom 5 
+
+ntypat 3 
+
+znucl 47 41 8 
+typat 1 2 3 3 3 
+
+xred 
+  0.0 0.0 0.0 
+  0.5 0.5 0.5 
+  0.5 0.5 0.0 
+  0.5 0.0 0.5 
+  0.0 0.5 0.5
+
+# ---------- Pseudopotentials and basis ----------
+pp_dirpath "/packages/pseudos/NC/PBEsol_SR_standard" 
+pseudos "Ag.psp8, Nb.psp8, O.psp8" 
+
+ecut 40.0 
+nband 26
+
+# ---------- Electronic k-point grid ----------
+ngkpt 6 6 6
+nshiftk 1 
+shiftk 0.0 0.0 0.0
+# ---------- Ground-state wavefunctions ----------
+getwfk_filepath "agnbo3_dipolar_222o_DS99_WFK"
+# ---------- DFPT response at Gamma ----------
+kptopt 2 
+iscf 7 
+
+nqpt 1 
+qpt 0.0 0.0 0.0
+# Read the previously calculated DDK wavefunctions
+irdddk 1
+
+# Atomic displacement perturbations
+rfphon 1 
+rfatpol 1 5
+
+# Electric-field perturbations
+rfelfd 3
+
+# Cartesian directions x, y, z
+rfdir 1 1 1
+# ---------- Convergence and output ----------
+nstep 100 
+tolvrs 1.0d-10 
+
+prtddb 1 
+prtwf 0 
+prtden 0 
+prtpot 0
+prteig 0

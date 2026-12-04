@@ -1,0 +1,65 @@
+
+# ============================================================
+# AgNbO3 - Phonon dispersion
+# DFPT q-grid: 2x2x2
+# Path: R - Gamma - X - M - R
+# ============================================================
+
+# ---------- Input and output files ----------
+
+ddb_filepath = "agnbo3_dipolar_222_merged_DDB"
+
+output_file = "agnbo3_phonons_222_dipdip.abo"
+outdata_prefix = "agnbo3_phonons_222_dipdipo"
+
+
+# ---------- Interatomic force constants ----------
+
+ifcflag 1
+ifcout 0
+
+# Acoustic sum rule
+asr 1
+
+
+# ---------- Long-range interactions ----------
+
+# Born effective charges and dielectric tensor
+# have not been calculated yet.
+dipdip 1
+chneut 1
+
+
+# ---------- Coarse q-point grid ----------
+
+brav 1
+
+ngqpt 2 2 2
+
+nqshft 1
+q1shft 0.0 0.0 0.0
+
+
+# ---------- Phonon band structure ----------
+
+eivec 4
+
+# Minimum divisions in the shortest path segment
+ndivsm 40
+
+# Number of q-point coordinates defining the path
+nqpath 5
+
+# R - Gamma - X - M - R
+qpath
+  0.5  0.5  0.5
+  0.0  0.0  0.0
+  0.0  0.5  0.0
+  0.5  0.5  0.0
+  0.5  0.5  0.5
+
+# Non-analytic LO-TO corrections at Gamma
+nph2l 2 
+qph2l 
+  1.0 1.0 1.0 0.0
+  0.0 1.0 0.0 0.0

@@ -1,0 +1,2609 @@
+
+.Version 10.0.0.3 of ANADDB, released May 2025.
+.(MPI version, prepared for a x86_64_linux_gnu11.4 computer) 
+
+.Copyright (C) 1998-2025 ABINIT group . 
+ ANADDB comes with ABSOLUTELY NO WARRANTY.
+ It is free software, and you are welcome to redistribute it
+ under certain conditions (GNU General Public License,
+ see ~abinit/COPYING or http://www.gnu.org/copyleft/gpl.txt).
+
+ ABINIT is a project of the Universite Catholique de Louvain,
+ Corning Inc. and other collaborators, see ~abinit/doc/developers/contributors.txt .
+ Please read https://docs.abinit.org/theory/acknowledgments for suggested
+ acknowledgments of the ABINIT effort.
+ For more information, see https://www.abinit.org .
+
+.Starting date : Fri  4 Dec 2026.
+- ( at 11h31 )
+  
+-instrng: 65 lines of input have been read from file anaddb_222.abi
+
+- Name for formatted output file: agnbo3_phonons_222_dipdip.abo
+- Input derivative database: agnbo3_dipolar_222_merged_DDB
+- Root name for output files: agnbo3_phonons_222_dipdipo
+ Opening DDB file: agnbo3_dipolar_222_merged_DDB
+-instrng: 65 lines of input have been read from file anaddb_222.abi
+
+
+================================================================================
+
+ -outvars_anaddb: echo values of input variables ----------------------
+
+ Flags :
+     ifcflag         1
+ Miscellaneous information :
+       eivec         4
+         asr         1
+ Interatomic Force Constants Inputs :
+      dipdip         1
+      dipqua         1
+      quadqu         1
+      ifcana         0
+      ifcout         0
+ Description of grid 1 :
+        brav         1
+       ngqpt         2         2         2
+      nqshft         1
+      q1shft
+                     0.00000000E+00  0.00000000E+00  0.00000000E+00
+ Second list of wavevector (cart. coord.) :
+       nph2l         2
+       qph2l
+                     1.00000000E+00  1.00000000E+00  1.00000000E+00    0.000E+00
+                     0.00000000E+00  1.00000000E+00  0.00000000E+00    0.000E+00
+
+================================================================================
+
+ read the DDB information and perform some checks
+
+
+  ==== Info on the Cryst% object ====
+ Real(R)+Recip(G) space primitive vectors, cartesian coordinates (Bohr,Bohr^-1):
+ R(1)=  7.4619616  0.0000000  0.0000000  G(1)=  0.1340130  0.0000000  0.0000000
+ R(2)=  0.0000000  7.4619616  0.0000000  G(2)=  0.0000000  0.1340130  0.0000000
+ R(3)=  0.0000000  0.0000000  7.4619616  G(3)=  0.0000000  0.0000000  0.1340130
+ Unit cell volume ucvol=  4.1548852E+02 bohr^3
+ Angles (23,13,12)=  9.00000000E+01  9.00000000E+01  9.00000000E+01 degrees
+ Time-reversal symmetry is present
+ Reduced atomic positions [iatom, xred, symbol]:
+    1)    0.0000000  0.0000000  0.0000000  Ag
+    2)    0.5000000  0.5000000  0.5000000  Nb
+    3)    0.5000000  0.5000000  0.0000000   O
+    4)    0.5000000  0.0000000  0.5000000   O
+    5)    0.0000000  0.5000000  0.5000000   O
+
+ DDB file with 4 blocks has been read.
+- Creating HDf5 file WITHOUT MPI-IO support: agnbo3_phonons_222_dipdipo_anaddb.nc
+
+================================================================================
+
+ Dielectric Tensor and Effective Charges 
+
+
+ anaddb : Zero the imaginary part of the Dynamical Matrix at Gamma,
+   and impose the ASR on the effective charges 
+
+ Now, the imaginary part of the dynamical matrix is zeroed
+ Dielectric Tensor     8.047864E+00    8.557884E-38    8.557884E-38    8.557884E-38    8.047864E+00    8.557884E-38    8.557884E-38    8.557884E-38    8.047864E+00
+ Effectives Charges
+ atom    1    1.598863E+00    0.000000E+00    0.000000E+00    0.000000E+00    1.598863E+00    0.000000E+00    0.000000E+00    0.000000E+00    1.598863E+00
+ atom    2    9.897946E+00    0.000000E+00    0.000000E+00    0.000000E+00    9.897946E+00    0.000000E+00    0.000000E+00    0.000000E+00    9.897946E+00
+ atom    3   -1.877130E+00    0.000000E+00    0.000000E+00    0.000000E+00   -1.877130E+00    0.000000E+00    0.000000E+00    0.000000E+00   -7.742549E+00
+ atom    4   -1.877130E+00    0.000000E+00    0.000000E+00    0.000000E+00   -7.742549E+00    0.000000E+00    0.000000E+00    0.000000E+00   -1.877130E+00
+ atom    5   -7.742549E+00    0.000000E+00    0.000000E+00    0.000000E+00   -1.877130E+00    0.000000E+00    0.000000E+00    0.000000E+00   -1.877130E+00
+
+================================================================================
+
+ Calculation of the interatomic forces 
+
+-begin at tcpu      0.026  and twall      0.067 sec
+ Will extract the dipole-dipole part for every wavevector
+ Canonical Atomic Coordinates
+ atom    1    0.00000000E+00    0.00000000E+00    0.00000000E+00
+ atom    2    5.00000000E-01    5.00000000E-01    5.00000000E-01
+ atom    3    5.00000000E-01    5.00000000E-01    0.00000000E+00
+ atom    4    5.00000000E-01    0.00000000E+00    5.00000000E-01
+ atom    5    0.00000000E+00    5.00000000E-01    5.00000000E-01
+
+ The interatomic forces have been obtained
+ ifc_init1 , wall:  0.04 [s] , cpu:  0.04 [s] <<< TIME
+ ifc_init2 , wall:  0.01 [s] , cpu:  0.01 [s] <<< TIME
+ ==== Info on the interatomic force constants ====
+ Real(R)+Recip(G) space primitive vectors, cartesian coordinates (Bohr,Bohr^-1):
+ R(1)=  1.0000000  0.0000000  0.0000000  G(1)=  1.0000000  0.0000000  0.0000000
+ R(2)=  0.0000000  1.0000000  0.0000000  G(2)=  0.0000000  1.0000000  0.0000000
+ R(3)=  0.0000000  0.0000000  1.0000000  G(3)=  0.0000000  0.0000000  1.0000000
+ acell: [   7.4620E+00,    7.4620E+00,    7.4620E+00]
+ Acoustic Sum Rule option (asr): 1
+ Option for the sampling of the BZ (brav): 1
+ Symmetrization flag (symdynmat): 1
+ Dipole-dipole interaction flag (dipdip): 1
+ Dipole-quadrupole interaction flag (dipquad): 0
+ quadrupole-quadrupole interaction flag (quadquad): 0
+ Ewald option: 0
+ Dielectric tensor: 
+ [      8.05,       0.00,       0.00,       0.00,       8.05,       0.00,       0.00,       0.00,       8.05]
+ Effective charges:
+[      1.60,       0.00,       0.00,       0.00,       1.60,       0.00,       0.00,       0.00,       1.60]
+[      9.90,       0.00,       0.00,       0.00,       9.90,       0.00,       0.00,       0.00,       9.90]
+[     -1.88,       0.00,       0.00,       0.00,      -1.88,       0.00,       0.00,       0.00,      -7.74]
+[     -1.88,       0.00,       0.00,       0.00,      -7.74,       0.00,       0.00,       0.00,      -1.88]
+[     -7.74,       0.00,       0.00,       0.00,      -1.88,       0.00,       0.00,       0.00,      -1.88]
+ Quadrupolar terms:
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+[      0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00,       0.00]
+ Mass of the atoms (atomic mass unit): [   1.0787E+02,    9.2906E+01,    1.5999E+01]
+ Number of real-space points for IFC(R): 27
+ Radius of biggest sphere inscribed in the WS supercell: 1.492392E+01
+
+ Q-mesh:
+ ngqpt: [2, 2, 2] , nqshft: 1
+[ 0.0000E+00,  0.0000E+00,  0.0000E+00]
+
+ Total number of points in the path: 190
+ Number of divisions for each segment of the normalized path:
+ 0.50000 0.50000 0.50000 ==>  0.00000 0.00000 0.00000 ( ndivs : 69 )
+ 0.00000 0.00000 0.00000 ==>  0.00000 0.50000 0.00000 ( ndivs : 40 )
+ 0.00000 0.50000 0.00000 ==>  0.50000 0.50000 0.00000 ( ndivs : 40 )
+ 0.50000 0.50000 0.00000 ==>  0.50000 0.50000 0.50000 ( ndivs : 40 )
+
+
+
+================================================================================
+
+ Treat the first list of vectors 
+
+ sortph : opening file agnbo3_phonons_222_dipdipo_B2EPS.freq
+ sortph : opening file agnbo3_phonons_222_dipdipo_B2EPS.displ
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.50 1.00
+ -7.084168348E-04 -7.084168348E-04 -7.084168348E-04  2.232510326E-04  2.232510326E-04
+  2.232510326E-04  1.524759903E-03  1.524759903E-03  1.524759903E-03  1.691707765E-03
+  1.691707765E-03  1.691707765E-03  2.255204909E-03  2.255204909E-03  4.219846223E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.462080818E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.49 0.49 0.49 1.00
+ -7.079360593E-04 -7.077246403E-04 -7.077246403E-04  2.231764142E-04  2.232321830E-04
+  2.232321830E-04  1.523867985E-03  1.524112350E-03  1.524112350E-03  1.691550616E-03
+  1.691550616E-03  1.692189359E-03  2.255369313E-03  2.255369313E-03  4.219503731E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.461940536E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.49 0.49 0.49 1.00
+ -7.064943545E-04 -7.056485920E-04 -7.056485920E-04  2.229529630E-04  2.231756981E-04
+  2.231756981E-04  1.521226069E-03  1.522176150E-03  1.522176150E-03  1.691070837E-03
+  1.691070837E-03  1.693600412E-03  2.255861153E-03  2.255861153E-03  4.218476080E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.461515830E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.48 0.48 0.48 1.00
+ -7.040935750E-04 -7.021902785E-04 -7.021902785E-04  2.225818922E-04  2.230817653E-04
+  2.230817653E-04  1.516928078E-03  1.518970014E-03  1.518970014E-03  1.690244177E-03
+  1.690244177E-03  1.695847326E-03  2.256676290E-03  2.256676290E-03  4.216762769E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.460795213E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.47 0.47 0.47 1.00
+ -7.007367805E-04 -6.973522924E-04 -6.973522924E-04  2.220652242E-04  2.229506840E-04
+  2.229506840E-04  1.511108931E-03  1.514523053E-03  1.514523053E-03  1.689032538E-03
+  1.689032538E-03  1.698795734E-03  2.257807769E-03  2.257807769E-03  4.214363027E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.459759820E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.46 0.46 0.46 1.00
+ -6.964281878E-04 -6.911381456E-04 -6.911381456E-04  2.214057929E-04  2.227828458E-04
+  2.227828458E-04  1.503922069E-03  1.508872129E-03  1.508872129E-03  1.687386986E-03
+  1.687386986E-03  1.702292975E-03  2.259245743E-03  2.259245743E-03  4.211275915E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.458383841E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.46 0.46 0.46 1.00
+ -6.911731030E-04 -6.835521503E-04 -6.835521503E-04  2.206072448E-04  2.225787080E-04
+  2.225787080E-04  1.495520723E-03  1.502058896E-03  1.502058896E-03  1.685251176E-03
+  1.685251176E-03  1.706186838E-03  2.260977388E-03  2.260977388E-03  4.207500466E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.456635102E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.45 0.45 0.45 1.00
+ -6.849778319E-04 -6.745992615E-04 -6.745992615E-04  2.196740427E-04  2.223387608E-04
+  2.223387608E-04  1.486045972E-03  1.494126993E-03  1.494126993E-03  1.682564731E-03
+  1.682564731E-03  1.710337513E-03  2.262986823E-03  2.262986823E-03  4.203035855E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.454475822E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.44 0.44 0.44 1.00
+ -6.778495675E-04 -6.642848778E-04 -6.642848778E-04  2.186114681E-04  2.220634886E-04
+  2.220634886E-04  1.475621177E-03  1.485119677E-03  1.485119677E-03  1.679266235E-03
+  1.679266235E-03  1.714623174E-03  2.265255064E-03  2.265255064E-03  4.197881598E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.451863512E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.43 0.43 0.43 1.00
+ -6.697962529E-04 -6.526145959E-04 -6.526145959E-04  2.174256258E-04  2.217533270E-04
+  2.217533270E-04  1.464350834E-03  1.475078062E-03  1.475078062E-03  1.675295653E-03
+  1.675295653E-03  1.718941131E-03  2.267760018E-03  2.267760018E-03  4.192037793E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.448752030E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.43 0.43 0.43 1.00
+ -6.608264156E-04 -6.395939095E-04 -6.395939095E-04  2.161234478E-04  2.214086171E-04
+  2.214086171E-04  1.452321876E-03  1.464039961E-03  1.464039961E-03  1.670596162E-03
+  1.670596162E-03  1.723206544E-03  2.270476548E-03  2.270476548E-03  4.185505362E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.445092786E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.42 0.42 0.42 1.00
+ -6.509489699E-04 -6.252278407E-04 -6.252278407E-04  2.147126982E-04  2.210295590E-04
+  2.210295590E-04  1.439606010E-03  1.452039252E-03  1.452039252E-03  1.665115427E-03
+  1.665115427E-03  1.727350091E-03  2.273376618E-03  2.273376618E-03  4.178286332E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.440836095E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.41 0.41 0.41 1.00
+ -6.401729827E-04 -6.095204865E-04 -6.095204865E-04  2.132019767E-04  2.206161658E-04
+  2.206161658E-04  1.426262260E-03  1.439105672E-03  1.439105672E-03  1.658806416E-03
+  1.658806416E-03  1.731315433E-03  2.276429521E-03  2.276429521E-03  4.170384113E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.435932688E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.41 0.41 0.41 1.00
+ -6.285073957E-04 -5.924744546E-04 -5.924744546E-04  2.116007221E-04  2.201682229E-04
+  2.201682229E-04  1.412339316E-03  1.425264911E-03  1.425264911E-03  1.651627866E-03
+  1.651627866E-03  1.735056862E-03  2.279602201E-03  2.279602201E-03  4.161803793E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.430335395E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.40 0.40 0.40 1.00
+ -6.159606955E-04 -5.740901509E-04 -5.740901509E-04  2.099192136E-04  2.196852567E-04
+  2.196852567E-04  1.397877536E-03  1.410538909E-03  1.410538909E-03  1.643544470E-03
+  1.643544470E-03  1.738537301E-03  2.282859663E-03  2.282859663E-03  4.152552431E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.424001041E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.39 0.39 0.39 1.00
+ -6.025405190E-04 -5.543648616E-04 -5.543648616E-04  2.081685684E-04  2.191665174E-04
+  2.191665174E-04  1.382910579E-03  1.394946287E-03  1.394946287E-03  1.634526882E-03
+  1.634526882E-03  1.741726654E-03  2.286165458E-03  2.286165458E-03  4.142639341E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.416892594E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.38 0.38 0.38 1.00
+ -5.882531794E-04 -5.332915498E-04 -5.332915498E-04  2.063607347E-04  2.186109890E-04
+  2.186109890E-04  1.367466697E-03  1.378502848E-03  1.378502848E-03  1.624551585E-03
+  1.624551585E-03  1.744600502E-03  2.289482231E-03  2.289482231E-03  4.132076372E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.408981667E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.38 0.38 0.38 1.00
+ -5.731030906E-04 -5.108572365E-04 -5.108572365E-04  2.045084778E-04  2.180174383E-04
+  2.180174383E-04  1.351569743E-03  1.361222126E-03  1.361222126E-03  1.613600662E-03
+  1.613600662E-03  1.747139075E-03  2.292772319E-03  2.292772319E-03  4.120878169E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.400251497E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.37 0.37 0.37 1.00
+ -5.570920594E-04 -4.870407722E-04 -4.870407722E-04  2.026253564E-04  2.173845300E-04
+  2.173845300E-04  1.335239942E-03  1.343115955E-03  1.343115955E-03  1.601661519E-03
+  1.601661519E-03  1.749326443E-03  2.295998371E-03  2.295998371E-03  4.109062408E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.390700648E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.36 0.36 0.36 1.00
+ -5.402184043E-04 -4.618096829E-04 -4.618096829E-04  2.007256866E-04  2.167110485E-04
+  2.167110485E-04  1.318494486E-03  1.324195044E-03  1.324195044E-03  1.588726567E-03
+  1.588726567E-03  1.751149897E-03  2.299123972E-03  2.299123972E-03  4.096650005E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.380347783E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.36 0.36 0.36 1.00
+ -5.224758408E-04 -4.351155712E-04 -4.351155712E-04  1.988244898E-04  2.159962972E-04
+  2.159962972E-04  1.301347972E-03  1.304469573E-03  1.304469573E-03  1.574792889E-03
+  1.574792889E-03  1.752599461E-03  2.302114263E-03  2.302114263E-03  4.083665293E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.369238138E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.35 0.35 0.35 1.00
+ -5.038520454E-04 -4.068871769E-04 -4.068871769E-04  1.969374218E-04  2.152408029E-04
+  2.152408029E-04  1.283812741E-03  1.283949801E-03  1.283949801E-03  1.559861905E-03
+  1.559861905E-03  1.753667520E-03  2.304936520E-03  2.304936520E-03  4.070136153E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.357452748E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.34 0.34 0.34 1.00
+ -4.843267684E-04 -3.770194807E-04 -3.770194807E-04  1.950806781E-04  2.144475541E-04
+  2.144475541E-04  1.262646703E-03  1.262646703E-03  1.265899126E-03  1.543939041E-03
+  1.543939041E-03  1.754348522E-03  2.307560696E-03  2.307560696E-03  4.056094111E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.345122347E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.33 0.33 0.33 1.00
+ -4.638692995E-04 -3.453557480E-04 -3.453557480E-04  1.932708731E-04  2.136242128E-04
+  2.136242128E-04  1.240572638E-03  1.240572638E-03  1.247615634E-03  1.527033416E-03
+  1.527033416E-03  1.754638754E-03  2.309959893E-03  2.309959893E-03  4.041574372E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.332449579E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.33 0.33 0.33 1.00
+ -4.424349734E-04 -3.116560898E-04 -3.116560898E-04  1.915248885E-04  2.127871539E-04
+  2.127871539E-04  1.217742086E-03  1.217742086E-03  1.228969093E-03  1.509157540E-03
+  1.509157540E-03  1.754536164E-03  2.312110776E-03  2.312110776E-03  4.026615816E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.319746960E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.32 0.32 0.32 1.00
+ -4.199602158E-04 -2.755378447E-04 -2.755378447E-04  1.898596912E-04  2.119690807E-04
+  2.119690807E-04  1.194172442E-03  1.194172442E-03  1.209964754E-03  1.490327047E-03
+  1.490327047E-03  1.754040219E-03  2.313993905E-03  2.313993905E-03  4.011260928E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.307507318E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.31 0.31 0.31 1.00
+ -3.963552808E-04 -2.363492183E-04 -2.363492183E-04  1.882921161E-04  2.112339104E-04
+  2.112339104E-04  1.169884926E-03  1.169884926E-03  1.190606384E-03  1.470560442E-03
+  1.470560442E-03  1.753151803E-03  2.315593985E-03  2.315593985E-03  3.995555671E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.296549392E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.30 0.30 0.30 1.00
+ -3.714931849E-04 -1.928524891E-04 -1.928524891E-04  1.868386181E-04  2.107069663E-04
+  2.107069663E-04  1.144905598E-03  1.144905598E-03  1.170896347E-03  1.449878891E-03
+  1.449878891E-03  1.751873135E-03  2.316900031E-03  2.316900031E-03  3.979549300E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.288371104E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.30 0.30 0.30 1.00
+ -3.451920454E-04 -1.421664757E-04 -1.421664757E-04  1.855149934E-04  2.106376624E-04
+  2.106376624E-04  1.119266540E-03  1.119266540E-03  1.150835681E-03  1.428306033E-03
+  1.428306033E-03  1.750207705E-03  2.317905451E-03  2.317905451E-03  3.963294112E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.286279433E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.29 0.29 0.29 1.00
+ -3.171852370E-04 -7.296378762E-05 -7.296378762E-05  1.843360772E-04  2.115250354E-04
+  2.115250354E-04  1.093007203E-03  1.093007203E-03  1.130424181E-03  1.405867838E-03
+  1.405867838E-03  1.748160240E-03  2.318608040E-03  2.318608040E-03  3.946845135E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.302334527E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.28 0.28 0.28 1.00
+ -2.870671722E-04  8.287708890E-05  8.287708890E-05  1.833154255E-04  2.143056055E-04
+  2.143056055E-04  1.066175953E-03  1.066175953E-03  1.109660500E-03  1.382592500E-03
+  1.382592500E-03  1.745736672E-03  2.319009892E-03  2.319009892E-03  3.930259756E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.405913630E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.28 0.28 0.28 1.00
+ -2.541848419E-04  1.248013770E-04  1.248013770E-04  1.824649908E-04  2.202546318E-04
+  2.202546318E-04  1.038831804E-03  1.038831804E-03  1.088542262E-03  1.358510370E-03
+  1.358510370E-03  1.742944135E-03  2.319117233E-03  2.319117233E-03  3.913597288E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.398197333E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.27 0.27 0.27 1.00
+ -2.173892988E-04  1.427262344E-04  1.427262344E-04  1.817948064E-04  2.296166420E-04
+  2.296166420E-04  1.011046302E-03  1.011046302E-03  1.067066194E-03  1.333653942E-03
+  1.333653942E-03  1.739790961E-03  2.318940184E-03  2.318940184E-03  3.896918482E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.370073877E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.26 0.26 0.26 1.00
+ -1.743327121E-04  1.479068115E-04  1.479068115E-04  1.813126911E-04  2.402886303E-04
+  2.402886303E-04  9.829054244E-04  9.829054244E-04  1.045228282E-03  1.308057886E-03
+  1.308057886E-03  1.736286703E-03  2.318492448E-03  2.318492448E-03  3.880284994E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.332041179E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.25 0.25 0.25 1.00
+ -1.185173386E-04  1.452979621E-04  1.452979621E-04  1.810239916E-04  2.496718922E-04
+  2.496718922E-04  9.545112730E-04  9.545112730E-04  1.023023957E-03  1.281759124E-03
+  1.281759124E-03  1.732442156E-03  2.317790945E-03  2.317790945E-03  3.863758802E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.289896981E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.25 0.25 0.25 1.00
+  4.181130588E-05  1.366253857E-04  1.366253857E-04  1.809313743E-04  2.563743992E-04
+  2.563743992E-04  9.259831372E-04  9.259831372E-04  1.000448295E-03  1.254796973E-03
+  1.254796973E-03  1.728269401E-03  2.316855394E-03  2.316855394E-03  3.847401589E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.290066271E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.24 0.24 0.24 1.00
+  1.211072921E-04  1.211072921E-04  1.302541337E-04  1.810346779E-04  2.599996479E-04
+  2.599996479E-04  8.974572892E-04  8.974572892E-04  9.774962488E-04  1.227213327E-03
+  1.227213327E-03  1.723781845E-03  2.315707848E-03  2.315707848E-03  3.831274105E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.243405910E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.23 0.23 0.23 1.00
+  9.454176142E-05  9.454176142E-05  1.777260075E-04  1.813308361E-04  2.606840410E-04
+  2.606840410E-04  8.690846651E-04  8.690846651E-04  9.541628992E-04  1.199052900E-03
+  1.199052900E-03  1.718994277E-03  2.314372212E-03  2.314372212E-03  3.815435506E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.161560343E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.22 0.22 0.22 1.00
+  3.345112836E-05  3.345112836E-05  1.818138714E-04  2.135249733E-04  2.588780800E-04
+  2.588780800E-04  8.410254858E-04  8.410254858E-04  9.304437235E-04  1.170363509E-03
+  1.170363509E-03  1.713922922E-03  2.312873730E-03  2.312873730E-03  3.799942702E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.036416029E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.22 0.22 0.22 1.00
+ -9.613080897E-05 -9.613080897E-05  1.824749591E-04  2.428439610E-04  2.552299723E-04
+  2.552299723E-04  8.134401061E-04  8.134401061E-04  9.063348837E-04  1.141196411E-03
+  1.141196411E-03  1.708585492E-03  2.311238470E-03  2.311238470E-03  3.784849708E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.837518653E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.21 0.21 0.21 1.00
+ -1.502257300E-04 -1.502257300E-04  1.833025531E-04  2.504544704E-04  2.504544704E-04
+  2.678048687E-04  7.864761343E-04  7.864761343E-04  8.818335262E-04  1.111606664E-03
+  1.111606664E-03  1.703001242E-03  2.309492824E-03  2.309492824E-03  3.770207022E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.710878969E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.20 0.20 0.20 1.00
+ -1.978554818E-04 -1.978554818E-04  1.842825608E-04  2.451820060E-04  2.451820060E-04
+  2.895302170E-04  7.602531816E-04  7.602531816E-04  8.569380936E-04  1.081653515E-03
+  1.081653515E-03  1.697191010E-03  2.307663010E-03  2.307663010E-03  3.756061047E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.588897695E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.20 0.20 0.20 1.00
+ -2.430145032E-04 -2.430145032E-04  1.853985499E-04  2.398554399E-04  2.398554399E-04
+  3.087035423E-04  7.348480979E-04  7.348480979E-04  8.316486443E-04  1.051400795E-03
+  1.051400795E-03  1.691177245E-03  2.305774623E-03  2.305774623E-03  3.742453563E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.468555224E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.19 0.19 0.19 1.00
+ -2.866421812E-04 -2.866421812E-04  1.866319653E-04  2.347168456E-04  2.347168456E-04
+  3.257807663E-04  7.102844353E-04  7.102844353E-04  8.059671830E-04  1.020917297E-03
+  1.020917297E-03  1.684984022E-03  2.303852208E-03  2.303852208E-03  3.729421271E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.349521210E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.18 0.18 0.18 1.00
+ -3.288951082E-04 -3.288951082E-04  1.879623321E-04  2.298574404E-04  2.298574404E-04
+  3.410863690E-04  6.865293279E-04  6.865293279E-04  7.798980041E-04  9.902771178E-04
+  9.902771178E-04  1.678637034E-03  2.301918899E-03  2.301918899E-03  3.716995414E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.231977254E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.17 0.17 0.17 1.00
+ -3.696943844E-04 -3.696943844E-04  1.893674155E-04  2.252800413E-04  2.252800413E-04
+  3.548628986E-04  6.634989294E-04  6.634989294E-04  7.534480562E-04  9.595599129E-04
+  9.595599129E-04  1.672163553E-03  2.299996101E-03  2.299996101E-03  3.705201490E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.116162306E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.17 0.17 0.17 1.00
+ -4.089079925E-04 -4.089079925E-04  1.908233060E-04  2.209456755E-04  2.209456755E-04
+  3.672988077E-04  6.410709318E-04  6.410709318E-04  7.266273430E-04  9.288510489E-04
+  9.288510489E-04  1.665592373E-03  2.298103240E-03  2.298103240E-03  3.694059061E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.002263349E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.16 0.16 0.16 1.00
+ -4.464162607E-04 -4.464162607E-04  1.923043903E-04  2.168003412E-04  2.168003412E-04
+  3.785451728E-04  6.191008855E-04  6.191008855E-04  6.994493866E-04  8.982415867E-04
+  8.982415867E-04  1.658953717E-03  2.296257579E-03  2.296257579E-03  3.683581675E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.890401302E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.15 0.15 0.15 1.00
+ -4.821327657E-04 -4.821327657E-04  1.937831575E-04  2.127875970E-04  2.127875970E-04
+  3.887262672E-04  5.974387789E-04  5.974387789E-04  6.719317921E-04  8.678280588E-04
+  8.678280588E-04  1.652279111E-03  2.294474091E-03  2.294474091E-03  3.673776882E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.780644365E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.14 0.14 0.14 1.00
+ -5.160068651E-04 -5.160068651E-04  1.952297712E-04  2.088530462E-04  2.088530462E-04
+  3.979465234E-04  5.759433651E-04  5.759433651E-04  6.440969802E-04  8.377119948E-04
+  8.377119948E-04  1.645601230E-03  2.292765404E-03  2.292765404E-03  3.664646371E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.673027383E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.14 0.14 0.14 1.00
+ -5.480187627E-04 -5.480187627E-04  1.966113054E-04  2.049446678E-04  2.049446678E-04
+  4.062952721E-04  5.544931945E-04  5.544931945E-04  6.159731864E-04  8.079991670E-04
+  8.079991670E-04  1.638953718E-03  2.291141796E-03  2.291141796E-03  3.656186197E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.567569902E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1020644787E-02
+   in units km/s:              2.23286
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5331367398E-03
+   in SI units K  :            168.35107
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1020644787E-02
+   in units km/s:              2.23286
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5331367398E-03
+   in SI units K  :            168.35107
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.3067607606E-02
+   in units km/s:              6.71098
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1602373655E-02
+   in SI units K  :            505.98898
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.13 0.13 0.13 1.00
+ -5.781721495E-04 -5.781721495E-04  1.978904886E-04  2.010110737E-04  2.010110737E-04
+  4.138500545E-04  5.329945274E-04  5.329945274E-04  5.875958894E-04  7.787985601E-04
+  7.787985601E-04  1.632370968E-03  2.289611257E-03  2.289611257E-03  3.648387117E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.464290527E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1056669270E-02
+   in units km/s:              2.31167
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5519542319E-03
+   in SI units K  :            174.29315
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1056669270E-02
+   in units km/s:              2.31167
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5519542319E-03
+   in SI units K  :            174.29315
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.3088857287E-02
+   in units km/s:              6.75747
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1613473486E-02
+   in SI units K  :            509.49403
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.12 0.12 0.12 1.00
+ -6.064868244E-04 -6.064868244E-04  1.969986118E-04  1.969986118E-04  1.990237038E-04
+  4.206789887E-04  5.113869602E-04  5.113869602E-04  5.590099250E-04  7.502211195E-04
+  7.502211195E-04  1.625887890E-03  2.288179584E-03  2.288179584E-03  3.641235008E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.363217209E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1096492950E-02
+   in units km/s:              2.39879
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5727562457E-03
+   in SI units K  :            180.86190
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1096492950E-02
+   in units km/s:              2.39879
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5727562457E-03
+   in SI units K  :            180.86190
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.3111445488E-02
+   in units km/s:              6.80688
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1625272498E-02
+   in SI units K  :            513.21985
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.12 0.12 0.12 1.00
+ -6.329923541E-04 -6.329923541E-04  1.928476038E-04  1.928476038E-04  1.999578331E-04
+  4.268424905E-04  4.896477788E-04  4.896477788E-04  5.302727112E-04  7.223783959E-04
+  7.223783959E-04  1.619539654E-03  2.286850535E-03  2.286850535E-03  3.634711367E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.264393987E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1140475247E-02
+   in units km/s:              2.49501
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5957305248E-03
+   in SI units K  :            188.11660
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1140475247E-02
+   in units km/s:              2.49501
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5957305248E-03
+   in SI units K  :            188.11660
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.3135962746E-02
+   in units km/s:              6.86052
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1638079158E-02
+   in SI units K  :            517.26387
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.11 0.11 0.11 1.00
+ -6.577231075E-04 -6.577231075E-04  1.884876759E-04  1.884876759E-04  2.006252555E-04
+  4.323945423E-04  4.677959400E-04  4.677959400E-04  5.014592906E-04  6.953812782E-04
+  6.953812782E-04  1.613361418E-03  2.285625997E-03  2.285625997E-03  3.628793874E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.167884974E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1189003957E-02
+   in units km/s:              2.60117
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.6210796359E-03
+   in SI units K  :            196.12120
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1189003957E-02
+   in units km/s:              2.60117
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.6210796359E-03
+   in SI units K  :            196.12120
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.3163268249E-02
+   in units km/s:              6.92025
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1652342266E-02
+   in SI units K  :            521.76780
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.10 0.10 0.10 1.00
+ -6.807146402E-04 -6.807146402E-04  1.838320032E-04  1.838320032E-04  2.009358163E-04
+  4.373836398E-04  4.458963406E-04  4.458963406E-04  4.726703884E-04  6.693390494E-04
+  6.693390494E-04  1.607388038E-03  2.284506200E-03  2.284506200E-03  3.623457008E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.073776398E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1242466487E-02
+   in units km/s:              2.71813
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.6490059423E-03
+   in SI units K  :            204.93962
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1242466487E-02
+   in units km/s:              2.71813
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.6490059423E-03
+   in SI units K  :            204.93962
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.3194640252E-02
+   in units km/s:              6.98889
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1668729522E-02
+   in SI units K  :            526.94248
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.09 0.09 0.09 1.00
+ -7.020012413E-04 -7.020012413E-04  1.787703155E-04  1.787703155E-04  2.007637624E-04
+  4.240647423E-04  4.240647423E-04  4.418535046E-04  4.440455172E-04  6.443590048E-04
+  6.443590048E-04  1.601653788E-03  2.283489931E-03  2.283489931E-03  3.618672708E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.982177392E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1301198798E-02
+   in units km/s:              2.84662
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.6796849341E-03
+   in SI units K  :            214.62727
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1301198798E-02
+   in units km/s:              2.84662
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.6796849341E-03
+   in SI units K  :            214.62727
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.3232032633E-02
+   in units km/s:              7.07069
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1688261540E-02
+   in SI units K  :            533.11020
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.09 0.09 0.09 1.00
+ -7.216144105E-04 -7.216144105E-04  1.731608328E-04  1.731608328E-04  1.999263250E-04
+  4.024732677E-04  4.024732677E-04  4.157844717E-04  4.458436235E-04  6.205467893E-04
+  6.205467893E-04  1.596192061E-03  2.282574775E-03  2.282574775E-03  3.614411045E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.893220017E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1365400379E-02
+   in units km/s:              2.98707
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.7132208145E-03
+   in SI units K  :            225.21705
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1365400379E-02
+   in units km/s:              2.98707
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.7132208145E-03
+   in SI units K  :            225.21705
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.3232032633E-02
+   in units km/s:              7.07069
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1688261540E-02
+   in SI units K  :            533.11020
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.08 0.08 0.08 1.00
+ -7.395820386E-04 -7.395820386E-04  1.668221673E-04  1.668221673E-04  1.981490401E-04
+  3.813555233E-04  3.813555233E-04  3.881821584E-04  4.493896583E-04  5.980074615E-04
+  5.980074615E-04  1.591035088E-03  2.281757346E-03  2.281757346E-03  3.610640918E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.807058891E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1435002552E-02
+   in units km/s:              3.13934
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.7495777094E-03
+   in SI units K  :            236.69764
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1435002552E-02
+   in units km/s:              3.13934
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.7495777094E-03
+   in SI units K  :            236.69764
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.3232032633E-02
+   in units km/s:              7.07069
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1688261540E-02
+   in SI units K  :            533.11020
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.07 0.07 0.07 1.00
+ -7.559280954E-04 -7.559280954E-04  1.595280525E-04  1.595280525E-04  1.950130805E-04
+  3.610086759E-04  3.610086759E-04  3.616815285E-04  4.525237584E-04  5.768470904E-04
+  5.768470904E-04  1.586213652E-03  2.281033531E-03  2.281033531E-03  3.607330743E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.723870636E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1509484517E-02
+   in units km/s:              3.30229
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.7884835784E-03
+   in SI units K  :            248.98313
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1509484517E-02
+   in units km/s:              3.30229
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.7884835784E-03
+   in SI units K  :            248.98313
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1845250544E-02
+   in units km/s:              4.03684
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.9638719280E-03
+   in SI units K  :            304.36632
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.07 0.07 0.07 1.00
+ -7.706726640E-04 -7.706726640E-04  1.510107040E-04  1.510107040E-04  1.898907056E-04
+  3.369385652E-04  3.417869843E-04  3.417869843E-04  4.552747986E-04  5.571745015E-04
+  5.571745015E-04  1.581756831E-03  2.280398715E-03  2.280398715E-03  3.604449121E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.643853252E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1587657511E-02
+   in units km/s:              3.47330
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.8293174663E-03
+   in SI units K  :            261.87743
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1587657511E-02
+   in units km/s:              3.47330
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.8293174663E-03
+   in SI units K  :            261.87743
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1996424074E-02
+   in units km/s:              4.36756
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1042837856E-02
+   in SI units K  :            329.30176
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.06 0.06 0.06 1.00
+ -7.838321958E-04 -7.838321958E-04  1.409814600E-04  1.409814600E-04  1.819199213E-04
+  3.148483091E-04  3.240785374E-04  3.240785374E-04  4.576685599E-04  5.391026603E-04
+  5.391026603E-04  1.577691735E-03  2.279848008E-03  2.279848008E-03  3.601965486E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.567225476E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1667491452E-02
+   in units km/s:              3.64796
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.8710189551E-03
+   in SI units K  :            275.04571
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1667491452E-02
+   in units km/s:              3.64796
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.8710189551E-03
+   in SI units K  :            275.04571
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2151700753E-02
+   in units km/s:              4.70726
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1123947076E-02
+   in SI units K  :            354.91399
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.05 0.05 0.05 1.00
+ -7.954198899E-04 -7.954198899E-04  1.291758091E-04  1.291758091E-04  1.701587086E-04
+  2.963916791E-04  3.082585157E-04  3.082585157E-04  4.597278670E-04  5.227491565E-04
+  5.227491565E-04  1.574043280E-03  2.279376444E-03  2.279376444E-03  3.599850721E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.494226163E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1746122666E-02
+   in units km/s:              3.81998
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.9120921956E-03
+   in SI units K  :            288.01559
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1746122666E-02
+   in units km/s:              3.81998
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.9120921956E-03
+   in SI units K  :            288.01559
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2300105414E-02
+   in units km/s:              5.03192
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1201466677E-02
+   in SI units K  :            379.39272
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.04 0.04 0.04 1.00
+ -8.054461277E-04 -8.054461277E-04  1.154179636E-04  1.154179636E-04  1.540291763E-04
+  2.821928985E-04  2.946242155E-04  2.946242155E-04  4.614726908E-04  5.082353316E-04
+  5.082353316E-04  1.570833970E-03  2.278979178E-03  2.278979178E-03  3.598077716E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.425113787E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1820177563E-02
+   in units km/s:              3.98199
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.9507749841E-03
+   in SI units K  :            300.23064
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1820177563E-02
+   in units km/s:              3.98199
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.9507749841E-03
+   in SI units K  :            300.23064
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2429088523E-02
+   in units km/s:              5.31410
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1268841375E-02
+   in SI units K  :            400.66794
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.04 0.04 0.04 1.00
+ -8.139189115E-04 -8.139189115E-04  9.968010898E-05  9.968010898E-05  1.337371640E-04
+  2.721022612E-04  2.833370552E-04  2.833370552E-04  4.629202261E-04  4.956837678E-04
+  4.956837678E-04  1.568083705E-03  2.278651653E-03  2.278651653E-03  3.596621891E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.360166298E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1886383978E-02
+   in units km/s:              4.12683
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.9853580956E-03
+   in SI units K  :            311.15111
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1886383978E-02
+   in units km/s:              4.12683
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.9853580956E-03
+   in SI units K  :            311.15111
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2530892533E-02
+   in units km/s:              5.53681
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1322018993E-02
+   in SI units K  :            417.46008
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.03 0.03 0.03 1.00
+ -8.208442770E-04 -8.208442770E-04  8.210333872E-05  8.210333872E-05  1.101371580E-04
+  2.653347847E-04  2.744048585E-04  2.744048585E-04  4.640849484E-04  4.852141002E-04
+  4.852141002E-04  1.565809614E-03  2.278389756E-03  2.278389756E-03  3.595461648E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.299681853E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1942193186E-02
+   in units km/s:              4.24892
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1014510196E-02
+   in SI units K  :            320.35660
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1942193186E-02
+   in units km/s:              4.24892
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1014510196E-02
+   in SI units K  :            320.35660
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2605346398E-02
+   in units km/s:              5.69969
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1360910183E-02
+   in SI units K  :            429.74094
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.02 0.02 0.02 1.00
+ -8.262266558E-04 -8.262266558E-04  6.296889133E-05  6.296889133E-05  8.423210989E-05
+  2.609758297E-04  2.677160967E-04  2.677160967E-04  4.649786557E-04  4.769374069E-04
+  4.769374069E-04  1.564025909E-03  2.278189939E-03  2.278189939E-03  3.594578766E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.243981313E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1986078415E-02
+   in units km/s:              4.34493
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1037433772E-02
+   in SI units K  :            327.59529
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1986078415E-02
+   in units km/s:              4.34493
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1037433772E-02
+   in SI units K  :            327.59529
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2656733695E-02
+   in units km/s:              5.81211
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1387752485E-02
+   in SI units K  :            438.21706
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.01 0.01 0.01 1.00
+ -8.300691788E-04 -8.300691788E-04  4.264166985E-05  4.264166985E-05  5.685532397E-05
+  2.583076318E-04  2.631043813E-04  2.631043813E-04  4.656104979E-04  4.709497282E-04
+  4.709497282E-04  1.562743770E-03  2.278049335E-03  2.278049335E-03  3.593958728E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.193413911E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.2017417608E-02
+   in units km/s:              4.41349
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1053803889E-02
+   in SI units K  :            332.76455
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2017417608E-02
+   in units km/s:              4.41349
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1053803889E-02
+   in SI units K  :            332.76455
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2689878987E-02
+   in units km/s:              5.88462
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1405066024E-02
+   in SI units K  :            443.68423
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.01 0.01 0.01 1.00
+ -8.323739130E-04 -8.323739130E-04  2.151868506E-05  2.151868506E-05  2.862324130E-05
+  2.568697947E-04  2.604107254E-04  2.604107254E-04  4.659869976E-04  4.673255304E-04
+  4.673255304E-04  1.561971247E-03  2.277965832E-03  2.277965832E-03  3.593590979E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.148367990E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.2036138561E-02
+   in units km/s:              4.45444
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1063582833E-02
+   in SI units K  :            335.85250
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2036138561E-02
+   in units km/s:              4.45444
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1063582833E-02
+   in SI units K  :            335.85250
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2708385070E-02
+   in units km/s:              5.92511
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1414732730E-02
+   in SI units K  :            446.73673
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.00 0.00 1.00
+ -8.331420312E-04 -8.331420312E-04 -8.331420312E-04  0.000000000E+00  0.000000000E+00
+  0.000000000E+00  2.595256866E-04  2.595256866E-04  2.595256867E-04  4.661120635E-04
+  4.661120635E-04  4.661120635E-04  2.277938143E-03  2.277938143E-03  2.277938143E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  3.255650793E-03
+
+ symlatt: the Bravais lattice is cP (primitive cubic)
+ symspgr: spgroup= 221  Pm -3 m   (=Oh^1)
+ symspgr: optical characteristics = isotropic
+ symanal : the symmetry operation no.   1 is the identity
+ symanal : the symmetry operation no.   2 is an inversion
+ symanal : the symmetry operation no.   3 is a 2-axis
+ symanal : the symmetry operation no.   4 is a mirror plane
+ symanal : the symmetry operation no.   5 is a 2-axis
+ symanal : the symmetry operation no.   6 is a mirror plane
+ symanal : the symmetry operation no.   7 is a 2-axis
+ symanal : the symmetry operation no.   8 is a mirror plane
+ symanal : the symmetry operation no.   9 is a mirror plane
+ symanal : the symmetry operation no.  10 is a tertiary 2-axis
+ symanal : the symmetry operation no.  11 is a -4 axis
+ symanal : the symmetry operation no.  12 is a 4-axis
+ symanal : the symmetry operation no.  13 is a mirror plane
+ symanal : the symmetry operation no.  14 is a tertiary 2-axis
+ symanal : the symmetry operation no.  15 is a -4 axis
+ symanal : the symmetry operation no.  16 is a 4-axis
+ symanal : the symmetry operation no.  17 is a 3-axis
+ symanal : the symmetry operation no.  18 is a -3 axis
+ symanal : the symmetry operation no.  19 is a 3-axis
+ symanal : the symmetry operation no.  20 is a -3 axis
+ symanal : the symmetry operation no.  21 is a 3-axis
+ symanal : the symmetry operation no.  22 is a -3 axis
+ symanal : the symmetry operation no.  23 is a 3-axis
+ symanal : the symmetry operation no.  24 is a -3 axis
+ symanal : the symmetry operation no.  25 is a mirror plane
+ symanal : the symmetry operation no.  26 is a tertiary 2-axis
+ symanal : the symmetry operation no.  27 is a -4 axis
+ symanal : the symmetry operation no.  28 is a 4-axis
+ symanal : the symmetry operation no.  29 is a -4 axis
+ symanal : the symmetry operation no.  30 is a 4-axis
+ symanal : the symmetry operation no.  31 is a mirror plane
+ symanal : the symmetry operation no.  32 is a tertiary 2-axis
+ symanal : the symmetry operation no.  33 is a 3-axis
+ symanal : the symmetry operation no.  34 is a -3 axis
+ symanal : the symmetry operation no.  35 is a 3-axis
+ symanal : the symmetry operation no.  36 is a -3 axis
+ symanal : the symmetry operation no.  37 is a 3-axis
+ symanal : the symmetry operation no.  38 is a -3 axis
+ symanal : the symmetry operation no.  39 is a 3-axis
+ symanal : the symmetry operation no.  40 is a -3 axis
+ symanal : the symmetry operation no.  41 is a mirror plane
+ symanal : the symmetry operation no.  42 is a tertiary 2-axis
+ symanal : the symmetry operation no.  43 is a mirror plane
+ symanal : the symmetry operation no.  44 is a tertiary 2-axis
+ symanal : the symmetry operation no.  45 is a -4 axis
+ symanal : the symmetry operation no.  46 is a 4-axis
+ symanal : the symmetry operation no.  47 is a -4 axis
+ symanal : the symmetry operation no.  48 is a 4-axis
+
+ Analysis of degeneracies and characters (maximum tolerance=1.00E-06 a.u.)
+ For each vibration mode, or group of modes if degenerate,
+ the characters are given for each symmetry operation (see the list in the log file).
+ Symmetry characters of vibration mode #   1
+       degenerate with vibration modes #   2 to    3
+  3.0 -3.0 -1.0  1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0
+ -0.0  0.0  0.0 -0.0  0.0 -0.0 -0.0  0.0  1.0 -1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0
+ -0.0  0.0  0.0 -0.0 -0.0  0.0  0.0 -0.0  1.0 -1.0  1.0 -1.0 -1.0  1.0 -1.0  1.0
+ Symmetry characters of vibration mode #   4
+       degenerate with vibration modes #   5 to    6
+  3.0 -3.0 -1.0  1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0
+  0.0 -0.0  0.0 -0.0 -0.0  0.0 -0.0  0.0  1.0 -1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0
+  0.0 -0.0 -0.0  0.0 -0.0  0.0  0.0 -0.0  1.0 -1.0  1.0 -1.0 -1.0  1.0 -1.0  1.0
+ Symmetry characters of vibration mode #   7
+       degenerate with vibration modes #   8 to    9
+  3.0 -3.0 -1.0  1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0
+  0.0 -0.0  0.0 -0.0 -0.0  0.0 -0.0  0.0  1.0 -1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0
+  0.0 -0.0 -0.0  0.0 -0.0  0.0  0.0 -0.0  1.0 -1.0  1.0 -1.0 -1.0  1.0 -1.0  1.0
+ Symmetry characters of vibration mode #  10
+       degenerate with vibration modes #  11 to   12
+  3.0 -3.0 -1.0  1.0 -1.0  1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0  1.0 -1.0
+  0.0 -0.0 -0.0  0.0  0.0 -0.0 -0.0  0.0 -1.0  1.0  1.0 -1.0  1.0 -1.0 -1.0  1.0
+  0.0 -0.0  0.0 -0.0 -0.0  0.0 -0.0  0.0 -1.0  1.0 -1.0  1.0  1.0 -1.0  1.0 -1.0
+ Symmetry characters of vibration mode #  13
+       degenerate with vibration modes #  14 to   15
+  3.0 -3.0 -1.0  1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0
+  0.0 -0.0 -0.0  0.0  0.0 -0.0 -0.0  0.0  1.0 -1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0
+  0.0 -0.0  0.0 -0.0 -0.0  0.0 -0.0  0.0  1.0 -1.0  1.0 -1.0 -1.0  1.0 -1.0  1.0
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.01 0.00 1.00
+ -8.325022290E-04 -8.325022290E-04  1.243380275E-05  1.243380275E-05  3.752839150E-05
+  2.586615361E-04  2.595781072E-04  2.595781072E-04  4.664303304E-04  4.670964323E-04
+  4.670964323E-04  1.562016081E-03  2.277872361E-03  2.277872361E-03  3.593735914E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.143664601E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1181318760E-02
+   in units km/s:              2.58436
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.6170652512E-03
+   in SI units K  :            194.85356
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1181318760E-02
+   in units km/s:              2.58436
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.6170652512E-03
+   in SI units K  :            194.85356
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.3565521651E-02
+   in units km/s:              7.80026
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1862460487E-02
+   in SI units K  :            588.11781
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.03 0.00 1.00
+ -8.305911593E-04 -8.305911593E-04  2.472214758E-05  2.472214758E-05  7.330216878E-05
+  2.597291151E-04  2.597291151E-04  2.657189626E-04  4.673818537E-04  4.700570620E-04
+  4.700570620E-04  1.562926054E-03  2.277674805E-03  2.277674805E-03  3.594534864E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.183523922E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1174408880E-02
+   in units km/s:              2.56924
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.6134558556E-03
+   in SI units K  :            193.71381
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1174408880E-02
+   in units km/s:              2.56924
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.6134558556E-03
+   in SI units K  :            193.71381
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.3482169890E-02
+   in units km/s:              7.61791
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1818921455E-02
+   in SI units K  :            574.36929
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.04 0.00 1.00
+ -8.274338053E-04 -8.274338053E-04  3.672596941E-05  3.672596941E-05  1.054865742E-04
+  2.599605848E-04  2.599605848E-04  2.784438951E-04  4.689568798E-04  4.750146571E-04
+  4.750146571E-04  1.564447042E-03  2.277344852E-03  2.277344852E-03  3.595861604E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.228210255E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1163094871E-02
+   in units km/s:              2.54449
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.6075459507E-03
+   in SI units K  :            191.84761
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1163094871E-02
+   in units km/s:              2.54449
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.6075459507E-03
+   in SI units K  :            191.84761
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.3340712182E-02
+   in units km/s:              7.30845
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1745030615E-02
+   in SI units K  :            551.03643
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.05 0.00 1.00
+ -8.230716903E-04 -8.230716903E-04  4.831876097E-05  4.831876097E-05  1.324728365E-04
+  2.602443610E-04  2.602443610E-04  2.977518727E-04  4.711394121E-04  4.819977937E-04
+  4.819977937E-04  1.566585416E-03  2.276881486E-03  2.276881486E-03  3.597708883E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.277199922E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1147675010E-02
+   in units km/s:              2.51076
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5994913417E-03
+   in SI units K  :            189.30417
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1147675010E-02
+   in units km/s:              2.51076
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5994913417E-03
+   in SI units K  :            189.30417
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.3146516195E-02
+   in units km/s:              6.88361
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1643591783E-02
+   in SI units K  :            519.00462
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.06 0.00 1.00
+ -8.175626365E-04 -8.175626365E-04  5.939220763E-05  5.939220763E-05  1.536304333E-04
+  2.605450945E-04  2.605450945E-04  3.237552039E-04  4.739075826E-04  4.910350040E-04
+  4.910350040E-04  1.569349740E-03  2.276283342E-03  2.276283342E-03  3.600066587E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.330047785E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1128554642E-02
+   in units km/s:              2.46893
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5895037625E-03
+   in SI units K  :            186.15034
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1128554642E-02
+   in units km/s:              2.46893
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5895037625E-03
+   in SI units K  :            186.15034
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2919243880E-02
+   in units km/s:              6.38640
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1524875436E-02
+   in SI units K  :            481.51701
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.07 0.00 1.00
+ -8.109802955E-04 -8.109802955E-04  6.986077633E-05  6.986077633E-05  1.696736050E-04
+  2.608237119E-04  2.608237119E-04  3.553296957E-04  4.772341447E-04  5.021455431E-04
+  5.021455431E-04  1.572750379E-03  2.275548756E-03  2.275548756E-03  3.602921768E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.386353288E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1106229624E-02
+   in units km/s:              2.42009
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5778422252E-03
+   in SI units K  :            182.46793
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1106229624E-02
+   in units km/s:              2.42009
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5778422252E-03
+   in SI units K  :            182.46793
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2686743235E-02
+   in units km/s:              5.87776
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1403428055E-02
+   in SI units K  :            443.16700
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.09 0.00 1.00
+ -8.034133346E-04 -8.034133346E-04  7.966469366E-05  7.966469366E-05  1.820286776E-04
+  2.610410342E-04  2.610410342E-04  3.907082388E-04  4.810870580E-04  5.153303632E-04
+  5.153303632E-04  1.576798994E-03  2.274675835E-03  2.274675835E-03  3.606258697E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.445739424E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1081262093E-02
+   in units km/s:              2.36547
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5648003637E-03
+   in SI units K  :            178.34964
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1081262093E-02
+   in units km/s:              2.36547
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5648003637E-03
+   in SI units K  :            178.34964
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2470614018E-02
+   in units km/s:              5.40494
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1290532337E-02
+   in SI units K  :            407.51740
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.10 0.00 1.00
+ -7.949641577E-04 -7.949641577E-04  8.877085880E-05  8.877085880E-05  1.920230053E-04
+  2.611610282E-04  2.611610282E-04  4.282691334E-04  4.854301388E-04  5.305647235E-04
+  5.305647235E-04  1.581507870E-03  2.273662543E-03  2.273662543E-03  3.610058909E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.507839524E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1054249884E-02
+   in units km/s:              2.30637
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5506904583E-03
+   in SI units K  :            173.89409
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1054249884E-02
+   in units km/s:              2.30637
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5506904583E-03
+   in SI units K  :            173.89409
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2280480709E-02
+   in units km/s:              4.98899
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1191215656E-02
+   in SI units K  :            376.15571
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.11 0.00 1.00
+ -7.857470556E-04 -7.857470556E-04  9.717155029E-05  9.717155029E-05  2.005860889E-04
+  2.611532730E-04  2.611532730E-04  4.668218233E-04  4.902237459E-04  5.477934297E-04
+  5.477934297E-04  1.586889086E-03  2.272506799E-03  2.272506799E-03  3.614301281E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.572289009E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.1025793043E-02
+   in units km/s:              2.24412
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5358259460E-03
+   in SI units K  :            169.20025
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1025793043E-02
+   in units km/s:              2.24412
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5358259460E-03
+   in SI units K  :            169.20025
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.2117490293E-02
+   in units km/s:              4.63241
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1106077144E-02
+   in SI units K  :            349.27112
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.12 0.00 1.00
+ -7.758857282E-04 -7.758857282E-04  1.048811943E-04  1.048811943E-04  2.082949341E-04
+  2.609944186E-04  2.609944186E-04  4.954254749E-04  5.055540587E-04  5.669290607E-04
+  5.669290607E-04  1.592953505E-03  2.271206598E-03  2.271206598E-03  3.618962101E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.638720580E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.9964620222E-03
+   in units km/s:              2.17995
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5205048027E-03
+   in SI units K  :            164.36222
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.9964620222E-03
+   in units km/s:              2.17995
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5205048027E-03
+   in SI units K  :            164.36222
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1978981959E-02
+   in units km/s:              4.32940
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.1033726917E-02
+   in SI units K  :            326.42476
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.14 0.00 1.00
+ -7.655101963E-04 -7.655101963E-04  1.119318068E-04  1.119318068E-04  2.154908191E-04
+  2.606686463E-04  2.606686463E-04  5.009908370E-04  5.439110556E-04  5.878529345E-04
+  5.878529345E-04  1.599709593E-03  2.269760136E-03  2.269760136E-03  3.624015162E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.706762061E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.9667717609E-03
+   in units km/s:              2.11500
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5049960094E-03
+   in SI units K  :            159.46494
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.9667717609E-03
+   in units km/s:              2.11500
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.5049960094E-03
+   in SI units K  :            159.46494
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1861226443E-02
+   in units km/s:              4.07179
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.9722169848E-03
+   in SI units K  :            307.00148
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.15 0.00 1.00
+ -7.547532170E-04 -7.547532170E-04  1.183678820E-04  1.183678820E-04  2.223709136E-04
+  2.601673218E-04  2.601673218E-04  5.068739031E-04  5.815018797E-04  6.104181716E-04
+  6.104181716E-04  1.607162068E-03  2.268165961E-03  2.268165961E-03  3.629431867E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.776036435E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.9371643465E-03
+   in units km/s:              2.05023
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4895304914E-03
+   in SI units K  :            154.58132
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.9371643465E-03
+   in units km/s:              2.05023
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4895304914E-03
+   in SI units K  :            154.58132
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1760596611E-02
+   in units km/s:              3.85164
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.9196527026E-03
+   in SI units K  :            290.40301
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.16 0.00 1.00
+ -7.437464197E-04 -7.437464197E-04  1.242414424E-04  1.242414424E-04  2.290462270E-04
+  2.594881178E-04  2.594881178E-04  5.130278983E-04  6.180407801E-04  6.344541039E-04
+  6.344541039E-04  1.615310422E-03  2.266423132E-03  2.266423132E-03  3.635181338E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.846163709E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.9080008602E-03
+   in units km/s:              1.98643
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4742968604E-03
+   in SI units K  :            149.77093
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.9080008602E-03
+   in units km/s:              1.98643
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4742968604E-03
+   in SI units K  :            149.77093
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1673951679E-02
+   in units km/s:              3.66209
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.8743934730E-03
+   in SI units K  :            276.11129
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.17 0.00 1.00
+ -7.326164557E-04 -7.326164557E-04  1.296077646E-04  1.296077646E-04  2.355761261E-04
+  2.586338826E-04  2.586338826E-04  5.194057388E-04  6.533127225E-04  6.597713653E-04
+  6.597713653E-04  1.624147355E-03  2.264531395E-03  2.264531395E-03  3.641230554E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.916764199E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.8795612985E-03
+   in units km/s:              1.92421
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4594413736E-03
+   in SI units K  :            145.07994
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.8795612985E-03
+   in units km/s:              1.92421
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4594413736E-03
+   in SI units K  :            145.07994
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1598697764E-02
+   in units km/s:              3.49746
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.8350843741E-03
+   in SI units K  :            263.69848
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.19 0.00 1.00
+ -7.214814940E-04 -7.214814940E-04  1.345220384E-04  1.345220384E-04  2.419887405E-04
+  2.576114701E-04  2.576114701E-04  5.259605037E-04  6.861671736E-04  6.861671736E-04
+  6.871534551E-04  1.633657223E-03  2.262491372E-03  2.262491372E-03  3.647544488E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.987462765E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.8520504455E-03
+   in units km/s:              1.86402
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4450710004E-03
+   in SI units K  :            140.54214
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.8520504455E-03
+   in units km/s:              1.86402
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4450710004E-03
+   in SI units K  :            140.54214
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1532734833E-02
+   in units km/s:              3.35315
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.8006284479E-03
+   in SI units K  :            252.81817
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.20 0.00 1.00
+ -7.104483647E-04 -7.104483647E-04  1.390370027E-04  1.390370027E-04  2.482931720E-04
+  2.564306702E-04  2.564306702E-04  5.326458427E-04  7.134304690E-04  7.134304690E-04
+  7.194379314E-04  1.643814576E-03  2.260304763E-03  2.260304763E-03  3.654086270E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.057893436E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.8256073328E-03
+   in units km/s:              1.80617
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4312583644E-03
+   in SI units K  :            136.18046
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.8256073328E-03
+   in units km/s:              1.80617
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4312583644E-03
+   in SI units K  :            136.18046
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1474374875E-02
+   in units km/s:              3.22548
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.7701439557E-03
+   in SI units K  :            243.19194
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.21 0.00 1.00
+ -6.996105742E-04 -6.996105742E-04  1.432014506E-04  1.432014506E-04  2.544869333E-04
+  2.551033071E-04  2.551033071E-04  5.394163203E-04  7.413466730E-04  7.413466730E-04
+  7.500734475E-04  1.654582924E-03  2.257974554E-03  2.257974554E-03  3.660817361E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.127703903E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.8003162281E-03
+   in units km/s:              1.75084
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4180474832E-03
+   in SI units K  :            132.00880
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.8003162281E-03
+   in units km/s:              1.75084
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4180474832E-03
+   in SI units K  :            132.00880
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1422262287E-02
+   in units km/s:              3.11147
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.7429227954E-03
+   in SI units K  :            234.59619
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.23 0.00 1.00
+ -6.890472888E-04 -6.890472888E-04  1.470594330E-04  1.470594330E-04  2.536425241E-04
+  2.536425241E-04  2.605605672E-04  5.462277003E-04  7.697018953E-04  7.697018953E-04
+  7.789953646E-04  1.665913844E-03  2.255505238E-03  2.255505238E-03  3.667697744E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.196559411E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.7762176422E-03
+   in units km/s:              1.69812
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4054595175E-03
+   in SI units K  :            128.03384
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.7762176422E-03
+   in units km/s:              1.69812
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.4054595175E-03
+   in SI units K  :            128.03384
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1375305922E-02
+   in units km/s:              3.00874
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.7183950034E-03
+   in SI units K  :            226.85093
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.24 0.00 1.00
+ -6.788232597E-04 -6.788232597E-04  1.506499720E-04  1.506499720E-04  2.520622409E-04
+  2.520622409E-04  2.665005612E-04  5.530371757E-04  7.982864562E-04  7.982864562E-04
+  8.061641551E-04  1.677746537E-03  2.252903037E-03  2.252903037E-03  3.674686128E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.264145725E-03
+ Speed of sound for this q and mode:
+   in atomic units:     0.7533184111E-03
+   in units km/s:              1.64803
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.3934980383E-03
+   in SI units K  :            124.25671
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.7533184111E-03
+   in units km/s:              1.64803
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.3934980383E-03
+   in SI units K  :            124.25671
+
+ Speed of sound for this q and mode:
+   in atomic units:     0.1332624073E-02
+   in units km/s:              2.91537
+ Partial Debye temperature for this q and mode:
+   in atomic units:     0.6961000168E-03
+   in SI units K  :            219.81074
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.25 0.00 1.00
+ -6.689895479E-04 -6.689895479E-04  1.540071178E-04  1.540071178E-04  2.503767603E-04
+  2.503767603E-04  2.722912118E-04  5.598035511E-04  8.268976446E-04  8.268976446E-04
+  8.315630132E-04  1.690007922E-03  2.250176126E-03  2.250176126E-03  3.681740173E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.330171036E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.26 0.00 1.00
+ -6.595848424E-04 -6.595848424E-04  1.571602139E-04  1.571602139E-04  2.486004925E-04
+  2.486004925E-04  2.779158254E-04  5.664873822E-04  8.551955929E-04  8.553416894E-04
+  8.553416894E-04  1.702613305E-03  2.247334848E-03  2.247334848E-03  3.688816728E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.394366818E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.28 0.00 1.00
+ -6.506371434E-04 -6.506371434E-04  1.601342712E-04  1.601342712E-04  2.467477733E-04
+  2.467477733E-04  2.833574958E-04  5.730510800E-04  8.770836398E-04  8.834349870E-04
+  8.834349870E-04  1.715467594E-03  2.244391921E-03  2.244391921E-03  3.695872086E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.456487757E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.29 0.00 1.00
+ -6.421655948E-04 -6.421655948E-04  1.629503810E-04  1.629503810E-04  2.448327545E-04
+  2.448327545E-04  2.885996046E-04  5.794589852E-04  8.972644334E-04  9.110046748E-04
+  9.110046748E-04  1.728467009E-03  2.241362619E-03  2.241362619E-03  3.702862246E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.516310973E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.30 0.00 1.00
+ -6.341822965E-04 -6.341822965E-04  1.656261179E-04  1.656261179E-04  2.428693522E-04
+  2.428693522E-04  2.936261404E-04  5.856774176E-04  9.157880558E-04  9.378886813E-04
+  9.378886813E-04  1.741501154E-03  2.238264923E-03  2.238264923E-03  3.709743199E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.573634762E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.31 0.00 1.00
+ -6.266939725E-04 -6.266939725E-04  1.681759016E-04  1.681759016E-04  2.408712457E-04
+  2.408712457E-04  2.984218977E-04  5.916747061E-04  9.327145668E-04  9.639353951E-04
+  9.639353951E-04  1.754455319E-03  2.235119629E-03  2.235119629E-03  3.716471218E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.628277053E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.33 0.00 1.00
+ -6.197034257E-04 -6.197034257E-04  1.706112948E-04  1.706112948E-04  2.388519252E-04
+  2.388519252E-04  3.029725944E-04  5.974212034E-04  9.481111937E-04  9.890030940E-04
+  9.890030940E-04  1.767212850E-03  2.231950391E-03  2.231950391E-03  3.723003156E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.680073778E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.34 0.00 1.00
+ -6.132107469E-04 -6.132107469E-04  1.729412180E-04  1.729412180E-04  2.368247930E-04
+  2.368247930E-04  3.072649373E-04  6.028892883E-04  9.620496518E-04  1.012959263E-03
+  1.012959263E-03  1.779657462E-03  2.228783693E-03  2.228783693E-03  3.729296751E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.728877266E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.35 0.00 1.00
+ -6.072142795E-04 -6.072142795E-04  1.751720657E-04  1.751720657E-04  2.348033309E-04
+  2.348033309E-04  3.112866510E-04  6.080533594E-04  9.746036897E-04  1.035679913E-03
+  1.035679913E-03  1.791675354E-03  2.225648727E-03  2.225648727E-03  3.735310940E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.774554754E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.36 0.00 1.00
+ -6.017113573E-04 -6.017113573E-04  1.773076999E-04  1.773076999E-04  2.328013510E-04
+  2.328013510E-04  3.150264841E-04  6.128898226E-04  9.858469309E-04  1.057048976E-03
+  1.057048976E-03  1.803157080E-03  2.222577159E-03  2.222577159E-03  3.741006167E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.816987071E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.38 0.00 1.00
+ -5.966988456E-04 -5.966988456E-04  1.793492979E-04  1.793492979E-04  2.308333598E-04
+  2.308333598E-04  3.184742010E-04  6.173770736E-04  9.958510475E-04  1.076957858E-03
+  1.076957858E-03  1.813999087E-03  2.219602773E-03  2.219602773E-03  3.746344687E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.856067491E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.39 0.00 1.00
+ -5.921735194E-04 -5.921735194E-04  1.812950170E-04  1.812950170E-04  2.289150706E-04
+  2.289150706E-04  3.216205642E-04  6.214954785E-04  1.004684274E-03  1.095305178E-03
+  1.095305178E-03  1.824104959E-03  2.216760971E-03  2.216760971E-03  3.751290869E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.891700789E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.40 0.00 1.00
+ -5.881323108E-04 -5.881323108E-04  1.831394383E-04  1.831394383E-04  2.270641085E-04
+  2.270641085E-04  3.244573122E-04  6.252273530E-04  1.012410247E-03  1.111996724E-03
+  1.111996724E-03  1.833386334E-03  2.214088135E-03  2.214088135E-03  3.755811484E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.923802460E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.41 0.00 1.00
+ -5.845724568E-04 -5.845724568E-04  1.848727528E-04  1.848727528E-04  2.253009461E-04
+  2.253009461E-04  3.269771349E-04  6.285569410E-04  1.019087128E-03  1.126945634E-03
+  1.126945634E-03  1.841763559E-03  2.211620846E-03  2.211620846E-03  3.759875979E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.952298093E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.42 0.00 1.00
+ -5.814915735E-04 -5.814915735E-04  1.864796896E-04  1.864796896E-04  2.236500752E-04
+  2.236500752E-04  3.291736491E-04  6.314703943E-04  1.024766984E-03  1.140072780E-03
+  1.140072780E-03  1.849166115E-03  2.209394971E-03  2.209394971E-03  3.763456738E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.977122882E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.44 0.00 1.00
+ -5.788876793E-04 -5.788876793E-04  1.879382886E-04  1.879382886E-04  2.221413132E-04
+  2.221413132E-04  3.310413751E-04  6.339557533E-04  1.029495357E-03  1.151307341E-03
+  1.151307341E-03  1.855532858E-03  2.207444654E-03  2.207444654E-03  3.766529314E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  6.998221247E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.45 0.00 1.00
+ -5.767591843E-04 -5.767591843E-04  1.892188665E-04  1.892188665E-04  2.208109010E-04
+  2.208109010E-04  3.325757147E-04  6.360029293E-04  1.033310996E-03  1.160587505E-03
+  1.160587505E-03  1.860812127E-03  2.205801248E-03  2.205801248E-03  3.769072646E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.015546542E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.46 0.00 1.00
+ -5.751048615E-04 -5.751048615E-04  1.902839655E-04  1.902839655E-04  2.197016023E-04
+  2.197016023E-04  3.337729325E-04  6.376036898E-04  1.036245697E-03  1.167861243E-03
+  1.167861243E-03  1.864961762E-03  2.204492238E-03  2.204492238E-03  3.771069238E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.029060848E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.47 0.00 1.00
+ -5.739238088E-04 -5.739238088E-04  1.910906278E-04  1.910906278E-04  2.188604673E-04
+  2.188604673E-04  3.346301403E-04  6.387516453E-04  1.038324221E-03  1.173087089E-03
+  1.173087089E-03  1.867949065E-03  2.203540236E-03  2.203540236E-03  3.772505320E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.038734807E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.49 0.00 1.00
+ -5.732154132E-04 -5.732154132E-04  1.915964125E-04  1.915964125E-04  2.183328419E-04
+  2.183328419E-04  3.351452840E-04  6.394422391E-04  1.039564258E-03  1.176234846E-03
+  1.176234846E-03  1.869750744E-03  2.202962091E-03  2.202962091E-03  3.773370965E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.044547523E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.50 0.00 1.00
+ -5.729793200E-04 -5.729793200E-04  1.917690688E-04  1.917690688E-04  2.181527129E-04
+  2.181527129E-04  3.353171349E-04  6.396727404E-04  1.039976425E-03  1.177286153E-03
+  1.177286153E-03  1.870352852E-03  2.202768203E-03  2.202768203E-03  3.773660181E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.046486484E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.01 0.50 0.00 1.00
+ -5.720302376E-04 -5.696122041E-04  1.917088094E-04  1.917806600E-04  2.202773884E-04
+  2.227853073E-04  3.358086254E-04  6.385319363E-04  1.038599495E-03  1.177266783E-03
+  1.178793846E-03  1.870310181E-03  2.202674360E-03  2.203422024E-03  3.773943994E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.052130484E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.03 0.50 0.00 1.00
+ -5.692060957E-04 -5.594413483E-04  1.915295909E-04  1.918153587E-04  2.265936500E-04
+  2.359663248E-04  3.373964284E-04  6.350884098E-04  1.034668153E-03  1.177208793E-03
+  1.183133800E-03  1.870181095E-03  2.202392643E-03  2.205376673E-03  3.774796205E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.068749840E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.04 0.50 0.00 1.00
+ -5.645769869E-04 -5.422515942E-04  1.912360447E-04  1.918729402E-04  2.369426839E-04
+  2.558172053E-04  3.404934589E-04  6.292798232E-04  1.028683637E-03  1.177112536E-03
+  1.189852197E-03  1.869962410E-03  2.201922489E-03  2.208611716E-03  3.776219059E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.095588810E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.05 0.50 0.00 1.00
+ -5.582619738E-04 -5.176618026E-04  1.908357306E-04  1.919530321E-04  2.510998585E-04
+  2.796866318E-04  3.461175937E-04  6.210055164E-04  1.021253742E-03  1.176978601E-03
+  1.198415184E-03  1.869648948E-03  2.201262994E-03  2.213093104E-03  3.778216079E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.131821620E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.06 0.50 0.00 1.00
+ -5.504312223E-04 -4.850903209E-04  1.903389025E-04  1.920551165E-04  2.688126167E-04
+  3.039342096E-04  3.566491425E-04  6.101308832E-04  1.012945960E-03  1.176807806E-03
+  1.208348375E-03  1.869233723E-03  2.200412946E-03  2.218773231E-03  3.780791749E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.176856559E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.07 0.50 0.00 1.00
+ -5.413064804E-04 -4.437092890E-04  1.897581883E-04  1.921785346E-04  2.898255997E-04
+  3.242144856E-04  3.758296004E-04  5.964923121E-04  1.004228489E-03  1.176601193E-03
+  1.219286271E-03  1.868708177E-03  2.199370886E-03  2.225591074E-03  3.783951063E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.230510052E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.09 0.50 0.00 1.00
+ -5.311575137E-04 -3.924051829E-04  1.891081906E-04  1.923224909E-04  3.138874107E-04
+  3.403509076E-04  4.040752561E-04  5.799010790E-04  9.954646883E-04  1.176360027E-03
+  1.230967023E-03  1.868062456E-03  2.198135182E-03  2.233472484E-03  3.787698973E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.293121736E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.10 0.50 0.00 1.00
+ -5.202921257E-04 -3.297942801E-04  1.884050114E-04  1.924860593E-04  3.407425069E-04
+  3.571334899E-04  4.379174308E-04  5.601437209E-04  9.869256564E-04  1.176085781E-03
+  1.243209308E-03  1.867285708E-03  2.196704124E-03  2.242330682E-03  3.792039732E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.365661402E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.11 0.50 0.00 1.00
+ -5.090385393E-04 -2.542575748E-04  1.876657012E-04  1.926681896E-04  3.701165259E-04
+  3.793079489E-04  4.751795502E-04  5.369754556E-04  9.788047948E-04  1.175780134E-03
+  1.255888992E-03  1.866366377E-03  2.195076026E-03  2.252067031E-03  3.796976152E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.449788382E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.12 0.50 0.00 1.00
+ -4.977213780E-04 -1.620967941E-04  1.869076110E-04  1.928677154E-04  4.017040599E-04
+  4.101969273E-04  5.101019278E-04  5.155584602E-04  9.712305007E-04  1.175444954E-03
+  1.268920750E-03  1.865292497E-03  2.193249360E-03  2.262572114E-03  3.802508794E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.548368750E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.14 0.50 0.00 1.00
+ -4.866354649E-04  4.992628558E-05  1.861475760E-04  1.930833622E-04  4.351654539E-04
+  4.495614794E-04  4.791419825E-04  5.598660961E-04  9.642773819E-04  1.175082295E-03
+  1.282244832E-03  1.864051951E-03  2.191222895E-03  2.273727159E-03  3.808635118E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.712749201E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.15 0.50 0.00 1.00
+ -4.760234679E-04  1.463068894E-04  1.854007035E-04  1.933137563E-04  4.435576547E-04
+  4.701346868E-04  4.924679811E-04  6.091495286E-04  9.579768496E-04  1.174694377E-03
+  1.295817882E-03  1.862632703E-03  2.188995860E-03  2.285405801E-03  3.815348613E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.822589909E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.16 0.50 0.00 1.00
+ -4.660626250E-04  1.817913370E-04  1.846779625E-04  1.935574345E-04  4.025197549E-04
+  5.062356078E-04  5.335684600E-04  6.633668161E-04  9.523273094E-04  1.174283578E-03
+  1.309606648E-03  1.861023001E-03  2.186568127E-03  2.297476164E-03  3.822637956E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.901788766E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.17 0.50 0.00 1.00
+ -4.568625867E-04  1.839790825E-04  1.938128542E-04  2.002987985E-04  3.546244477E-04
+  5.431009342E-04  5.707261137E-04  7.209659240E-04  9.473036286E-04  1.173852417E-03
+  1.323583721E-03  1.859211533E-03  2.183940405E-03  2.309803203E-03  3.830486207E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  7.969413341E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.19 0.50 0.00 1.00
+ -4.484727094E-04  1.832576584E-04  1.940784041E-04  2.107446677E-04  2.971920677E-04
+  5.803885328E-04  6.040764419E-04  7.799847976E-04  9.428653984E-04  1.173403540E-03
+  1.337724659E-03  1.857187564E-03  2.181114461E-03  2.322251221E-03  3.838870102E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.027333403E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.20 0.50 0.00 1.00
+ -4.408948842E-04  1.819183485E-04  1.943524145E-04  2.167444307E-04  2.242407315E-04
+  6.177918098E-04  6.342935775E-04  8.389637949E-04  9.389636514E-04  1.172939702E-03
+  1.352006081E-03  1.854941034E-03  2.178093352E-03  2.334686479E-03  3.847759473E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.073399997E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.21 0.50 0.00 1.00
+ -4.340978240E-04  1.031616837E-04  1.836284388E-04  1.946331689E-04  2.200524457E-04
+  6.550437399E-04  6.619379980E-04  8.970334991E-04  9.355459422E-04  1.172463754E-03
+  1.366404412E-03  1.852462647E-03  2.174881674E-03  2.346979780E-03  3.857116814E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.093624087E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.23 0.50 0.00 1.00
+ -4.280299346E-04 -1.679875705E-04  1.827555584E-04  1.949189150E-04  2.216164530E-04
+  6.873877339E-04  6.919158645E-04  9.325599156E-04  9.537129621E-04  1.171978623E-03
+  1.380895106E-03  1.849743948E-03  2.171485834E-03  2.359008938E-03  3.866897052E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.034429699E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.24 0.50 0.00 1.00
+ -4.226294157E-04 -2.591165879E-04  1.824151812E-04  1.952078761E-04  2.219919192E-04
+  7.108936777E-04  7.282141843E-04  9.299556133E-04  1.008735471E-03  1.171487294E-03
+  1.395452166E-03  1.846777402E-03  2.167914320E-03  2.370661022E-03  3.877047511E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.062503816E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.25 0.50 0.00 1.00
+ -4.178313877E-04 -3.251323682E-04  1.822460614E-04  1.954982621E-04  2.215271279E-04
+  7.326308099E-04  7.637736623E-04  9.276868121E-04  1.061945278E-03  1.170992791E-03
+  1.410047888E-03  1.843556482E-03  2.164177998E-03  2.381834312E-03  3.887508111E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.100230920E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.26 0.50 0.00 1.00
+ -4.135724606E-04 -3.790204345E-04  1.821999784E-04  1.957882810E-04  2.204536252E-04
+  7.527301762E-04  7.984525207E-04  9.257116663E-04  1.113242328E-03  1.170498163E-03
+  1.424652727E-03  1.840075795E-03  2.160290398E-03  2.392439911E-03  3.898211786E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.141077230E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.28 0.50 0.00 1.00
+ -4.251361281E-04 -4.097933689E-04  1.822598771E-04  1.960761499E-04  2.189336448E-04
+  7.712970113E-04  8.321269994E-04  9.239928828E-04  1.162553337E-03  1.170006460E-03
+  1.439235231E-03  1.836331235E-03  2.156268007E-03  2.402402976E-03  3.909085114E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.182819714E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.29 0.50 0.00 1.00
+ -4.655664041E-04 -4.064402690E-04  1.824145618E-04  1.963601055E-04  2.170864503E-04
+  7.884207113E-04  8.646868682E-04  9.224976018E-04  1.169520717E-03  1.209816624E-03
+  1.453761992E-03  1.832320210E-03  2.152130542E-03  2.411663564E-03  3.920049146E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.224361211E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.30 0.50 0.00 1.00
+ -5.014988784E-04 -4.034651771E-04  1.826536205E-04  1.966384152E-04  2.150036853E-04
+  8.041802572E-04  8.960317585E-04  9.211971093E-04  1.169043934E-03  1.254974047E-03
+  1.468197567E-03  1.828041948E-03  2.147901209E-03  2.420177101E-03  3.931020406E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.265048501E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.31 0.50 0.00 1.00
+ -5.336842508E-04 -4.008258933E-04  1.829661198E-04  1.969093868E-04  2.127586762E-04
+  8.186471332E-04  9.200664646E-04  9.260682654E-04  1.168579058E-03  1.297966704E-03
+  1.482504314E-03  1.823497913E-03  2.143606906E-03  2.427914503E-03  3.941912007E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.304443653E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.33 0.50 0.00 1.00
+ -5.626323456E-04 -3.984856467E-04  1.833403338E-04  1.971713785E-04  2.104122521E-04
+  8.318868719E-04  9.190841007E-04  9.547077312E-04  1.168128965E-03  1.338732631E-03
+  1.496642094E-03  1.818692386E-03  2.139278380E-03  2.434861971E-03  3.952634870E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.342227986E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.34 0.50 0.00 1.00
+ -5.887079515E-04 -3.964126084E-04  1.837638245E-04  1.974228082E-04  2.080164725E-04
+  8.439598546E-04  9.182314291E-04  9.818646146E-04  1.167696440E-03  1.377205649E-03
+  1.510567771E-03  1.813633255E-03  2.134950291E-03  2.441020484E-03  3.963098990E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.378155662E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.35 0.50 0.00 1.00
+ -6.121825516E-04 -3.945793630E-04  1.842236566E-04  1.976621628E-04  2.056170476E-04
+  8.549217150E-04  9.174924700E-04  1.007455368E-03  1.167284164E-03  1.413314886E-03
+  1.524234409E-03  1.808333114E-03  2.130661165E-03  2.446405029E-03  3.973214701E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.412028987E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.36 0.50 0.00 1.00
+ -6.332643606E-04 -3.929623913E-04  1.847066611E-04  1.978880060E-04  2.032549139E-04
+  8.648235394E-04  9.168535175E-04  1.031397760E-03  1.166894691E-03  1.446984765E-03
+  1.537590045E-03  1.802810778E-03  2.126453205E-03  2.451043556E-03  3.982893929E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.443684308E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.38 0.50 0.00 1.00
+ -6.521167747E-04 -3.915415900E-04  1.851997089E-04  1.980989867E-04  2.009672414E-04
+  8.737119727E-04  9.163028437E-04  1.053610606E-03  1.166530438E-03  1.478135380E-03
+  1.550575852E-03  1.797093402E-03  2.122371927E-03  2.454975672E-03  3.992051375E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.472983520E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.39 0.50 0.00 1.00
+ -6.688702190E-04 -3.902998418E-04  1.856899738E-04  1.982938461E-04  1.987880491E-04
+  8.816292837E-04  9.158304410E-04  1.074013872E-03  1.166193664E-03  1.506683219E-03
+  1.563123435E-03  1.791219465E-03  2.118465588E-03  2.458251040E-03  4.000605629E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.499808723E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.40 0.50 0.00 1.00
+ -6.836300323E-04 -3.892226384E-04  1.861651759E-04  1.967485402E-04  1.984714246E-04
+  8.886134217E-04  9.154278028E-04  1.092529147E-03  1.165886461E-03  1.532542273E-03
+  1.575150902E-03  1.785242949E-03  2.114784388E-03  2.460927480E-03  4.008480176E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.524058735E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.41 0.50 0.00 1.00
+ -6.964818692E-04 -3.882977571E-04  1.866137982E-04  1.948772355E-04  1.986306679E-04
+  8.946980749E-04  9.150877371E-04  1.109080440E-03  1.165610738E-03  1.555625536E-03
+  1.586557267E-03  1.779239181E-03  2.111379429E-03  2.463068726E-03  4.015604304E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.545646755E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.42 0.50 0.00 1.00
+ -7.074954874E-04 -3.875149857E-04  1.870252763E-04  1.931999596E-04  1.987706323E-04
+  8.999127354E-04  9.148042116E-04  1.123595296E-03  1.165368209E-03  1.575846929E-03
+  1.597214740E-03  1.773312765E-03  2.108301434E-03  2.464741853E-03  4.021913896E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.564498732E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.44 0.50 0.00 1.00
+ -7.167274505E-04 -3.868658931E-04  1.873901585E-04  1.917397240E-04  1.988904902E-04
+  9.042827686E-04  9.145722255E-04  1.136006165E-03  1.165160381E-03  1.593123599E-03
+  1.606958812E-03  1.767607695E-03  2.105599265E-03  2.466014386E-03  4.027352103E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.580552214E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.45 0.50 0.00 1.00
+ -7.242230795E-04 -3.863436403E-04  1.877002396E-04  1.905165429E-04  1.989895338E-04
+  9.078294852E-04  9.143877058E-04  1.146251957E-03  1.164988546E-03  1.607378558E-03
+  1.615577354E-03  1.762318432E-03  2.103318283E-03  2.466951171E-03  4.031869920E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.593755505E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.46 0.50 0.00 1.00
+ -7.300178676E-04 -3.859428270E-04  1.879486692E-04  1.895472140E-04  1.990671791E-04
+  9.105702103E-04  9.142474241E-04  1.154279691E-03  1.164853776E-03  1.618543501E-03
+  1.622803310E-03  1.757697369E-03  2.101498647E-03  2.467611133E-03  4.035426652E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.604067041E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.47 0.50 0.00 1.00
+ -7.341384994E-04 -3.856593720E-04  1.881300362E-04  1.888450931E-04  1.991229687E-04
+  9.125183465E-04  9.141489322E-04  1.160046115E-03  1.164756907E-03  1.626561627E-03
+  1.628321710E-03  1.754047935E-03  2.100173670E-03  2.468044116E-03  4.037990277E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.611454931E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.49 0.50 0.00 1.00
+ -7.366035674E-04 -3.854904227E-04  1.882404317E-04  1.884198878E-04  1.991565742E-04
+  9.136834267E-04  9.140905144E-04  1.163519149E-03  1.164698544E-03  1.631390226E-03
+  1.631807486E-03  1.751686884E-03  2.099368336E-03  2.468288046E-03  4.039537732E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.615896624E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.00 1.00
+ -7.374240471E-04 -3.854342924E-04  1.882774937E-04  1.882774937E-04  1.991677981E-04
+  9.140711540E-04  9.140711540E-04  1.164679049E-03  1.164679049E-03  1.633002760E-03
+  1.633002760E-03  1.750867077E-03  2.099098141E-03  2.468366662E-03  4.040055100E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.617378676E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.01 1.00
+ -7.373802159E-04 -3.806719572E-04  1.883450402E-04  1.883450402E-04  1.992102044E-04
+  9.110717438E-04  9.110717438E-04  1.166624000E-03  1.166624000E-03  1.633199180E-03
+  1.633199180E-03  1.750773498E-03  2.099554374E-03  2.468052273E-03  4.040259606E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.619138854E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.03 1.00
+ -7.372489771E-04 -3.660420182E-04  1.885468588E-04  1.885468588E-04  1.993370528E-04
+  9.023282041E-04  9.023282041E-04  1.172202798E-03  1.172202798E-03  1.633785211E-03
+  1.633785211E-03  1.750493382E-03  2.100916022E-03  2.467110803E-03  4.040873346E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.624582877E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.04 1.00
+ -7.370310932E-04 -3.403663856E-04  1.888805020E-04  1.888805020E-04  1.995472368E-04
+  8.884809611E-04  8.884809611E-04  1.180770629E-03  1.180770629E-03  1.634751248E-03
+  1.634751248E-03  1.750028594E-03  2.103162111E-03  2.465547343E-03  4.041896949E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.634275717E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.05 1.00
+ -7.367278316E-04 -3.010032616E-04  1.893419390E-04  1.893419390E-04  1.998389307E-04
+  8.703006803E-04  8.703006803E-04  1.191548495E-03  1.191548495E-03  1.636081554E-03
+  1.636081554E-03  1.749382222E-03  2.106258239E-03  2.463370361E-03  4.043331325E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.649497661E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.06 1.00
+ -7.363409577E-04 -2.416462281E-04  1.899256243E-04  1.899256243E-04  2.002096174E-04
+  8.484865560E-04  8.484865560E-04  1.203823339E-03  1.203823339E-03  1.637754654E-03
+  1.637754654E-03  1.748558555E-03  2.110157402E-03  2.460591671E-03  4.045177461E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.673343934E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.07 1.00
+ -7.358727269E-04 -1.392985374E-04  1.906245830E-04  1.906245830E-04  2.006561250E-04
+  8.235810832E-04  8.235810832E-04  1.217030898E-03  1.217030898E-03  1.639743873E-03
+  1.639743873E-03  1.747563047E-03  2.114801097E-03  2.457226397E-03  4.047436143E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.717236210E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.09 1.00
+ -7.353258735E-04  1.616777531E-04  1.914305025E-04  1.914305025E-04  2.011746728E-04
+  7.959637240E-04  7.959637240E-04  1.230758706E-03  1.230758706E-03  1.642017987E-03
+  1.642017987E-03  1.746402276E-03  2.120120680E-03  2.453292922E-03  4.050107619E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.858895944E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.10 1.00
+ -7.347035975E-04  1.923338143E-04  1.923338143E-04  2.017609250E-04  2.792439735E-04
+  7.658743366E-04  7.658743366E-04  1.244718078E-03  1.244718078E-03  1.644541973E-03
+  1.644541973E-03  1.745083890E-03  2.126038923E-03  2.448812823E-03  4.053191202E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.907182271E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.11 1.00
+ -7.340095489E-04  1.933237390E-04  1.933237390E-04  2.024100501E-04  3.685258308E-04
+  7.334389100E-04  7.334389100E-04  1.258712042E-03  1.258712042E-03  1.647277829E-03
+  1.647277829E-03  1.743616549E-03  2.132471729E-03  2.443810797E-03  4.056684834E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.939507640E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.12 1.00
+ -7.332478091E-04  1.943882519E-04  1.943882519E-04  2.031167851E-04  4.464422546E-04
+  6.986873564E-04  6.986873564E-04  1.272608671E-03  1.272608671E-03  1.650185427E-03
+  1.650185427E-03  1.742009855E-03  2.139329944E-03  2.438314574E-03  4.060584628E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.964144822E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.14 1.00
+ -7.324228710E-04  1.955138870E-04  1.955138870E-04  2.038755029E-04  5.177952021E-04
+  6.615605491E-04  6.615605491E-04  1.286321240E-03  1.286321240E-03  1.653223381E-03
+  1.653223381E-03  1.740274280E-03  2.146521213E-03  2.432354812E-03  4.064884397E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.983260325E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.15 1.00
+ -7.315396156E-04  1.966852113E-04  1.966852113E-04  2.046802812E-04  5.846547193E-04
+  6.219052772E-04  6.219052772E-04  1.299794083E-03  1.299794083E-03  1.656349887E-03
+  1.656349887E-03  1.738421089E-03  2.153951841E-03  2.425964981E-03  4.069575193E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.997588702E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.16 1.00
+ -7.306032872E-04  1.978835823E-04  1.978835823E-04  2.055249715E-04  5.794540742E-04
+  5.794540742E-04  6.480870305E-04  1.312992662E-03  1.312992662E-03  1.659523517E-03
+  1.659523517E-03  1.736462253E-03  2.161528589E-03  2.419181232E-03  4.074644872E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  9.007266667E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.17 1.00
+ -7.296194656E-04  1.990841877E-04  1.990841877E-04  2.064032675E-04  5.337822286E-04
+  5.337822286E-04  7.086970021E-04  1.325896578E-03  1.325896578E-03  1.662703960E-03
+  1.662703960E-03  1.734410365E-03  2.169160378E-03  2.412042250E-03  4.080077711E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  9.012052708E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.19 1.00
+ -7.285940366E-04  2.002483472E-04  2.002483472E-04  2.073087705E-04  4.842240270E-04
+  4.842240270E-04  7.668469946E-04  1.338494623E-03  1.338494623E-03  1.665852660E-03
+  1.665852660E-03  1.732278544E-03  2.176759859E-03  2.404589087E-03  4.085854083E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  9.011341308E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.20 1.00
+ -7.275331599E-04  2.012999446E-04  2.012999446E-04  2.082350519E-04  4.297059457E-04
+  4.297059457E-04  8.227598248E-04  1.350781256E-03  1.350781256E-03  1.668933387E-03
+  1.668933387E-03  1.730080351E-03  2.184244820E-03  2.396864984E-03  4.091950208E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  9.004021573E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.21 1.00
+ -7.264432354E-04  2.020300202E-04  2.020300202E-04  2.091757114E-04  3.683960143E-04
+  3.683960143E-04  8.765725919E-04  1.362754058E-03  1.362754058E-03  1.671912699E-03
+  1.671912699E-03  1.727829687E-03  2.191539408E-03  2.388915171E-03  4.098338009E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.988056463E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.23 1.00
+ -7.253308672E-04  2.014335248E-04  2.014335248E-04  2.101244309E-04  2.970784709E-04
+  2.970784709E-04  9.283670727E-04  1.374411902E-03  1.374411902E-03  1.674760328E-03
+  1.674760328E-03  1.725540704E-03  2.198575145E-03  2.380786650E-03  4.104985057E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.959208322E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.24 1.00
+ -7.242028260E-04  1.801091015E-04  1.801091015E-04  2.110750223E-04  2.231271821E-04
+  2.231271821E-04  9.781879234E-04  1.385753625E-03  1.385753625E-03  1.677449477E-03
+  1.677449477E-03  1.723227710E-03  2.205291742E-03  2.372527960E-03  4.111854638E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.905420470E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.25 1.00
+ -7.230660095E-04 -8.850218409E-05 -8.850218409E-05  2.114092801E-04  2.114092801E-04
+  2.120214706E-04  1.026054089E-03  1.396777062E-03  1.396777062E-03  1.679957050E-03
+  1.679957050E-03  1.720905077E-03  2.211637708E-03  2.364188925E-03  4.118905917E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.664964797E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.26 1.00
+ -7.219274017E-04 -2.273872097E-04 -2.273872097E-04  2.111465598E-04  2.111465598E-04
+  2.129579707E-04  1.071966216E-03  1.407478361E-03  1.407478361E-03  1.682263821E-03
+  1.682263821E-03  1.718587149E-03  2.217570752E-03  2.355820378E-03  4.126094227E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.564036178E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.28 1.00
+ -7.207940307E-04 -3.073760076E-04 -3.073760076E-04  2.118597211E-04  2.118597211E-04
+  2.138789591E-04  1.115911612E-03  1.417851476E-03  1.417851476E-03  1.684354560E-03
+  1.684354560E-03  1.716288155E-03  2.223058001E-03  2.347473874E-03  4.133371447E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.521283758E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.29 1.00
+ -7.196729252E-04 -3.684099159E-04 -3.684099159E-04  2.128103106E-04  2.128103106E-04
+  2.147791392E-04  1.157867626E-03  1.427887817E-03  1.427887817E-03  1.686218117E-03
+  1.686218117E-03  1.714022122E-03  2.228076042E-03  2.339201382E-03  4.140686481E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.495986262E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.30 1.00
+ -7.185710707E-04 -4.186381495E-04 -4.186381495E-04  2.138290696E-04  2.138290696E-04
+  2.156535019E-04  1.197804013E-03  1.437575988E-03  1.437575988E-03  1.687847495E-03
+  1.687847495E-03  1.711802794E-03  2.232610802E-03  2.331054962E-03  4.147985816E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.479784812E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.31 1.00
+ -7.174953647E-04 -4.614583281E-04 -4.614583281E-04  2.148540584E-04  2.148540584E-04
+  2.164973407E-04  1.235684601E-03  1.446901606E-03  1.446901606E-03  1.689239894E-03
+  1.689239894E-03  1.709643551E-03  2.236657292E-03  2.323086427E-03  4.155214138E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.469181222E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.33 1.00
+ -7.164525719E-04 -4.986701422E-04 -4.986701422E-04  2.158558066E-04  2.158558066E-04
+  2.173062627E-04  1.271468496E-03  1.455847170E-03  1.455847170E-03  1.690396753E-03
+  1.690396753E-03  1.707557339E-03  2.240219214E-03  2.315346990E-03  4.162315000E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.462309952E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.34 1.00
+ -7.154492791E-04 -5.313595380E-04 -5.313595380E-04  2.168176567E-04  2.168176567E-04
+  2.180761944E-04  1.305110987E-03  1.464391973E-03  1.464391973E-03  1.691323775E-03
+  1.691323775E-03  1.705556594E-03  2.243308451E-03  2.307886906E-03  4.169231527E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.458034557E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.35 1.00
+ -7.144918511E-04 -5.602383210E-04 -5.602383210E-04  2.177290129E-04  2.177290129E-04
+  2.188033847E-04  1.336564263E-03  1.472512057E-03  1.472512057E-03  1.692030934E-03
+  1.692030934E-03  1.703653178E-03  2.245944436E-03  2.300755105E-03  4.175907119E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.455601500E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.36 1.00
+ -7.135863871E-04 -5.858003807E-04 -5.858003807E-04  2.185825698E-04  2.185825698E-04
+  2.194844036E-04  1.365778034E-03  1.480180220E-03  1.480180220E-03  1.692532447E-03
+  1.692532447E-03  1.701858319E-03  2.248153406E-03  2.293998815E-03  4.182286164E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.454481233E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.38 1.00
+ -7.127386780E-04 -6.084027030E-04 -6.084027030E-04  2.193730144E-04  2.193730144E-04
+  2.201161395E-04  1.392700139E-03  1.487366097E-03  1.487366097E-03  1.692846683E-03
+  1.692846683E-03  1.700182554E-03  2.249967519E-03  2.287663195E-03  4.188314730E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.454285891E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.39 1.00
+ -7.119541653E-04 -6.283111485E-04 -6.283111485E-04  2.200963490E-04  2.200963490E-04
+  2.206957928E-04  1.417277200E-03  1.494036349E-03  1.494036349E-03  1.692995973E-03
+  1.692995973E-03  1.698635674E-03  2.251423839E-03  2.281790964E-03  4.193941228E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.454722789E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.40 1.00
+ -7.112379028E-04 -6.457280469E-04 -6.457280469E-04  2.207495048E-04  2.207495048E-04
+  2.212208690E-04  1.439455378E-03  1.500155004E-03  1.500155004E-03  1.693006276E-03
+  1.693006276E-03  1.697226678E-03  2.252563156E-03  2.276422045E-03  4.199117033E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.455566365E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.41 1.00
+ -7.105945193E-04 -6.608096812E-04 -6.608096812E-04  2.213301016E-04  2.213301016E-04
+  2.216891701E-04  1.459181273E-03  1.505684006E-03  1.505684006E-03  1.692906638E-03
+  1.692906638E-03  1.695963732E-03  2.253428642E-03  2.271593216E-03  4.203797064E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.456640354E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.42 1.00
+ -7.100281845E-04 -6.736778031E-04 -6.736778031E-04  2.218362891E-04  2.218362891E-04
+  2.220987853E-04  1.476402998E-03  1.510584036E-03  1.510584036E-03  1.692728388E-03
+  1.692728388E-03  1.694854129E-03  2.254064355E-03  2.267337787E-03  4.207940301E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.457805995E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.44 1.00
+ -7.095425785E-04 -6.844274466E-04 -6.844274466E-04  2.222666348E-04  2.222666348E-04
+  2.224480818E-04  1.491071401E-03  1.514815637E-03  1.514815637E-03  1.692504018E-03
+  1.692504018E-03  1.693904257E-03  2.254513579E-03  2.263685295E-03  4.211510255E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.458953989E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.45 1.00
+ -7.091408640E-04 -6.931323435E-04 -6.931323435E-04  2.226200414E-04  2.226200414E-04
+  2.227356960E-04  1.503141442E-03  1.518340677E-03  1.518340677E-03  1.692265745E-03
+  1.692265745E-03  1.693119567E-03  2.254817084E-03  2.260661227E-03  4.214475367E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.459998880E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.46 1.00
+ -7.088256622E-04 -6.998487223E-04 -6.998487223E-04  2.228956858E-04  2.228956858E-04
+  2.229605248E-04  1.512573622E-03  1.521124090E-03  1.521124090E-03  1.692043772E-03
+  1.692043772E-03  1.692504556E-03  2.255011347E-03  2.258286786E-03  4.216809351E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.460875088E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.47 1.00
+ -7.085990329E-04 -7.046179729E-04 -7.046179729E-04  2.230929722E-04  2.230929722E-04
+  2.231217183E-04  1.519335408E-03  1.523135800E-03  1.523135800E-03  1.691864380E-03
+  1.691864380E-03  1.692062737E-03  2.255126859E-03  2.256578679E-03  4.218491477E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.461534102E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.49 1.00
+ -7.084624590E-04 -7.074684829E-04 -7.074684829E-04  2.232114986E-04  2.232114986E-04
+  2.232186741E-04  1.523402508E-03  1.524352623E-03  1.524352623E-03  1.691748036E-03
+  1.691748036E-03  1.691796634E-03  2.255186611E-03  2.255548960E-03  4.219506780E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.461942530E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.50 0.50 0.50 1.00
+ -7.084168348E-04 -7.084168348E-04 -7.084168348E-04  2.232510326E-04  2.232510326E-04
+  2.232510326E-04  1.524759903E-03  1.524759903E-03  1.524759903E-03  1.691707765E-03
+  1.691707765E-03  1.691707765E-03  2.255204909E-03  2.255204909E-03  4.219846223E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  8.462080818E-03
+- Creating HDf5 file WITHOUT MPI-IO support: agnbo3_phonons_222_dipdipo_PHBST.nc
+
+================================================================================
+
+ Treat the second list of vectors 
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.58 0.58 0.58 0.00
+ -8.331420312E-04 -8.331420312E-04  0.000000000E+00  0.000000000E+00  0.000000000E+00
+  2.564160670E-04  2.595256866E-04  2.595256867E-04  4.661120635E-04  4.661120635E-04
+  4.661120635E-04  1.561713198E-03  2.277938143E-03  2.277938143E-03  3.593469112E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.109289082E-03
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 1.00 0.00 0.00
+ -8.331420312E-04 -8.331420312E-04  0.000000000E+00  0.000000000E+00  0.000000000E+00
+  2.564160670E-04  2.595256866E-04  2.595256867E-04  4.661120635E-04  4.661120635E-04
+  4.661120635E-04  1.561713198E-03  2.277938143E-03  2.277938143E-03  3.593469112E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  5.109289082E-03
+ Proc.   0 individual time (sec): cpu=          0.6  wall=          0.8
+
+================================================================================
+
++Total cpu time      0.650  and wall time      0.782 sec
+
+ anaddb : the run completed succesfully.
+--- !FinalSummary
+program: anaddb
+version: 10.0.0.3
+start_datetime: Fri Dec 04 11:31:51 2026
+end_datetime: Fri Dec 04 11:31:52 2026
+overall_cpu_time:           0.6
+overall_wall_time:           0.8
+mpi_procs: 1
+omp_threads: 1
+...
