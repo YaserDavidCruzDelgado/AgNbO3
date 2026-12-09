@@ -1,0 +1,367 @@
+
+.Version 10.0.0.3 of ANADDB, released May 2025.
+.(MPI version, prepared for a x86_64_linux_gnu11.4 computer) 
+
+.Copyright (C) 1998-2025 ABINIT group . 
+ ANADDB comes with ABSOLUTELY NO WARRANTY.
+ It is free software, and you are welcome to redistribute it
+ under certain conditions (GNU General Public License,
+ see ~abinit/COPYING or http://www.gnu.org/copyleft/gpl.txt).
+
+ ABINIT is a project of the Universite Catholique de Louvain,
+ Corning Inc. and other collaborators, see ~abinit/doc/developers/contributors.txt .
+ Please read https://docs.abinit.org/theory/acknowledgments for suggested
+ acknowledgments of the ABINIT effort.
+ For more information, see https://www.abinit.org .
+
+.Starting date : Wed  9 Dec 2026.
+- ( at 11h57 )
+  
+-instrng: 22 lines of input have been read from file anaddb_eigendisplacement.abi
+
+- Name for formatted output file: gamma_modes.abo
+- Input derivative database: gamma_DDB
+- Root name for output files set to: gamma_modes
+ Opening DDB file: gamma_DDB
+-instrng: 22 lines of input have been read from file anaddb_eigendisplacement.abi
+
+
+================================================================================
+
+ -outvars_anaddb: echo values of input variables ----------------------
+
+ Miscellaneous information :
+       eivec         2
+         asr         1
+ First list of wavevector (reduced coord.) :
+       nph1l         1
+       qph1l
+                     0.00000000E+00  0.00000000E+00  0.00000000E+00    1.000E+00
+
+================================================================================
+
+ read the DDB information and perform some checks
+
+
+  ==== Info on the Cryst% object ====
+ Real(R)+Recip(G) space primitive vectors, cartesian coordinates (Bohr,Bohr^-1):
+ R(1)=  7.4619616  0.0000000  0.0000000  G(1)=  0.1340130  0.0000000  0.0000000
+ R(2)=  0.0000000  7.4619616  0.0000000  G(2)=  0.0000000  0.1340130  0.0000000
+ R(3)=  0.0000000  0.0000000  7.4619616  G(3)=  0.0000000  0.0000000  0.1340130
+ Unit cell volume ucvol=  4.1548852E+02 bohr^3
+ Angles (23,13,12)=  9.00000000E+01  9.00000000E+01  9.00000000E+01 degrees
+ Time-reversal symmetry is present
+ Reduced atomic positions [iatom, xred, symbol]:
+    1)    0.0000000  0.0000000  0.0000000  Ag
+    2)    0.5000000  0.5000000  0.5000000  Nb
+    3)    0.5000000  0.5000000  0.0000000   O
+    4)    0.5000000  0.0000000  0.5000000   O
+    5)    0.0000000  0.5000000  0.5000000   O
+
+ DDB file with 1 blocks has been read.
+- Creating HDf5 file WITHOUT MPI-IO support: gamma_modes_anaddb.nc
+
+--- !WARNING
+src_file: anaddb.F90
+src_line: 331
+message: |
+    
+     The DDB file does not contain the derivatives w.r.t. electric field perturbation. 
+     The program will continue by setting the electronic dielectric tensor to 1. 
+
+...
+
+
+================================================================================
+
+ Treat the first list of vectors 
+
+ 
+ phonon wavelength (reduced coordinates) , norm, and energies in hartree
+  0.00 0.00 0.00 1.00
+ -8.331421899E-04 -8.331421899E-04 -8.331421899E-04  0.000000000E+00  0.000000000E+00
+  0.000000000E+00  2.595258117E-04  2.595258117E-04  2.595258118E-04  4.661117256E-04
+  4.661117256E-04  4.661117256E-04  2.277938260E-03  2.277938260E-03  2.277938260E-03
+
+ Zero Point Motion energy (sum of freqs/2)=  3.255650410E-03
+
+ Eigendisplacements 
+ (will be given, for each mode : in cartesian coordinates
+   for each atom the real part of the displacement vector,
+   then the imaginary part of the displacement vector - absolute values smaller than 1.0d-7 are set to zero)
+  Mode number    1   Energy   -8.331422E-04
+ Attention : low frequency mode.
+   (Could be unstable or acoustic mode)
+   1  0.00000000E+00  0.00000000E+00 -1.28562151E-04
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2  0.00000000E+00  0.00000000E+00 -1.31261106E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3  0.00000000E+00  0.00000000E+00  2.51186042E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4  0.00000000E+00  0.00000000E+00  2.98845494E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5  0.00000000E+00  0.00000000E+00  2.98845494E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number    2   Energy   -8.331422E-04
+ Attention : low frequency mode.
+   (Could be unstable or acoustic mode)
+   1  0.00000000E+00 -1.28562151E-04  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2  0.00000000E+00 -1.31261106E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3  0.00000000E+00  2.98845494E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4  0.00000000E+00  2.51186042E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5  0.00000000E+00  2.98845494E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number    3   Energy   -8.331422E-04
+ Attention : low frequency mode.
+   (Could be unstable or acoustic mode)
+   1  1.28562151E-04  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2  1.31261106E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3 -2.98845494E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4 -2.98845494E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5 -2.51186042E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number    4   Energy    0.000000E+00
+ Attention : low frequency mode.
+   (Could be unstable or acoustic mode)
+   1  0.00000000E+00  0.00000000E+00  1.48497214E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2  0.00000000E+00  0.00000000E+00  1.48496400E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3  0.00000000E+00  0.00000000E+00  1.48498777E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4  0.00000000E+00  0.00000000E+00  1.48499367E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5  0.00000000E+00  0.00000000E+00  1.48499367E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number    5   Energy    0.000000E+00
+ Attention : low frequency mode.
+   (Could be unstable or acoustic mode)
+   1  0.00000000E+00 -1.48497214E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2  0.00000000E+00 -1.48496400E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3  0.00000000E+00 -1.48499367E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4  0.00000000E+00 -1.48498777E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5  0.00000000E+00 -1.48499367E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number    6   Energy    0.000000E+00
+ Attention : low frequency mode.
+   (Could be unstable or acoustic mode)
+   1  1.48497214E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2  1.48496400E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3  1.48499367E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4  1.48499367E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5  1.48498777E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number    7   Energy    2.595258E-04
+   1  0.00000000E+00  0.00000000E+00  1.69221968E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2  0.00000000E+00  0.00000000E+00 -1.40156198E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3  0.00000000E+00  0.00000000E+00 -1.16860126E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4  0.00000000E+00  0.00000000E+00 -1.05084413E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5  0.00000000E+00  0.00000000E+00 -1.05084413E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number    8   Energy    2.595258E-04
+   1  0.00000000E+00 -1.69221968E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2  0.00000000E+00  1.40156198E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3  0.00000000E+00  1.05084413E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4  0.00000000E+00  1.16860126E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5  0.00000000E+00  1.05084413E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number    9   Energy    2.595258E-04
+   1  1.69221968E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2 -1.40156198E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3 -1.05084413E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4 -1.05084413E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5 -1.16860126E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number   10   Energy    4.661117E-04
+   1  0.00000000E+00  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2  0.00000000E+00  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3  0.00000000E+00  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4  0.00000000E+00  0.00000000E+00 -4.14050300E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5  0.00000000E+00  0.00000000E+00  4.14050300E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number   11   Energy    4.661117E-04
+   1  0.00000000E+00  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2  0.00000000E+00  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3  0.00000000E+00 -4.14050300E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4  0.00000000E+00  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5  0.00000000E+00  4.14050300E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number   12   Energy    4.661117E-04
+   1  0.00000000E+00  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2  0.00000000E+00  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3  4.14050300E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4 -4.14050300E-03  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5  0.00000000E+00  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number   13   Energy    2.277938E-03
+   1  0.00000000E+00  0.00000000E+00  1.92889893E-05
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2  0.00000000E+00  0.00000000E+00 -1.10502766E-04
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3  0.00000000E+00  0.00000000E+00  4.94037142E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4  0.00000000E+00  0.00000000E+00 -2.21436730E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5  0.00000000E+00  0.00000000E+00 -2.21436730E-03
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number   14   Energy    2.277938E-03
+   1  0.00000000E+00 -1.92889893E-05  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2  0.00000000E+00  1.10502766E-04  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3 -1.27139821E-07  2.21436730E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4 -1.27139821E-07 -4.94037141E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5  2.83655714E-07  2.21436730E-03  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+  Mode number   15   Energy    2.277938E-03
+   1  1.92889893E-05  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   2 -1.10502766E-04  0.00000000E+00  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   3 -2.21436730E-03 -1.27139821E-07  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   4 -2.21436730E-03  2.83655714E-07  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+   5  4.94037141E-03 -1.27139821E-07  0.00000000E+00
+      0.00000000E+00  0.00000000E+00  0.00000000E+00
+
+ symlatt: the Bravais lattice is cP (primitive cubic)
+ symspgr: spgroup= 221  Pm -3 m   (=Oh^1)
+ symspgr: optical characteristics = isotropic
+ symanal : the symmetry operation no.   1 is the identity
+ symanal : the symmetry operation no.   2 is an inversion
+ symanal : the symmetry operation no.   3 is a 2-axis
+ symanal : the symmetry operation no.   4 is a mirror plane
+ symanal : the symmetry operation no.   5 is a 2-axis
+ symanal : the symmetry operation no.   6 is a mirror plane
+ symanal : the symmetry operation no.   7 is a 2-axis
+ symanal : the symmetry operation no.   8 is a mirror plane
+ symanal : the symmetry operation no.   9 is a mirror plane
+ symanal : the symmetry operation no.  10 is a tertiary 2-axis
+ symanal : the symmetry operation no.  11 is a -4 axis
+ symanal : the symmetry operation no.  12 is a 4-axis
+ symanal : the symmetry operation no.  13 is a mirror plane
+ symanal : the symmetry operation no.  14 is a tertiary 2-axis
+ symanal : the symmetry operation no.  15 is a -4 axis
+ symanal : the symmetry operation no.  16 is a 4-axis
+ symanal : the symmetry operation no.  17 is a 3-axis
+ symanal : the symmetry operation no.  18 is a -3 axis
+ symanal : the symmetry operation no.  19 is a 3-axis
+ symanal : the symmetry operation no.  20 is a -3 axis
+ symanal : the symmetry operation no.  21 is a 3-axis
+ symanal : the symmetry operation no.  22 is a -3 axis
+ symanal : the symmetry operation no.  23 is a 3-axis
+ symanal : the symmetry operation no.  24 is a -3 axis
+ symanal : the symmetry operation no.  25 is a mirror plane
+ symanal : the symmetry operation no.  26 is a tertiary 2-axis
+ symanal : the symmetry operation no.  27 is a -4 axis
+ symanal : the symmetry operation no.  28 is a 4-axis
+ symanal : the symmetry operation no.  29 is a -4 axis
+ symanal : the symmetry operation no.  30 is a 4-axis
+ symanal : the symmetry operation no.  31 is a mirror plane
+ symanal : the symmetry operation no.  32 is a tertiary 2-axis
+ symanal : the symmetry operation no.  33 is a 3-axis
+ symanal : the symmetry operation no.  34 is a -3 axis
+ symanal : the symmetry operation no.  35 is a 3-axis
+ symanal : the symmetry operation no.  36 is a -3 axis
+ symanal : the symmetry operation no.  37 is a 3-axis
+ symanal : the symmetry operation no.  38 is a -3 axis
+ symanal : the symmetry operation no.  39 is a 3-axis
+ symanal : the symmetry operation no.  40 is a -3 axis
+ symanal : the symmetry operation no.  41 is a mirror plane
+ symanal : the symmetry operation no.  42 is a tertiary 2-axis
+ symanal : the symmetry operation no.  43 is a mirror plane
+ symanal : the symmetry operation no.  44 is a tertiary 2-axis
+ symanal : the symmetry operation no.  45 is a -4 axis
+ symanal : the symmetry operation no.  46 is a 4-axis
+ symanal : the symmetry operation no.  47 is a -4 axis
+ symanal : the symmetry operation no.  48 is a 4-axis
+
+ Analysis of degeneracies and characters (maximum tolerance=1.00E-06 a.u.)
+ For each vibration mode, or group of modes if degenerate,
+ the characters are given for each symmetry operation (see the list in the log file).
+ Symmetry characters of vibration mode #   1
+       degenerate with vibration modes #   2 to    3
+  3.0 -3.0 -1.0  1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0
+  0.0 -0.0 -0.0  0.0 -0.0  0.0  0.0 -0.0  1.0 -1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0
+  0.0 -0.0 -0.0  0.0  0.0 -0.0 -0.0  0.0  1.0 -1.0  1.0 -1.0 -1.0  1.0 -1.0  1.0
+ Symmetry characters of vibration mode #   4
+       degenerate with vibration modes #   5 to    6
+  3.0 -3.0 -1.0  1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0
+  0.0 -0.0  0.0 -0.0 -0.0  0.0 -0.0  0.0  1.0 -1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0
+  0.0 -0.0 -0.0  0.0 -0.0  0.0  0.0 -0.0  1.0 -1.0  1.0 -1.0 -1.0  1.0 -1.0  1.0
+ Symmetry characters of vibration mode #   7
+       degenerate with vibration modes #   8 to    9
+  3.0 -3.0 -1.0  1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0
+ -0.0  0.0 -0.0  0.0  0.0 -0.0  0.0 -0.0  1.0 -1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0
+ -0.0  0.0  0.0 -0.0  0.0 -0.0 -0.0  0.0  1.0 -1.0  1.0 -1.0 -1.0  1.0 -1.0  1.0
+ Symmetry characters of vibration mode #  10
+       degenerate with vibration modes #  11 to   12
+  3.0 -3.0 -1.0  1.0 -1.0  1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0  1.0 -1.0
+  0.0 -0.0  0.0 -0.0 -0.0  0.0 -0.0  0.0 -1.0  1.0  1.0 -1.0  1.0 -1.0 -1.0  1.0
+  0.0 -0.0 -0.0  0.0 -0.0  0.0  0.0 -0.0 -1.0  1.0 -1.0  1.0  1.0 -1.0  1.0 -1.0
+ Symmetry characters of vibration mode #  13
+       degenerate with vibration modes #  14 to   15
+  3.0 -3.0 -1.0  1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0  1.0 -1.0 -1.0  1.0
+  0.0 -0.0  0.0 -0.0 -0.0  0.0 -0.0  0.0  1.0 -1.0 -1.0  1.0 -1.0  1.0  1.0 -1.0
+  0.0 -0.0 -0.0  0.0 -0.0  0.0  0.0 -0.0  1.0 -1.0  1.0 -1.0 -1.0  1.0 -1.0  1.0
+- Creating HDf5 file WITHOUT MPI-IO support: gamma_modes_PHBST.nc
+ Proc.   0 individual time (sec): cpu=          0.0  wall=          0.2
+
+================================================================================
+
++Total cpu time      0.039  and wall time      0.168 sec
+
+ anaddb : the run completed succesfully.
+--- !FinalSummary
+program: anaddb
+version: 10.0.0.3
+start_datetime: Wed Dec 09 11:57:05 2026
+end_datetime: Wed Dec 09 11:57:05 2026
+overall_cpu_time:           0.0
+overall_wall_time:           0.2
+mpi_procs: 1
+omp_threads: 1
+...
