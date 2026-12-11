@@ -1,0 +1,2033 @@
+  ABINIT 10.0.0.3
+  
+-instrng: 98 lines of input have been read from file condens100_06.abi
+
+
+.Version 10.0.0.3 of ABINIT, released May 2025.
+.(MPI version, prepared for a x86_64_linux_gnu11.4 computer) 
+
+.Copyright (C) 1998-2025 ABINIT group . 
+ ABINIT comes with ABSOLUTELY NO WARRANTY.
+ It is free software, and you are welcome to redistribute it
+ under certain conditions (GNU General Public License,
+ see ~abinit/COPYING or http://www.gnu.org/copyleft/gpl.txt).
+
+ ABINIT is a project of the Universite Catholique de Louvain,
+ Corning Inc. and other collaborators, see ~abinit/doc/developers/contributors.txt .
+ Please read https://docs.abinit.org/theory/acknowledgments for suggested
+ acknowledgments of the ABINIT effort.
+ For more information, see https://www.abinit.org .
+
+.Starting date : Fri 11 Dec 2026.
+- ( at 13h36 )
+  
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+ === Build Information === 
+  Version       : 10.0.0.3
+  Build target  : x86_64_linux_gnu11.4
+  Build date    : 20250523
+
+ === Compiler Suite === 
+  C compiler       : gnu11.4
+  C++ compiler     : gnu11.4
+  Fortran compiler : gnu11.4
+  CFLAGS           : -g -O2  -O3 -march=x86-64-v3
+  CXXFLAGS         : -g -O2  -O2 -march=x86-64-v3
+  FCFLAGS          : -g -ffree-line-length-none -fallow-argument-mismatch -fopenmp  -ffr ...
+  FC_LDFLAGS       : 
+
+ === Optimizations === 
+  Debug level        : basic
+  Optimization level : safe
+  Architecture       : unknown_unknown
+
+ === Multicore === 
+  Parallel build : yes
+  Parallel I/O   : yes
+  openMP support : yes
+  GPU support    : 
+
+ === Connectors / Fallbacks === 
+  LINALG flavor  : auto
+  FFT flavor     : fftw3
+  HDF5           : yes
+  NetCDF         : yes
+  NetCDF Fortran : yes
+  LibXC          : yes
+  Wannier90      : no
+
+ === Experimental features === 
+  Exports             : @enable_exports@
+  GW double-precision : 
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ Default optimizations:
+   -O2
+
+
+ Optimizations for 43_ptgroups:
+   -O0
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ CPP options activated during the build:
+
+                    CC_GNU                   CXX_GNU                    FC_GNU
+ 
+ HAVE_FC_ALLOCATABLE_DT...             HAVE_FC_ASYNC         HAVE_FC_BACKTRACE
+ 
+  HAVE_FC_COMMAND_ARGUMENT      HAVE_FC_COMMAND_LINE        HAVE_FC_CONTIGUOUS
+ 
+           HAVE_FC_CPUTIME              HAVE_FC_EXIT             HAVE_FC_FLUSH
+ 
+             HAVE_FC_GAMMA            HAVE_FC_GETENV   HAVE_FC_IEEE_ARITHMETIC
+ 
+   HAVE_FC_IEEE_EXCEPTIONS          HAVE_FC_INT_QUAD             HAVE_FC_IOMSG
+ 
+     HAVE_FC_ISO_C_BINDING  HAVE_FC_ISO_FORTRAN_2008        HAVE_FC_LONG_LINES
+ 
+        HAVE_FC_MOVE_ALLOC  HAVE_FC_ON_THE_FLY_SHAPE           HAVE_FC_PRIVATE
+ 
+         HAVE_FC_PROTECTED           HAVE_FC_SHIFTLR         HAVE_FC_STREAM_IO
+ 
+            HAVE_FC_SYSTEM                HAVE_FFTW3        HAVE_FFTW3_THREADS
+ 
+          HAVE_FORTRAN2003                 HAVE_HDF5             HAVE_HDF5_MPI
+ 
+        HAVE_LIBPAW_ABINIT      HAVE_LIBTETRA_ABINIT                HAVE_LIBXC
+ 
+         HAVE_LINALG_AXPBY        HAVE_LINALG_GEMM3M HAVE_LINALG_OPENBLAS_T...
+ 
+     HAVE_LINALG_SCALAPACK                  HAVE_MPI                 HAVE_MPI2
+ 
+         HAVE_MPI2_INPLACE       HAVE_MPI_IALLGATHER       HAVE_MPI_IALLREDUCE
+ 
+        HAVE_MPI_IALLTOALL       HAVE_MPI_IALLTOALLV           HAVE_MPI_IBCAST
+ 
+         HAVE_MPI_IGATHERV        HAVE_MPI_INTEGER16               HAVE_MPI_IO
+ 
+ HAVE_MPI_TYPE_CREATE_S...               HAVE_NETCDF       HAVE_NETCDF_FORTRAN
+ 
+                HAVE_NUMPY         HAVE_OMP_COLLAPSE               HAVE_OPENMP
+ 
+             HAVE_OS_LINUX         HAVE_TIMER_ABINIT                  HAVE_XML
+ 
+ ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+- input  file    -> condens100_06.abi
+- output file    -> condens100_06.abo
+- root for input  files -> condens100_06i
+- root for output files -> condens100_06
+
+ abinit : after writing the name of files
+-instrng: 98 lines of input have been read from file condens100_06.abi
+
+ For atom type 1, psp file is /packages/pseudos/NC/PBEsol_SR_standard/Ag.psp8
+ For atom type 2, psp file is /packages/pseudos/NC/PBEsol_SR_standard/Nb.psp8
+ For atom type 3, psp file is /packages/pseudos/NC/PBEsol_SR_standard/O.psp8
+  read the values zionpsp= 19.0 , pspcod=   8 , lmax=   2
+  read the values zionpsp= 13.0 , pspcod=   8 , lmax=   2
+  read the values zionpsp=  6.0 , pspcod=   8 , lmax=   2
+
+ inpspheads: deduce mpsang = 3, n1xccc = 2501.
+
+======================================================= 
+ invars1m : enter jdtset= 0
+  xred   is defined in input file
+ ingeo: takes atomic coordinates from input array xred
+
+--- !COMMENT
+src_file: m_symfind.F90
+src_line: 831
+message: |
+    The tolerance on symmetries =   1.000E-05 is bigger than 1.0e-8.
+    In order to avoid spurious effects, the atomic coordinates have been
+    symmetrized before storing them in the dataset internal variable.
+    So, do not be surprised by the fact that your input variables (xcart, xred, ...)
+    do not correspond exactly to the ones echoed by ABINIT, the latter being used to do the calculations.
+    This is not a problem per se.
+    Still, in order to avoid this symmetrization (e.g. for specific debugging/development), decrease tolsym to 1.0e-8 or lower,
+    or (much preferred) use input primitive vectors that are accurate to better than 1.0e-8.
+    This message will only be printed once, even if there are other datasets where tolsym is bigger than 1.0e-8.
+...
+
+
+ symlatt: the Bravais lattice is cP (primitive cubic)
+
+--- !COMMENT
+src_file: m_symfind.F90
+src_line: 1298
+message: |
+    The Bravais lattice determined only from the primitive
+    vectors, bravais(1)=  7, is more symmetric
+    than the real one, iholohedry=  1, obtained by taking into
+    account the atomic positions. Start deforming the primitive vector set.
+...
+
+
+ symlatt: the Bravais lattice is mC (one-face-centered monoclinic)
+
+--- !COMMENT
+src_file: m_symfind.F90
+src_line: 1307
+message: |
+    The Bravais lattice determined from modified primitive
+    vectors, bravais(1)=  2, has a lower symmetry than before,
+    but is still more symmetric than the real one, iholohedry=  1
+    obtained by taking into account the atomic positions.
+...
+
+
+ symlatt: the Bravais lattice is aP (primitive triclinic)
+ symspgr: spgroup=   1  P1   (=C1^1)
+ Perdew, Burke & Ernzerhof SOL
+ J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke, Phys. Rev. Lett. 100, 136406 (2008)
+ Perdew, Burke & Ernzerhof SOL
+ J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke, Phys. Rev. Lett. 100, 136406 (2008)
+
+ For input ecut=  4.000000E+01 best grid ngfft=      45      45      45
+       max ecut=  4.289524E+01
+
+ ==== FFT mesh ====
+  FFT mesh divisions ........................    45   45   45
+  Augmented FFT divisions ...................    45   45   45
+  FFT algorithm .............................   312
+  FFT cache size ............................    16
+ getmpw: optimal value of mpw= 5058
+ Symmetries : space group P1 (#  1); Bravais aP (primitive triclinic)
+
+ getdim_nloc: deduce lmnmax  =  18, lnmax  =   6,
+                      lmnmaxso=  18, lnmaxso=   6.
+memory: analysis of memory needs
+================================================================================
+ Values of the parameters that define the memory need of the present run
+     intxc =       0    ionmov =       2      iscf =       7    lmnmax =       6
+     lnmax =       6     mgfft =      45  mpssoang =       3    mqgrid =    3001
+     natom =       5  nloc_mem =       1    nspden =       1   nspinor =       1
+    nsppol =       1      nsym =       1    n1xccc =    2501    ntypat =       3
+    occopt =       1   xclevel =       2
+-    mband =          26        mffmem =           1         mkmem =         112
+       mpw =        5058          nfft =       91125          nkpt =         112
+================================================================================
+P This job should need less than                     261.272 Mbytes of memory.
+  Rough estimation (10% accuracy) of disk space for files :
+_ WF disk file :    224.747 Mbytes ; DEN or POT disk file :      0.697 Mbytes.
+================================================================================
+
+ Biggest array : cg(disk), with    224.7471 MBytes.
+ memana : allocated an array of    224.747 Mbytes, for testing purposes.
+ memana: allocated     261.272Mbytes, for testing purposes. 
+ The job will continue.
+--------------------------------------------------------------------------------
+------------- Echo of variables that govern the present computation ------------
+--------------------------------------------------------------------------------
+-
+- outvars: echo of selected default values
+-   iomode0 =  0 , fftalg0 =312 , wfoptalg0 =  0
+-
+- outvars: echo of global parameters not present in the input file
+-  max_nthreads =    1
+-
+ -outvars: echo values of preprocessed input variables --------
+ 
+ These variables are accessible in NetCDF format (condens100_06_OUT.nc)
+
+            acell      7.4619615809E+00  7.4619615809E+00  7.4619615809E+00 Bohr
+              amu      1.07868200E+02  9.29063800E+01  1.59994000E+01
+             ecut      4.00000000E+01 Hartree
+           ecutsm      5.00000000E-01 Hartree
+-          fftalg         312
+           iatfix        2
+           ionmov           2
+           istwfk        2    0    0    3    0    0    0    0    0    0
+                         0    0    0    0    0    0    6    0    0    7
+                         0    0    0    0    0    0    0    0    0    0
+                         0    0    0    0    0    0    0    0    0    0
+                         0    0    0    0    0    0    0    0    0    0
+                       outvar_i_n : Printing only first  50 k-points.
+              ixc     -116133
+              kpt      0.00000000E+00  0.00000000E+00  0.00000000E+00
+                       1.66666667E-01  0.00000000E+00  0.00000000E+00
+                       3.33333333E-01  0.00000000E+00  0.00000000E+00
+                       5.00000000E-01  0.00000000E+00  0.00000000E+00
+                       0.00000000E+00  1.66666667E-01  0.00000000E+00
+                       1.66666667E-01  1.66666667E-01  0.00000000E+00
+                       3.33333333E-01  1.66666667E-01  0.00000000E+00
+                       5.00000000E-01  1.66666667E-01  0.00000000E+00
+                      -3.33333333E-01  1.66666667E-01  0.00000000E+00
+                      -1.66666667E-01  1.66666667E-01  0.00000000E+00
+                       0.00000000E+00  3.33333333E-01  0.00000000E+00
+                       1.66666667E-01  3.33333333E-01  0.00000000E+00
+                       3.33333333E-01  3.33333333E-01  0.00000000E+00
+                       5.00000000E-01  3.33333333E-01  0.00000000E+00
+                      -3.33333333E-01  3.33333333E-01  0.00000000E+00
+                      -1.66666667E-01  3.33333333E-01  0.00000000E+00
+                       0.00000000E+00  5.00000000E-01  0.00000000E+00
+                       1.66666667E-01  5.00000000E-01  0.00000000E+00
+                       3.33333333E-01  5.00000000E-01  0.00000000E+00
+                       5.00000000E-01  5.00000000E-01  0.00000000E+00
+                       0.00000000E+00  0.00000000E+00  1.66666667E-01
+                       1.66666667E-01  0.00000000E+00  1.66666667E-01
+                       3.33333333E-01  0.00000000E+00  1.66666667E-01
+                       5.00000000E-01  0.00000000E+00  1.66666667E-01
+                      -3.33333333E-01  0.00000000E+00  1.66666667E-01
+                      -1.66666667E-01  0.00000000E+00  1.66666667E-01
+                       0.00000000E+00  1.66666667E-01  1.66666667E-01
+                       1.66666667E-01  1.66666667E-01  1.66666667E-01
+                       3.33333333E-01  1.66666667E-01  1.66666667E-01
+                       5.00000000E-01  1.66666667E-01  1.66666667E-01
+                      -3.33333333E-01  1.66666667E-01  1.66666667E-01
+                      -1.66666667E-01  1.66666667E-01  1.66666667E-01
+                       0.00000000E+00  3.33333333E-01  1.66666667E-01
+                       1.66666667E-01  3.33333333E-01  1.66666667E-01
+                       3.33333333E-01  3.33333333E-01  1.66666667E-01
+                       5.00000000E-01  3.33333333E-01  1.66666667E-01
+                      -3.33333333E-01  3.33333333E-01  1.66666667E-01
+                      -1.66666667E-01  3.33333333E-01  1.66666667E-01
+                       0.00000000E+00  5.00000000E-01  1.66666667E-01
+                       1.66666667E-01  5.00000000E-01  1.66666667E-01
+                       3.33333333E-01  5.00000000E-01  1.66666667E-01
+                       5.00000000E-01  5.00000000E-01  1.66666667E-01
+                      -3.33333333E-01  5.00000000E-01  1.66666667E-01
+                      -1.66666667E-01  5.00000000E-01  1.66666667E-01
+                       0.00000000E+00 -3.33333333E-01  1.66666667E-01
+                       1.66666667E-01 -3.33333333E-01  1.66666667E-01
+                       3.33333333E-01 -3.33333333E-01  1.66666667E-01
+                       5.00000000E-01 -3.33333333E-01  1.66666667E-01
+                      -3.33333333E-01 -3.33333333E-01  1.66666667E-01
+                      -1.66666667E-01 -3.33333333E-01  1.66666667E-01
+                       outvar_i_n : Printing only first  50 k-points.
+         kptrlatt        6    0    0      0    6    0      0    0    6
+          kptrlen      4.47717695E+01
+P           mkmem         112
+           natfix           1
+            natom           5
+            nband          26
+            ngfft          45      45      45
+             nkpt         112
+            nstep         100
+             nsym           1
+            ntime         100
+           ntypat           3
+              occ      2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  0.000000
+          optcell           2
+           prtden           0
+            prtwf           0
+          spgroup           1
+           tolmxf      5.00000000E-04
+           tolvrs      1.00000000E-12
+            typat      1  2  3  3  3
+              wtk        0.00463    0.00926    0.00926    0.00463    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00463    0.00926
+                         0.00926    0.00463    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926
+                       outvars : Printing only first  50 k-points.
+           xangst     -1.5309042831E-02  5.2755506847E-05  1.8272491516E-04
+                       1.8180455591E+00  1.9748886307E+00  1.9762156108E+00
+                       2.3302247461E+00  1.9731236430E+00 -3.5702428797E-03
+                       2.3302247461E+00 -1.0307842941E-03  1.9701023678E+00
+                       2.9912177611E-01  1.9731236430E+00  1.9701023678E+00
+            xcart     -2.8929898307E-02  9.9693459942E-05  3.4530004730E-04
+                       3.4356082039E+00  3.7319986549E+00  3.7345062840E+00
+                       4.4034865981E+00  3.7286633115E+00 -6.7467812704E-03
+                       4.4034865981E+00 -1.9479000179E-03  3.7229539290E+00
+                       5.6525823724E-01  3.7286633115E+00  3.7229539290E+00
+             xred     -3.8769830149E-03  1.3360221553E-05  4.6274701840E-05
+                       4.6041622791E-01  5.0013640709E-01  5.0047246203E-01
+                       5.9012453366E-01  4.9968942765E-01 -9.0415652738E-04
+                       5.9012453366E-01 -2.6104396234E-04  4.9892429606E-01
+                       7.5751962953E-02  4.9968942765E-01  4.9892429606E-01
+            znucl       47.00000   41.00000    8.00000
+
+================================================================================
+
+ chkinp: Checking input parameters for consistency.
+ Perdew, Burke & Ernzerhof SOL
+ J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke, Phys. Rev. Lett. 100, 136406 (2008)
+ Perdew, Burke & Ernzerhof SOL
+ J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke, Phys. Rev. Lett. 100, 136406 (2008)
+
+ DATA TYPE INFORMATION: 
+ REAL:      Data type name: REAL(DP) 
+            Kind value:      8
+            Precision:      15
+            Smallest nonnegligible quantity relative to 1:  0.22204460E-015
+            Smallest positive number:                       0.22250739E-307
+            Largest representable number:                   0.17976931E+309
+ INTEGER:   Data type name: INTEGER(default) 
+            Kind value: 4
+            Bit size:   32
+            Largest representable number: 2147483647
+ LOGICAL:   Data type name: LOGICAL 
+            Kind value: 4
+ CHARACTER: Data type name: CHARACTER             Kind value: 1
+
+  ==== OpenMP parallelism is ON ====
+- Max_threads:       1
+- Num_threads:       1
+- Num_procs:         48
+- Dynamic:           F
+ 
+  ==== Using MPI-2 specifications ==== 
+  MPI-IO support is ON
+  xmpi_tag_ub ................   2147483647
+  xmpi_bsize_ch ..............            1
+  xmpi_bsize_int .............            4
+  xmpi_bsize_sp ..............            4
+  xmpi_bsize_dp ..............            8
+  xmpi_bsize_spc .............            8
+  xmpi_bsize_dpc .............           16
+  xmpio_bsize_frm ............            4
+  xmpi_address_kind ..........            8
+  xmpi_offset_kind ...........            8
+  MPI_WTICK ..................    1.0000000000000001E-009
+
+================================================================================
+== DATASET  1 ==================================================================
+-   mpi_nproc: 1, omp_nthreads: 1 (-1 if OMP is not activated)
+
+
+--- !COMMENT
+src_file: m_xgScalapack.F90
+src_line: 241
+message: |
+    xgScalapack in auto mode
+...
+
+
+ getdim_nloc: deduce lmnmax  =  18, lnmax  =   6,
+                      lmnmaxso=  18, lnmaxso=   6.
+ Perdew, Burke & Ernzerhof SOL
+ J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke, Phys. Rev. Lett. 100, 136406 (2008)
+ Perdew, Burke & Ernzerhof SOL
+ J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, and K. Burke, Phys. Rev. Lett. 100, 136406 (2008)
+
+ Unit cell volume ucvol=  4.1548852E+02 bohr^3
+ Angles (23,13,12)=  9.00000000E+01  9.00000000E+01  9.00000000E+01 degrees
+
+ getcut: wavevector=  0.0000  0.0000  0.0000  ngfft=  45  45  45
+         ecut(hartree)=     40.000   => boxcut(ratio)=   2.07112
+- pspini: atom type   1  psp file is /packages/pseudos/NC/PBEsol_SR_standard/Ag.psp8
+- pspatm: opening atomic psp file    /packages/pseudos/NC/PBEsol_SR_standard/Ag.psp8
+- Ag    ONCVPSP-3.3.0  r_core=   1.41384   1.46535   1.61207
+- 47.00000  19.00000    180112                znucl, zion, pspdat
+    8 -116133    2    4       600   0.00000   pspcod,pspxc,lmax,lloc,mmax,r2well
+    5.99000000000000    7.00000000000000    0.00000000000000   rchrg,fchrg,qchrg
+     nproj     2     2     2
+     extension_switch     1
+  valence charge (before rescaling) integrates to:    18.965719459533858     
+  pspatm : epsatm=   27.64581383
+         --- l  ekb(1:nproj) -->
+             0    9.559407   -0.398585
+             1    3.418858   -0.136622
+             2   -1.644397   -0.401551
+ pspatm: atomic psp has been read  and splines computed
+
+- pspini: atom type   2  psp file is /packages/pseudos/NC/PBEsol_SR_standard/Nb.psp8
+- pspatm: opening atomic psp file    /packages/pseudos/NC/PBEsol_SR_standard/Nb.psp8
+- Nb    ONCVPSP-3.3.0  r_core=   1.50879   1.40458   1.40458
+- 41.00000  13.00000    180112                znucl, zion, pspdat
+    8 -116133    2    4       600   0.00000   pspcod,pspxc,lmax,lloc,mmax,r2well
+    5.99000000000000    5.00000000000000    0.00000000000000   rchrg,fchrg,qchrg
+     nproj     2     2     2
+     extension_switch     1
+  valence charge (before rescaling) integrates to:    12.888176262818170     
+  pspatm : epsatm=   15.66753381
+         --- l  ekb(1:nproj) -->
+             0   12.953547    1.345168
+             1    7.772306    0.779703
+             2    3.518917    1.091480
+ pspatm: atomic psp has been read  and splines computed
+
+- pspini: atom type   3  psp file is /packages/pseudos/NC/PBEsol_SR_standard/O.psp8
+- pspatm: opening atomic psp file    /packages/pseudos/NC/PBEsol_SR_standard/O.psp8
+- O     ONCVPSP-3.3.0  r_core=   1.35509   1.45563   1.26150
+-  8.00000   6.00000    180112                znucl, zion, pspdat
+    8 -116133    2    4       600   0.00000   pspcod,pspxc,lmax,lloc,mmax,r2well
+    5.99000000000000    4.00000000000000    0.00000000000000   rchrg,fchrg,qchrg
+     nproj     2     2     1
+     extension_switch     1
+  valence charge (before rescaling) integrates to:    5.9990494529924749     
+  pspatm : epsatm=    6.22910522
+         --- l  ekb(1:nproj) -->
+             0    6.050032    0.820363
+             1   -4.739617   -1.153841
+             2   -1.335834
+ pspatm: atomic psp has been read  and splines computed
+
+   3.10003316E+03                                ecore*ucvol(ha*bohr**3)
+ ==== Info on pseudopotentials ====
+  Norm-conserving pseudopotentials
+  Number of pseudopotentials ..    3
+  Number of types of atoms   ..    3
+  Scalar calculation (no spin-orbit term)
+  Nonlocal part applied using Legendre polynomials
+  Max number of non-local projectors over l and type   2
+  Highest angular momentum +1 .......   3
+  Max number of (l,n)   components ..   6
+  Max number of (l,m,n) components ..   6
+
+ Pseudo-Core Charge Info: 
+   Number of radial points for pseudo-core charge .. 2501
+   XC core-correction treatment (optnlxccc) ........    1
+   Radius for pseudo-core charge for each type ..... 
+
+  - Atom type    1 has pseudo-core radius ..       5.9900
+  - Atom type    2 has pseudo-core radius ..       5.9900
+  - Atom type    3 has pseudo-core radius ..       5.9900
+
+ Info on the Q-grid used for form factors in spline form: 
+   Number of q-points for radial functions ffspl ..   3001
+   Number of q-points for vlspl ...................   3001
+   vloc is computed in Reciprocal Space
+   model core charge treated in real-space
+
+  XC functional for type 1 is -116133
+  Pseudo valence available: yes
+  XC functional for type 2 is -116133
+  Pseudo valence available: yes
+  XC functional for type 3 is -116133
+  Pseudo valence available: yes
+
+ wfconv:    26 bands initialized randomly with npw=  2473, for ikpt=     1
+ wfconv:    26 bands initialized randomly with npw=  5025, for ikpt=     2
+ wfconv:    26 bands initialized randomly with npw=  5025, for ikpt=     3
+ wfconv:    26 bands initialized randomly with npw=  2515, for ikpt=     4
+ wfconv:    26 bands initialized randomly with npw=  5025, for ikpt=     5
+ wfconv:    26 bands initialized randomly with npw=  5025, for ikpt=     6
+ wfconv:    26 bands initialized randomly with npw=  5040, for ikpt=     7
+ wfconv:    26 bands initialized randomly with npw=  5022, for ikpt=     8
+ wfconv:    26 bands initialized randomly with npw=  5040, for ikpt=     9
+ wfconv:    26 bands initialized randomly with npw=  5025, for ikpt=    10
+ wfconv:    26 bands initialized randomly with npw=  5025, for ikpt=    11
+ wfconv:    26 bands initialized randomly with npw=  5040, for ikpt=    12
+ wfconv:    26 bands initialized randomly with npw=  5011, for ikpt=    13
+ wfconv:    26 bands initialized randomly with npw=  5018, for ikpt=    14
+ wfconv:    26 bands initialized randomly with npw=  5011, for ikpt=    15
+ wfconv:    26 bands initialized randomly with npw=  5040, for ikpt=    16
+ wfconv:    26 bands initialized randomly with npw=  2515, for ikpt=    17
+ wfconv:    26 bands initialized randomly with npw=  5022, for ikpt=    18
+ wfconv:    26 bands initialized randomly with npw=  5018, for ikpt=    19
+ wfconv:    26 bands initialized randomly with npw=  2528, for ikpt=    20
+ wfconv:    26 bands initialized randomly with npw=  5025, for ikpt=    21
+ wfconv:    26 bands initialized randomly with npw=  5025, for ikpt=    22
+ wfconv:    26 bands initialized randomly with npw=  5040, for ikpt=    23
+ wfconv:    26 bands initialized randomly with npw=  5022, for ikpt=    24
+ wfconv:    26 bands initialized randomly with npw=  5040, for ikpt=    25
+ wfconv:    26 bands initialized randomly with npw=  5025, for ikpt=    26
+ wfconv:    26 bands initialized randomly with npw=  5025, for ikpt=    27
+ wfconv:    26 bands initialized randomly with npw=  5058, for ikpt=    28
+ wfconv:    26 bands initialized randomly with npw=  5015, for ikpt=    29
+ wfconv:    26 bands initialized randomly with npw=  5000, for ikpt=    30
+ wfconv:    26 bands initialized randomly with npw=  5015, for ikpt=    31
+ wfconv:    26 bands initialized randomly with npw=  5058, for ikpt=    32
+ wfconv:    26 bands initialized randomly with npw=  5040, for ikpt=    33
+ wfconv:    26 bands initialized randomly with npw=  5015, for ikpt=    34
+ wfconv:    26 bands initialized randomly with npw=  5009, for ikpt=    35
+ wfconv:    26 bands initialized randomly with npw=  5024, for ikpt=    36
+ wfconv:    26 bands initialized randomly with npw=  5009, for ikpt=    37
+ wfconv:    26 bands initialized randomly with npw=  5015, for ikpt=    38
+ wfconv:    26 bands initialized randomly with npw=  5022, for ikpt=    39
+ wfconv:    26 bands initialized randomly with npw=  5000, for ikpt=    40
+ wfconv:    26 bands initialized randomly with npw=  5024, for ikpt=    41
+ wfconv:    26 bands initialized randomly with npw=  5028, for ikpt=    42
+ wfconv:    26 bands initialized randomly with npw=  5024, for ikpt=    43
+ wfconv:    26 bands initialized randomly with npw=  5000, for ikpt=    44
+ wfconv:    26 bands initialized randomly with npw=  5040, for ikpt=    45
+ wfconv:    26 bands initialized randomly with npw=  5015, for ikpt=    46
+ wfconv:    26 bands initialized randomly with npw=  5009, for ikpt=    47
+ wfconv:    26 bands initialized randomly with npw=  5024, for ikpt=    48
+ wfconv:    26 bands initialized randomly with npw=  5009, for ikpt=    49
+ wfconv:    26 bands initialized randomly with npw=  5015, for ikpt=    50
+_setup2: Arith. and geom. avg. npw (full set) are    5020.921    5020.899
+ initro: for itypat=  1, take pseudo charge density from pp file
+ initro: for itypat=  2, take pseudo charge density from pp file
+ initro: for itypat=  3, take pseudo charge density from pp file
+
+================================================================================
+
+=== [ionmov= 2] Broyden-Fletcher-Goldfarb-Shanno method (forces)            
+================================================================================
+
+--- Iteration: (  1/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+ -2.89298983069765E-02  9.96934599421328E-05  3.45300047298535E-04
+  3.43560820388001E+00  3.73199865491620E+00  3.73450628395172E+00
+  4.40348659813166E+00  3.72866331149735E+00 -6.74678127044387E-03
+  4.40348659813174E+00 -1.94790001792786E-03  3.72295392895316E+00
+  5.65258237235533E-01  3.72866331149734E+00  3.72295392895316E+00
+ Reduced coordinates (xred)
+ -3.87698301488553E-03  1.33602215531332E-05  4.62747018399561E-05
+  4.60416227907447E-01  5.00136407088459E-01  5.00472462026336E-01
+  5.90124533659887E-01  4.99689427647105E-01 -9.04156527378833E-04
+  5.90124533659899E-01 -2.61043962341905E-04  4.98924296055060E-01
+  7.57519629530744E-02  4.99689427647104E-01  4.98924296055060E-01
+ Scale of Primitive Cell (acell) [bohr]
+  7.46196158092550E+00  7.46196158092550E+00  7.46196158092550E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.46196158092550E+00  0.00000000000000E+00  0.00000000000000E+00
+  0.00000000000000E+00  7.46196158092550E+00  0.00000000000000E+00
+  0.00000000000000E+00  0.00000000000000E+00  7.46196158092550E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.15488517472406E+02
+ Angles (23,13,12)= [degrees]
+  9.00000000000000E+01  9.00000000000000E+01  9.00000000000000E+01
+ Lengths [Bohr]
+  7.46196158092550E+00  7.46196158092550E+00  7.46196158092550E+00
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+ getcut: wavevector=  0.0000  0.0000  0.0000  ngfft=  45  45  45
+         ecut(hartree)=     40.000   => boxcut(ratio)=   2.07112
+
+ 1/G**2 cut-off applied in the following step : cutoff-mode = CRYSTAL
+
+ 1/G**2 cut-off applied in the following step : cutoff-mode = CRYSTAL
+
+ 1/G**2 cut-off applied in the following step : cutoff-mode = CRYSTAL
+
+ ITER STEP NUMBER     1
+ Max number of non-self-consistent loops: 2
+ Total charge density [el/Bohr^3]
+)     Maximum=    1.9557E+00  at reduced coord.    0.9556    0.9333    0.9556
+)     Minimum=    9.8305E-03  at reduced coord.    0.0444    0.0444    0.4889
+   Integrated=    5.0000E+01
+
+ 1/G**2 cut-off applied in the following step : cutoff-mode = CRYSTAL
+ ETOT  1  -263.84459458331    -2.638E+02 1.694E-01 1.053E+04
+ scprqt: <Vxc>= -4.4571173E-01 hartree
+
+ Simple mixing update:
+  residual square of the potential:    3042.3582171777102
+{SCF_istep: 1 , Vnl|psi>: 29120 , wall_time: ' 01:06 [minutes] '} <<< TIME
+
+ ITER STEP NUMBER     2
+ Max number of non-self-consistent loops: 2
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.5744E+00  at reduced coord.    0.9333    0.0667    0.0000
+)     Minimum=    1.0111E-02  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  2  -262.98520547586     8.594E-01 2.130E-01 1.940E+04
+ scprqt: <Vxc>= -4.5568346E-01 hartree
+
+ Pulay update with  1 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.408      0.592
+{SCF_istep: 2 , Vnl|psi>: 29119 , wall_time: ' 01:07 [minutes] '} <<< TIME
+
+ ITER STEP NUMBER     3
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.2655E+00  at reduced coord.    0.9333    0.0667    0.0000
+)     Minimum=    4.7198E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  3  -266.30516445637    -3.320E+00 2.341E-01 2.243E+03
+ scprqt: <Vxc>= -4.3320751E-01 hartree
+
+ Pulay update with  2 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.202      0.307      0.491
+{SCF_istep: 3 , Vnl|psi>: 14230 , wall_time: ' 33.43 [s] '} <<< TIME
+
+ ITER STEP NUMBER     4
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.2334E+00  at reduced coord.    0.9333    0.0667    0.0000
+)     Minimum=    5.4996E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  4  -266.47929363024    -1.741E-01 7.926E-02 1.343E+03
+ scprqt: <Vxc>= -4.3764565E-01 hartree
+
+ Pulay update with  3 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.05     -0.548      0.157      0.337
+{SCF_istep: 4 , Vnl|psi>: 14544 , wall_time: ' 34.43 [s] '} <<< TIME
+
+ ITER STEP NUMBER     5
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.2229E+00  at reduced coord.    0.9333    0.0667    0.0000
+)     Minimum=    5.3578E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  5  -266.53373848800    -5.444E-02 2.597E-02 7.374E+02
+ scprqt: <Vxc>= -4.3722237E-01 hartree
+
+ Pulay update with  4 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.08      0.536     -0.820      0.368E-01  0.169
+{SCF_istep: 5 , Vnl|psi>: 14559 , wall_time: ' 34.70 [s] '} <<< TIME
+
+ ITER STEP NUMBER     6
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1947E+00  at reduced coord.    0.9333    0.0667    0.0000
+)     Minimum=    5.6014E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  6  -266.59795203958    -6.421E-02 8.655E-03 1.957E+02
+ scprqt: <Vxc>= -4.3878195E-01 hartree
+
+ Pulay update with  5 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.400      0.818      0.311     -0.649      0.746E-02
+{SCF_istep: 6 , Vnl|psi>: 14224 , wall_time: ' 33.97 [s] '} <<< TIME
+
+ ITER STEP NUMBER     7
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1813E+00  at reduced coord.    0.9333    0.0667    0.0000
+)     Minimum=    5.6706E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  7  -266.61115088141    -1.320E-02 1.267E-02 8.488E+01
+ scprqt: <Vxc>= -4.3956955E-01 hartree
+
+ Pulay update with  6 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.38     -0.537      0.648E-01  0.180     -0.172
+{SCF_istep: 7 , Vnl|psi>: 14225 , wall_time: ' 33.49 [s] '} <<< TIME
+
+ ITER STEP NUMBER     8
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1728E+00  at reduced coord.    0.9333    0.0667    0.0000
+)     Minimum=    5.6638E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  8  -266.61638489393    -5.234E-03 4.216E-03 3.893E+01
+ scprqt: <Vxc>= -4.3962212E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.744      0.808     -0.603      0.236E-01  0.516E-01
+{SCF_istep: 8 , Vnl|psi>: 14227 , wall_time: ' 33.79 [s] '} <<< TIME
+
+ ITER STEP NUMBER     9
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1647E+00  at reduced coord.    0.9333    0.0667    0.0000
+)     Minimum=    5.6829E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  9  -266.61964341577    -3.259E-03 4.128E-03 1.075E+01
+ scprqt: <Vxc>= -4.3986707E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.875      0.501     -0.788E-01 -0.292      0.791E-01
+{SCF_istep: 9 , Vnl|psi>: 14222 , wall_time: ' 34.93 [s] '} <<< TIME
+
+ ITER STEP NUMBER    10
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1557E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    5.7142E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 10  -266.62086143895    -1.218E-03 5.055E-03 9.752E-02
+ scprqt: <Vxc>= -4.4021037E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.00      0.807E-01 -0.864E-01 -0.103      0.818E-01
+{SCF_istep: 10 , Vnl|psi>: 14224 , wall_time: ' 33.83 [s] '} <<< TIME
+
+ ITER STEP NUMBER    11
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1572E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    5.6994E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 11  -266.62088460322    -2.316E-05 4.075E-03 1.646E-02
+ scprqt: <Vxc>= -4.4013991E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.583      0.422      0.349E-01 -0.200E-01 -0.561E-01
+{SCF_istep: 11 , Vnl|psi>: 14225 , wall_time: ' 33.63 [s] '} <<< TIME
+
+ ITER STEP NUMBER    12
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1568E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    5.7001E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 12  -266.62088903900    -4.436E-06 3.710E-03 8.102E-04
+ scprqt: <Vxc>= -4.4014161E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.17     -0.182     -0.308E-02  0.589E-02  0.117E-01
+{SCF_istep: 12 , Vnl|psi>: 14224 , wall_time: ' 34.12 [s] '} <<< TIME
+
+ ITER STEP NUMBER    13
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1568E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    5.6999E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 13  -266.62088921561    -1.766E-07 2.741E-03 8.948E-05
+ scprqt: <Vxc>= -4.4013936E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.04      0.315E-01 -0.698E-01  0.172E-02 -0.629E-02
+{SCF_istep: 13 , Vnl|psi>: 14556 , wall_time: ' 33.31 [s] '} <<< TIME
+
+ ITER STEP NUMBER    14
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1568E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    5.7001E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 14  -266.62088924112    -2.551E-08 2.525E-03 1.898E-06
+ scprqt: <Vxc>= -4.4014001E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.823      0.190     -0.376E-02 -0.601E-02 -0.236E-02
+{SCF_istep: 14 , Vnl|psi>: 14292 , wall_time: ' 34.94 [s] '} <<< TIME
+
+ ITER STEP NUMBER    15
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1568E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    5.7001E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 15  -266.62088924253    -1.409E-09 2.093E-03 4.102E-07
+ scprqt: <Vxc>= -4.4013992E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.27     -0.193     -0.890E-01  0.147E-01  0.325E-03
+{SCF_istep: 15 , Vnl|psi>: 14560 , wall_time: ' 34.04 [s] '} <<< TIME
+
+ ITER STEP NUMBER    16
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1568E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    5.7002E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 16  -266.62088924269    -1.604E-10 1.513E-03 1.120E-07
+ scprqt: <Vxc>= -4.4013997E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.911      0.876E-01 -0.516E-02  0.834E-02 -0.289E-02
+{SCF_istep: 16 , Vnl|psi>: 14491 , wall_time: ' 34.55 [s] '} <<< TIME
+
+ ITER STEP NUMBER    17
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1568E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    5.7002E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 17  -266.62088924272    -3.013E-11 8.841E-04 4.416E-09
+ scprqt: <Vxc>= -4.4013996E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.675      0.281      0.691E-01 -0.187E-01 -0.478E-02
+{SCF_istep: 17 , Vnl|psi>: 14537 , wall_time: ' 36.41 [s] '} <<< TIME
+
+ ITER STEP NUMBER    18
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1568E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    5.7002E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 18  -266.62088924272    -3.126E-12 7.626E-04 2.220E-09
+ scprqt: <Vxc>= -4.4013996E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.966      0.115     -0.586E-01 -0.303E-01  0.555E-02
+{SCF_istep: 18 , Vnl|psi>: 14560 , wall_time: ' 35.23 [s] '} <<< TIME
+
+ ITER STEP NUMBER    19
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1568E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    5.7002E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 19  -266.62088924272    -3.411E-13 7.141E-04 7.549E-11
+ scprqt: <Vxc>= -4.4013996E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.775      0.272     -0.136E-01 -0.240E-01 -0.104E-01
+{SCF_istep: 19 , Vnl|psi>: 14299 , wall_time: ' 34.56 [s] '} <<< TIME
+
+ ITER STEP NUMBER    20
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1568E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    5.7002E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 20  -266.62088924272    -9.095E-13 7.149E-04 2.966E-12
+ scprqt: <Vxc>= -4.4013996E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.835      0.118      0.737E-01 -0.181E-01 -0.527E-02
+{SCF_istep: 20 , Vnl|psi>: 14224 , wall_time: ' 34.61 [s] '} <<< TIME
+
+ ITER STEP NUMBER    21
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1568E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    5.7002E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 21  -266.62088924272    -9.663E-13 5.592E-04 6.111E-12
+ scprqt: <Vxc>= -4.4013996E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.861      0.188     -0.577E-01  0.123E-01 -0.562E-02
+{SCF_istep: 21 , Vnl|psi>: 14224 , wall_time: ' 33.05 [s] '} <<< TIME
+
+ ITER STEP NUMBER    22
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1568E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    5.7002E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 22  -266.62088924272     6.253E-13 5.499E-04 3.358E-13
+ scprqt: <Vxc>= -4.4013996E-01 hartree
+
+ At SCF step   22       vres2   =  3.36E-13 < tolvrs=  1.00E-12 =>converged.
+ 
+ -------------------------------------------------------------------------------------------------
+ Ekinetic   = :     1.047866E+02 Ha ,    2.851387E+03 eV
+ Evext_l    = :    -2.059676E+02 Ha ,   -5.604664E+03 eV
+ Evext_nl   = :    -2.071444E+00 Ha ,   -5.636687E+01 eV
+ Epsp_core  = :     7.461177E+00 Ha ,    2.030289E+02 eV
+ Ehartree   = :     6.184683E+01 Ha ,    1.682938E+03 eV
+ Exc_ks     = :    -4.844925E+01 Ha ,   -1.318371E+03 eV
+ Enn        = :    -1.842271E+02 Ha ,   -5.013075E+03 eV
+ -------------------------------------------------------------------------------------------------
+ Etot       = :    -2.666209E+02 Ha ,   -7.255123E+03 eV
+ -------------------------------------------------------------------------------------------------
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -2.30888007E-03  sigma(3 2)=  5.74297101E-09
+  sigma(2 2)=  7.71858418E-05  sigma(3 1)= -8.12844037E-06
+  sigma(3 3)=  7.69150802E-05  sigma(2 1)= -2.34665167E-06
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37456310
+    2        2.00000          9.65334101
+    3        2.00000          6.19899234
+    4        2.00000          6.20003978
+    5        2.00000          6.91871543
+- Creating HDf5 file WITHOUT MPI-IO support: condens100_06_GSR.nc
+ Write iteration in HIST netCDF file (also create it)
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+ -2.89298983069765E-02  9.96934599421328E-05  3.45300047298535E-04
+  3.43560820388001E+00  3.73199865491620E+00  3.73450628395172E+00
+  4.40348659813166E+00  3.72866331149735E+00 -6.74678127044387E-03
+  4.40348659813174E+00 -1.94790001792786E-03  3.72295392895316E+00
+  5.65258237235533E-01  3.72866331149734E+00  3.72295392895316E+00
+ Reduced coordinates (xred)
+ -3.87698301488553E-03  1.33602215531332E-05  4.62747018399561E-05
+  4.60416227907447E-01  5.00136407088459E-01  5.00472462026336E-01
+  5.90124533659887E-01  4.99689427647105E-01 -9.04156527378833E-04
+  5.90124533659899E-01 -2.61043962341905E-04  4.98924296055060E-01
+  7.57519629530744E-02  4.99689427647104E-01  4.98924296055060E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 3.15022E-01 9.11522E-02 (free atoms)
+ -4.21529180812671E-03 -1.45606996944886E-05 -5.04931850938479E-05
+  3.49134708068075E-01  1.65428039693772E-04  5.72307753111441E-04
+ -1.49480394696589E-02 -1.74256280996436E-05  5.20188853994496E-04
+ -1.49496963937061E-02  1.50060416666839E-04 -6.00664288220742E-05
+ -3.15021680396583E-01 -2.83502128566479E-04 -9.81936993190015E-04
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+  3.14543455246315E-02  1.08651381711668E-04  3.76778207268854E-04
+ -2.60522977817161E+00 -1.23441767660275E-03 -4.27053846618337E-03
+  1.11541696232753E-01  1.30029367403037E-04 -3.88162924333259E-03
+  1.11554060136335E-01 -1.11974506398563E-03  4.48213384173714E-04
+  2.35067967627789E+00  2.11548199147367E-03  7.32717611807340E-03
+ Scale of Primitive Cell (acell) [bohr]
+  7.46196158092550E+00  7.46196158092550E+00  7.46196158092550E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.46196158092550E+00  0.00000000000000E+00  0.00000000000000E+00
+  0.00000000000000E+00  7.46196158092550E+00  0.00000000000000E+00
+  0.00000000000000E+00  0.00000000000000E+00  7.46196158092550E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.15488517472406E+02
+ Angles (23,13,12)= [degrees]
+  9.00000000000000E+01  9.00000000000000E+01  9.00000000000000E+01
+ Lengths [Bohr]
+  7.46196158092550E+00  7.46196158092550E+00  7.46196158092550E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+ -2.30888006899834E-03 -2.34665166580839E-06 -8.12844036998875E-06
+ -2.34665166580839E-06  7.71858418082451E-05  5.74297100923031E-09
+ -8.12844036998875E-06  5.74297100923031E-09  7.69150801672829E-05
+ Total energy (etotal) [Ha]= -2.66620889242722E+02
+ fconv : at Broyd/MD step   1, gradients have not converged yet. 
+  max grad (force/stress) = 3.1502E-01 > tolmxf= 5.0000E-04 ha/bohr (free atoms)
+
+Inverse hessian has been initialized.
+
+--- !WARNING
+src_file: m_precpred_1geo.F90
+src_line: 222
+message: |
+    The new primitive vectors rprimd (an evolving quantity)
+    are too large with respect to the old rprimd and the accompanying dilatmx:     1.000000E+00
+    This large change of unit cell parameters is not allowed by the present value of dilatmx.
+    An adequate value would have been dilatmx_new=     1.069270E+00
+    Calculation continues with limited jump, by rescaling the projected move by the factor:     0.000000E+00.
+...
+
+ EXIT:           1           1
+ {mover_itime: 1 , wall_time: ' 13:43 [minutes] '} <<< TIME
+
+--- Iteration: (  2/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+ -3.54408824144849E-02  8.02687144148246E-05  2.77961457982425E-04
+  3.67592722783483E+00  3.72383937489519E+00  3.72756337066484E+00
+  4.69303878820140E+00  3.72062983014878E+00 -4.07319122198771E-03
+  4.69433048938436E+00 -1.17705735080510E-03  3.71644378037816E+00
+  2.69909724962707E-01  3.71978041591511E+00  3.71350447599292E+00
+ Reduced coordinates (xred)
+ -4.44188699655464E-03  1.14088982266088E-05  3.95079576606615E-05
+  4.60416227907447E-01  5.00136407088459E-01  5.00472462026336E-01
+  5.88121301760668E-01  4.99687092386073E-01 -8.34444448543662E-04
+  5.88121079711286E-01 -2.40933912854324E-04  4.98916246371586E-01
+  3.35349564756019E-02  4.99651434670929E-01  4.98792703714019E-01
+ Scale of Primitive Cell (acell) [bohr]
+  7.97882571114743E+00  7.44468292147708E+00  7.44474434922426E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.97882481202041E+00  1.05063747444462E-03  3.63924658522200E-03
+  1.05063747444462E-03  7.44468284734056E+00 -2.57122974187473E-06
+  3.63924658522200E-03 -2.57122974187473E-06  7.44474345972944E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.42216316275715E+02
+ Angles (23,13,12)= [degrees]
+  9.00000356245642E+01  8.99458585039349E+01  8.99843694865688E+01
+ Lengths [Bohr]
+  7.97882571114743E+00  7.44468292147708E+00  7.44474434922426E+00
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+ getcut: wavevector=  0.0000  0.0000  0.0000  ngfft=  45  45  45
+         ecut(hartree)=     40.000   => boxcut(ratio)=   1.93695
+
+ ITER STEP NUMBER     1
+ Max number of non-self-consistent loops: 2
+ Total charge density [el/Bohr^3]
+)     Maximum=    1.9615E+00  at reduced coord.    0.9778    0.9111    0.0000
+)     Minimum=    8.2714E-03  at reduced coord.    0.5111    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  1  -265.34781660473    -2.653E+02 3.592E+04 6.193E+03
+ scprqt: <Vxc>= -4.4853488E-01 hartree
+
+ Simple mixing update:
+  residual square of the potential:    2117.9200778088016
+{SCF_istep: 1 , Vnl|psi>: 46140 , wall_time: ' 01:09 [minutes] '} <<< TIME
+
+ ITER STEP NUMBER     2
+ Max number of non-self-consistent loops: 2
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.5019E+00  at reduced coord.    0.9111    0.0000    0.0000
+)     Minimum=    4.8855E-03  at reduced coord.    0.4667    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  2  -265.78066778006    -4.329E-01 2.242E+01 5.264E+03
+ scprqt: <Vxc>= -4.2320546E-01 hartree
+
+ Pulay update with  1 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.532      0.468
+{SCF_istep: 2 , Vnl|psi>: 29117 , wall_time: ' 01:08 [minutes] '} <<< TIME
+
+ ITER STEP NUMBER     3
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1761E+00  at reduced coord.    0.9111    0.0000    0.0222
+)     Minimum=    4.4624E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  3  -266.64947964179    -8.688E-01 1.695E+00 2.941E+02
+ scprqt: <Vxc>= -4.2756764E-01 hartree
+
+ Pulay update with  2 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.888     -0.962E-02  0.121
+{SCF_istep: 3 , Vnl|psi>: 14224 , wall_time: ' 34.13 [s] '} <<< TIME
+
+ ITER STEP NUMBER     4
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1744E+00  at reduced coord.    0.9333    0.0444    0.0444
+)     Minimum=    4.7606E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  4  -266.66182966540    -1.235E-02 4.006E-02 1.009E+02
+ scprqt: <Vxc>= -4.3004024E-01 hartree
+
+ Pulay update with  3 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.561      0.440     -0.592E-01  0.580E-01
+{SCF_istep: 4 , Vnl|psi>: 14223 , wall_time: ' 33.53 [s] '} <<< TIME
+
+ ITER STEP NUMBER     5
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1643E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.3910E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  5  -266.67697775360    -1.515E-02 3.627E-03 2.824E+01
+ scprqt: <Vxc>= -4.2792674E-01 hartree
+
+ Pulay update with  4 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.838      0.356     -0.141     -0.479E-01 -0.532E-02
+{SCF_istep: 5 , Vnl|psi>: 14476 , wall_time: ' 34.65 [s] '} <<< TIME
+
+ ITER STEP NUMBER     6
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1487E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.5133E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  6  -266.68258441746    -5.607E-03 5.340E-03 4.753E-01
+ scprqt: <Vxc>= -4.2936593E-01 hartree
+
+ Pulay update with  5 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.836      0.157      0.548E-01 -0.437E-01 -0.206E-03
+{SCF_istep: 6 , Vnl|psi>: 14220 , wall_time: ' 34.18 [s] '} <<< TIME
+
+ ITER STEP NUMBER     7
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1517E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.4652E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  7  -266.68274043856    -1.560E-04 1.420E-03 4.208E-02
+ scprqt: <Vxc>= -4.2904923E-01 hartree
+
+ Pulay update with  6 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.854      0.178     -0.346E-01 -0.103E-01  0.824E-02
+{SCF_istep: 7 , Vnl|psi>: 14224 , wall_time: ' 35.55 [s] '} <<< TIME
+
+ ITER STEP NUMBER     8
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1521E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.4603E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  8  -266.68274465513    -4.217E-06 1.253E-03 2.290E-02
+ scprqt: <Vxc>= -4.2910232E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.419      0.531      0.801E-01 -0.289E-01 -0.121E-01
+{SCF_istep: 8 , Vnl|psi>: 14415 , wall_time: ' 33.12 [s] '} <<< TIME
+
+ ITER STEP NUMBER     9
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1520E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.4602E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  9  -266.68274944127    -4.786E-06 3.129E-04 2.631E-03
+ scprqt: <Vxc>= -4.2908543E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.14     -0.211E-01 -0.140      0.157E-01  0.660E-02
+{SCF_istep: 9 , Vnl|psi>: 14560 , wall_time: ' 36.07 [s] '} <<< TIME
+
+ ITER STEP NUMBER    10
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1520E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.4578E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 10  -266.68274994915    -5.079E-07 9.564E-04 2.208E-04
+ scprqt: <Vxc>= -4.2908303E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.950      0.315E-01  0.208E-01  0.332E-02 -0.307E-02
+{SCF_istep: 10 , Vnl|psi>: 14220 , wall_time: ' 33.00 [s] '} <<< TIME
+
+ ITER STEP NUMBER    11
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1520E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.4574E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 11  -266.68274997559    -2.645E-08 2.456E-04 2.098E-05
+ scprqt: <Vxc>= -4.2908302E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.843      0.210     -0.781E-01  0.249E-01  0.362E-02
+{SCF_istep: 11 , Vnl|psi>: 14224 , wall_time: ' 34.41 [s] '} <<< TIME
+
+ ITER STEP NUMBER    12
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1520E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.4572E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 12  -266.68274998032    -4.726E-09 9.453E-04 5.812E-06
+ scprqt: <Vxc>= -4.2908327E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.403      0.528      0.909E-01 -0.312E-01  0.140E-01
+{SCF_istep: 12 , Vnl|psi>: 14425 , wall_time: ' 35.52 [s] '} <<< TIME
+
+ ITER STEP NUMBER    13
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1520E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.4572E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 13  -266.68274998155    -1.232E-09 2.648E-04 5.372E-07
+ scprqt: <Vxc>= -4.2908330E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.06      0.460E-01 -0.121      0.119E-01  0.899E-02
+{SCF_istep: 13 , Vnl|psi>: 14224 , wall_time: ' 34.71 [s] '} <<< TIME
+
+ ITER STEP NUMBER    14
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1520E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.4571E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 14  -266.68274998163    -8.305E-11 8.463E-04 5.018E-08
+ scprqt: <Vxc>= -4.2908337E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.15     -0.951E-01 -0.235E-01 -0.193E-01 -0.125E-01
+{SCF_istep: 14 , Vnl|psi>: 14423 , wall_time: ' 34.56 [s] '} <<< TIME
+
+ ITER STEP NUMBER    15
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1520E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.4571E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 15  -266.68274998164    -1.279E-11 2.983E-04 6.627E-09
+ scprqt: <Vxc>= -4.2908343E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.715      0.288     -0.116E-01  0.121E-01 -0.204E-02
+{SCF_istep: 15 , Vnl|psi>: 14560 , wall_time: ' 35.18 [s] '} <<< TIME
+
+ ITER STEP NUMBER    16
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1520E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.4571E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 16  -266.68274998164     7.958E-13 7.451E-04 5.594E-10
+ scprqt: <Vxc>= -4.2908339E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.858      0.185     -0.383E-01 -0.140E-01  0.821E-02
+{SCF_istep: 16 , Vnl|psi>: 14313 , wall_time: ' 34.72 [s] '} <<< TIME
+
+ ITER STEP NUMBER    17
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1520E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.4571E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 17  -266.68274998165    -3.183E-12 3.059E-04 6.247E-11
+ scprqt: <Vxc>= -4.2908340E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.00      0.581E-01 -0.332E-01 -0.263E-01 -0.103E-02
+{SCF_istep: 17 , Vnl|psi>: 14278 , wall_time: ' 34.23 [s] '} <<< TIME
+
+ ITER STEP NUMBER    18
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1520E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.4571E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 18  -266.68274998165     1.251E-12 6.037E-04 1.556E-11
+ scprqt: <Vxc>= -4.2908340E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.835      0.168     -0.105E-01  0.101E-01 -0.322E-02
+{SCF_istep: 18 , Vnl|psi>: 14224 , wall_time: ' 34.04 [s] '} <<< TIME
+
+ ITER STEP NUMBER    19
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1520E+00  at reduced coord.    0.9556    0.0667    0.9556
+)     Minimum=    4.4571E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 19  -266.68274998165    -1.023E-12 2.704E-04 9.833E-13
+ scprqt: <Vxc>= -4.2908340E-01 hartree
+
+ At SCF step   19       vres2   =  9.83E-13 < tolvrs=  1.00E-12 =>converged.
+ 
+ -------------------------------------------------------------------------------------------------
+ Ekinetic   = :     1.038033E+02 Ha ,    2.824631E+03 eV
+ Evext_l    = :    -2.082570E+02 Ha ,   -5.666960E+03 eV
+ Evext_nl   = :    -1.950431E+00 Ha ,   -5.307394E+01 eV
+ Epsp_core  = :     7.010219E+00 Ha ,    1.907578E+02 eV
+ Ehartree   = :     6.268085E+01 Ha ,    1.705633E+03 eV
+ Exc_ks     = :    -4.820157E+01 Ha ,   -1.311631E+03 eV
+ Enn        = :    -1.817681E+02 Ha ,   -4.946163E+03 eV
+ -------------------------------------------------------------------------------------------------
+ Etot       = :    -2.666827E+02 Ha ,   -7.256807E+03 eV
+ -------------------------------------------------------------------------------------------------
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)=  2.93225988E-04  sigma(3 2)=  4.70992476E-10
+  sigma(2 2)=  4.33306863E-04  sigma(3 1)=  3.28745318E-06
+  sigma(3 3)=  4.33202734E-04  sigma(2 1)=  9.49196021E-07
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37111352
+    2        2.00000          9.25278963
+    3        2.00000          6.17037727
+    4        2.00000          6.16681387
+    5        2.00000          6.22792909
+- Creating HDf5 file WITHOUT MPI-IO support: condens100_06_GSR.nc
+ Write iteration in HIST netCDF file
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+ -3.54408824144849E-02  8.02687144148246E-05  2.77961457982425E-04
+  3.67592722783483E+00  3.72383937489519E+00  3.72756337066484E+00
+  4.69303878820140E+00  3.72062983014878E+00 -4.07319122198771E-03
+  4.69433048938436E+00 -1.17705735080510E-03  3.71644378037816E+00
+  2.69909724962707E-01  3.71978041591511E+00  3.71350447599292E+00
+ Reduced coordinates (xred)
+ -4.44188699655464E-03  1.14088982266088E-05  3.95079576606615E-05
+  4.60416227907447E-01  5.00136407088459E-01  5.00472462026336E-01
+  5.88121301760668E-01  4.99687092386073E-01 -8.34444448543662E-04
+  5.88121079711286E-01 -2.40933912854324E-04  4.98916246371586E-01
+  3.35349564756019E-02  4.99651434670929E-01  4.98792703714019E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 2.53761E-02 1.12075E-02 (free atoms)
+ -5.51506960458042E-03 -6.01311355100765E-07 -2.14017203898775E-06
+  4.25237846039055E-02 -2.43048346668440E-05 -8.44909060957218E-05
+ -2.53761086491147E-02  1.12460606476511E-05 -2.23936882133053E-04
+ -2.53756428097866E-02 -6.46883184995000E-05  3.88802194334255E-05
+  1.37430364595761E-02  7.83484038737936E-05  2.71687740834338E-04
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+  4.40037826214199E-02  1.02709056290985E-05  3.60037284695712E-05
+ -3.39289494679841E-01  1.36264486846097E-04  4.74258520158946E-04
+  2.02472328468083E-01 -5.70628398945533E-05  1.75950258431597E-03
+  2.02467734940958E-01  5.08244716400590E-04 -1.97105204225039E-04
+ -1.09654351350619E-01 -5.97717268981232E-04 -2.07265962871945E-03
+ Scale of Primitive Cell (acell) [bohr]
+  7.97882571114743E+00  7.44468292147708E+00  7.44474434922426E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.97882481202041E+00  1.05063747444462E-03  3.63924658522200E-03
+  1.05063747444462E-03  7.44468284734056E+00 -2.57122974187473E-06
+  3.63924658522200E-03 -2.57122974187473E-06  7.44474345972944E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.42216316275715E+02
+ Angles (23,13,12)= [degrees]
+  9.00000356245642E+01  8.99458585039349E+01  8.99843694865688E+01
+ Lengths [Bohr]
+  7.97882571114743E+00  7.44468292147708E+00  7.44474434922426E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+  2.93225987964104E-04  9.49196021298654E-07  3.28745317763706E-06
+  9.49196021298654E-07  4.33306862778621E-04  4.70992476174708E-10
+  3.28745317763706E-06  4.70992476174708E-10  4.33202733828655E-04
+ Total energy (etotal) [Ha]= -2.66682749981647E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-6.18607E-02
+           Relative     =-2.31991E-04
+ fconv : at Broyd/MD step   2, gradients have not converged yet. 
+  max grad (force/stress) = 4.3331E-02 > tolmxf= 5.0000E-04 ha/bohr (free atoms)
+
+
+--- !WARNING
+src_file: m_precpred_1geo.F90
+src_line: 222
+message: |
+    The new primitive vectors rprimd (an evolving quantity)
+    are too large with respect to the old rprimd and the accompanying dilatmx:     1.000000E+00
+    This large change of unit cell parameters is not allowed by the present value of dilatmx.
+    An adequate value would have been dilatmx_new=     1.063210E+00
+    Calculation continues with limited jump, by rescaling the projected move by the factor:     0.000000E+00.
+...
+
+ EXIT:           1           1
+ {mover_itime: 2 , wall_time: ' 12:10 [minutes] '} <<< TIME
+
+--- Iteration: (  3/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+ -4.12650312716533E-02  7.85283700403424E-05  2.71879462181297E-04
+  3.65426409048579E+00  3.67514094932900E+00  3.67841245079628E+00
+  4.63872679076142E+00  3.67193047660348E+00 -4.97433570305790E-03
+  4.63954956039284E+00 -1.43738444930429E-03  3.66728917750968E+00
+  2.69164840862035E-01  3.67135483029266E+00  3.66529878123384E+00
+ Reduced coordinates (xred)
+ -5.20129612880777E-03  1.11612368395257E-05  3.86426451393181E-05
+  4.60416227907447E-01  5.00136407088459E-01  5.00472462026336E-01
+  5.84650136440118E-01  4.99687958450874E-01 -8.61237888931603E-04
+  5.84649982790371E-01 -2.48674422992727E-04  4.98919238560694E-01
+  3.37392057540583E-02  4.99659982818291E-01  4.98822351410965E-01
+ Scale of Primitive Cell (acell) [bohr]
+  7.93362446654407E+00  7.34766407415626E+00  7.34775052137278E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.93362409967088E+00  6.69167296802621E-04  2.31807749710847E-03
+  6.69167296802621E-04  7.34766404368446E+00 -2.88018850571740E-06
+  2.31807749710847E-03 -2.88018850571740E-06  7.34775015571722E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.28326799013744E+02
+ Angles (23,13,12)= [degrees]
+  9.00000432719353E+01  8.99651833519897E+01  8.99899493050498E+01
+ Lengths [Bohr]
+  7.93362446654407E+00  7.34766407415626E+00  7.34775052137278E+00
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+ getcut: wavevector=  0.0000  0.0000  0.0000  ngfft=  45  45  45
+         ecut(hartree)=     40.000   => boxcut(ratio)=   1.94799
+
+ ITER STEP NUMBER     1
+ Max number of non-self-consistent loops: 2
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.2205E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    3.6765E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  1  -266.62256587767    -2.666E+02 5.847E+02 3.125E+02
+ scprqt: <Vxc>= -4.2826734E-01 hartree
+
+ Simple mixing update:
+  residual square of the potential:    133.43945887971822
+{SCF_istep: 1 , Vnl|psi>: 45485 , wall_time: ' 01:07 [minutes] '} <<< TIME
+
+ ITER STEP NUMBER     2
+ Max number of non-self-consistent loops: 2
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.0749E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    5.1385E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  2  -266.63142054238    -8.855E-03 6.172E-01 2.099E+02
+ scprqt: <Vxc>= -4.4002542E-01 hartree
+
+ Pulay update with  1 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.564      0.436
+{SCF_istep: 2 , Vnl|psi>: 28784 , wall_time: ' 01:07 [minutes] '} <<< TIME
+
+ ITER STEP NUMBER     3
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1637E+00  at reduced coord.    0.9333    0.0000    0.0667
+)     Minimum=    4.4928E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  3  -266.68318783781    -5.177E-02 3.922E+00 2.562E+01
+ scprqt: <Vxc>= -4.3441621E-01 hartree
+
+ Pulay update with  2 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.623      0.278      0.988E-01
+{SCF_istep: 3 , Vnl|psi>: 14219 , wall_time: ' 34.16 [s] '} <<< TIME
+
+ ITER STEP NUMBER     4
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1560E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7035E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  4  -266.68789416884    -4.706E-03 3.145E-01 3.099E+00
+ scprqt: <Vxc>= -4.3567736E-01 hartree
+
+ Pulay update with  3 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.615      0.290      0.104     -0.918E-02
+{SCF_istep: 4 , Vnl|psi>: 14224 , wall_time: ' 33.56 [s] '} <<< TIME
+
+ ITER STEP NUMBER     5
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1513E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.6973E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  5  -266.68839915930    -5.050E-04 2.392E-01 3.752E-01
+ scprqt: <Vxc>= -4.3548937E-01 hartree
+
+ Pulay update with  4 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.935      0.170     -0.883E-01 -0.115E-02 -0.160E-01
+{SCF_istep: 5 , Vnl|psi>: 14218 , wall_time: ' 33.90 [s] '} <<< TIME
+
+ ITER STEP NUMBER     6
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1502E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7398E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  6  -266.68849721871    -9.806E-05 4.273E-02 6.499E-03
+ scprqt: <Vxc>= -4.3574192E-01 hartree
+
+ Pulay update with  5 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.751      0.259      0.251E-01 -0.292E-01 -0.166E-02
+{SCF_istep: 6 , Vnl|psi>: 14222 , wall_time: ' 34.26 [s] '} <<< TIME
+
+ ITER STEP NUMBER     7
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1502E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7425E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  7  -266.68849784171    -6.230E-07 8.757E-02 6.828E-03
+ scprqt: <Vxc>= -4.3572155E-01 hartree
+
+ Pulay update with  6 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.531      0.502     -0.142E-01 -0.195E-01  0.840E-03
+{SCF_istep: 7 , Vnl|psi>: 14551 , wall_time: ' 36.82 [s] '} <<< TIME
+
+ ITER STEP NUMBER     8
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1501E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7430E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  8  -266.68849917975    -1.338E-06 2.357E-02 2.668E-04
+ scprqt: <Vxc>= -4.3573081E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.03     -0.863E-02 -0.131E-01 -0.127E-01 -0.295E-02
+{SCF_istep: 8 , Vnl|psi>: 14221 , wall_time: ' 34.94 [s] '} <<< TIME
+
+ ITER STEP NUMBER     9
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1501E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7434E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  9  -266.68849922869    -4.894E-08 5.356E-02 1.395E-05
+ scprqt: <Vxc>= -4.3572852E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.804      0.251     -0.267E-01 -0.243E-01 -0.524E-02
+{SCF_istep: 9 , Vnl|psi>: 14560 , wall_time: ' 36.31 [s] '} <<< TIME
+
+ ITER STEP NUMBER    10
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1501E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7435E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 10  -266.68849922869    -6.935E-12 1.917E-02 1.560E-05
+ scprqt: <Vxc>= -4.3572859E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.465      0.545      0.182E-01 -0.104E-01 -0.174E-01
+{SCF_istep: 10 , Vnl|psi>: 14224 , wall_time: ' 34.50 [s] '} <<< TIME
+
+ ITER STEP NUMBER    11
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1501E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7436E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 11  -266.68849923152    -2.832E-09 3.425E-02 2.694E-06
+ scprqt: <Vxc>= -4.3572845E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.975      0.457E-01 -0.334E-01  0.608E-02  0.118E-01
+{SCF_istep: 11 , Vnl|psi>: 14224 , wall_time: ' 35.28 [s] '} <<< TIME
+
+ ITER STEP NUMBER    12
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1501E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7436E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 12  -266.68849923205    -5.273E-10 1.475E-02 3.187E-08
+ scprqt: <Vxc>= -4.3572859E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.978      0.878E-01 -0.232E-01 -0.456E-01  0.110E-02
+{SCF_istep: 12 , Vnl|psi>: 14558 , wall_time: ' 34.74 [s] '} <<< TIME
+
+ ITER STEP NUMBER    13
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1501E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7436E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 13  -266.68849923205    -1.876E-12 2.217E-02 2.787E-08
+ scprqt: <Vxc>= -4.3572858E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.847      0.143     -0.637E-02  0.202E-01 -0.267E-02
+{SCF_istep: 13 , Vnl|psi>: 14226 , wall_time: ' 34.84 [s] '} <<< TIME
+
+ ITER STEP NUMBER    14
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1501E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7437E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 14  -266.68849923206    -2.444E-12 1.069E-02 2.677E-09
+ scprqt: <Vxc>= -4.3572858E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.08     -0.925E-01  0.996E-02  0.652E-02 -0.142E-02
+{SCF_istep: 14 , Vnl|psi>: 14331 , wall_time: ' 34.77 [s] '} <<< TIME
+
+ ITER STEP NUMBER    15
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1501E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7437E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 15  -266.68849923206    -4.775E-12 1.430E-02 1.761E-10
+ scprqt: <Vxc>= -4.3572858E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.742      0.430     -0.165     -0.102E-01  0.574E-02
+{SCF_istep: 15 , Vnl|psi>: 14224 , wall_time: ' 34.87 [s] '} <<< TIME
+
+ ITER STEP NUMBER    16
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1501E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7437E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 16  -266.68849923206     4.547E-13 7.360E-03 6.418E-11
+ scprqt: <Vxc>= -4.3572858E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.719      0.131      0.168     -0.153E-01 -0.311E-02
+{SCF_istep: 16 , Vnl|psi>: 14224 , wall_time: ' 34.99 [s] '} <<< TIME
+
+ ITER STEP NUMBER    17
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1501E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7437E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 17  -266.68849923206     2.387E-12 9.161E-03 4.910E-12
+ scprqt: <Vxc>= -4.3572858E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.09      0.409E-01 -0.149      0.232E-03  0.147E-01
+{SCF_istep: 17 , Vnl|psi>: 14223 , wall_time: ' 36.06 [s] '} <<< TIME
+
+ ITER STEP NUMBER    18
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1501E+00  at reduced coord.    0.9778    0.0222    0.0889
+)     Minimum=    4.7437E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 18  -266.68849923206    -1.307E-12 4.839E-03 5.001E-13
+ scprqt: <Vxc>= -4.3572858E-01 hartree
+
+ At SCF step   18       vres2   =  5.00E-13 < tolvrs=  1.00E-12 =>converged.
+ 
+ -------------------------------------------------------------------------------------------------
+ Ekinetic   = :     1.039949E+02 Ha ,    2.829845E+03 eV
+ Evext_l    = :    -2.056322E+02 Ha ,   -5.595537E+03 eV
+ Evext_nl   = :    -1.979162E+00 Ha ,   -5.385574E+01 eV
+ Epsp_core  = :     7.237542E+00 Ha ,    1.969435E+02 eV
+ Ehartree   = :     6.165470E+01 Ha ,    1.677710E+03 eV
+ Exc_ks     = :    -4.826052E+01 Ha ,   -1.313236E+03 eV
+ Enn        = :    -1.837037E+02 Ha ,   -4.998833E+03 eV
+ -------------------------------------------------------------------------------------------------
+ Etot       = :    -2.666885E+02 Ha ,   -7.256963E+03 eV
+ -------------------------------------------------------------------------------------------------
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)=  1.04385563E-04  sigma(3 2)=  2.74006798E-09
+  sigma(2 2)=  2.47326984E-04  sigma(3 1)=  1.93260589E-06
+  sigma(3 3)=  2.47212209E-04  sigma(2 1)=  5.58014451E-07
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37719457
+    2        2.00000          9.28099599
+    3        2.00000          6.21482554
+    4        2.00000          6.21325471
+    5        2.00000          6.25386273
+- Creating HDf5 file WITHOUT MPI-IO support: condens100_06_GSR.nc
+ Write iteration in HIST netCDF file
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+ -4.12650312716533E-02  7.85283700403424E-05  2.71879462181297E-04
+  3.65426409048579E+00  3.67514094932900E+00  3.67841245079628E+00
+  4.63872679076142E+00  3.67193047660348E+00 -4.97433570305790E-03
+  4.63954956039284E+00 -1.43738444930429E-03  3.66728917750968E+00
+  2.69164840862035E-01  3.67135483029266E+00  3.66529878123384E+00
+ Reduced coordinates (xred)
+ -5.20129612880777E-03  1.11612368395257E-05  3.86426451393181E-05
+  4.60416227907447E-01  5.00136407088459E-01  5.00472462026336E-01
+  5.84650136440118E-01  4.99687958450874E-01 -8.61237888931603E-04
+  5.84649982790371E-01 -2.48674422992727E-04  4.98919238560694E-01
+  3.37392057540583E-02  4.99659982818291E-01  4.98822351410965E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 2.12738E-02 8.79963E-03 (free atoms)
+ -4.07236844280634E-03 -5.02069777813560E-06 -1.74122204567763E-05
+  4.38948605814183E-02 -5.75385515979906E-05 -1.99554224280593E-04
+ -2.12735971733909E-02 -6.38615563606917E-06  2.22707982431040E-05
+ -2.12737735447085E-02  6.39032666413505E-06 -2.20492956295599E-05
+  2.72487857948731E-03  6.25550783480603E-05  2.16744942123825E-04
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+  3.23086841431507E-02  3.96154461705932E-05  1.37380696759308E-04
+ -3.48244822675360E-01  3.93400366749660E-04  1.36452272825738E-03
+  1.68776675869474E-01  6.11589858024012E-05 -1.14326432761859E-04
+  1.68778169321018E-01 -3.27183234278873E-05  2.11326989533469E-04
+ -2.16187066582831E-02 -4.61456475294767E-04 -1.59890398178830E-03
+ Scale of Primitive Cell (acell) [bohr]
+  7.93362446654407E+00  7.34766407415626E+00  7.34775052137278E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.93362409967088E+00  6.69167296802621E-04  2.31807749710847E-03
+  6.69167296802621E-04  7.34766404368446E+00 -2.88018850571740E-06
+  2.31807749710847E-03 -2.88018850571740E-06  7.34775015571722E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.28326799013744E+02
+ Angles (23,13,12)= [degrees]
+  9.00000432719353E+01  8.99651833519897E+01  8.99899493050498E+01
+ Lengths [Bohr]
+  7.93362446654407E+00  7.34766407415626E+00  7.34775052137278E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+  1.04385562503639E-04  5.58014450771623E-07  1.93260589242793E-06
+  5.58014450771623E-07  2.47326983871823E-04  2.74006798346823E-09
+  1.93260589242793E-06  2.74006798346823E-09  2.47212209395151E-04
+ Total energy (etotal) [Ha]= -2.66688499232060E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-5.74925E-03
+           Relative     =-2.15582E-05
+ fconv : at Broyd/MD step   3, gradients have not converged yet. 
+  max grad (force/stress) = 2.4733E-02 > tolmxf= 5.0000E-04 ha/bohr (free atoms)
+
+
+--- !WARNING
+src_file: m_precpred_1geo.F90
+src_line: 222
+message: |
+    The new primitive vectors rprimd (an evolving quantity)
+    are too large with respect to the old rprimd and the accompanying dilatmx:     1.000000E+00
+    This large change of unit cell parameters is not allowed by the present value of dilatmx.
+    An adequate value would have been dilatmx_new=     1.058860E+00
+    Calculation continues with limited jump, by rescaling the projected move by the factor:     0.000000E+00.
+...
+
+ EXIT:           1           1
+ {mover_itime: 3 , wall_time: ' 11:38 [minutes] '} <<< TIME
+
+--- Iteration: (  4/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+ -5.31274734556217E-02  6.65040648278237E-05  2.30172127329940E-04
+  3.63797539127376E+00  3.59974353957251E+00  3.60231575900377E+00
+  4.55752972313689E+00  3.59650731220062E+00 -6.02750051025070E-03
+  4.55760946624009E+00 -1.74270796506505E-03  3.59109935263970E+00
+  2.54289007994802E-01  3.59642086777208E+00  3.59080730638251E+00
+ Reduced coordinates (xred)
+ -6.72400027633082E-03  9.30160615867268E-06  3.21929380694436E-05
+  4.60416227907447E-01  5.00136407088459E-01  5.00472462026336E-01
+  5.76812788072560E-01  4.99685279713603E-01 -8.55365043134607E-04
+  5.76812564843211E-01 -2.46992956061107E-04  4.98909983653372E-01
+  3.21650683947687E-02  4.99678688051098E-01  4.98887169839990E-01
+ Scale of Primitive Cell (acell) [bohr]
+  7.90117181529198E+00  7.19746885817954E+00  7.19762545927043E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.90117181169465E+00  6.59962696611155E-05  2.29108604699789E-04
+  6.59962696611155E-05  7.19746885787437E+00 -6.11599962756539E-06
+  2.29108604699789E-04 -6.11599962756539E-06  7.19762545562143E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.09317716959439E+02
+ Angles (23,13,12)= [degrees]
+  9.00000973556063E+01  8.99965148170017E+01  8.99989960595350E+01
+ Lengths [Bohr]
+  7.90117181529198E+00  7.19746885817954E+00  7.19762545927043E+00
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+ getcut: wavevector=  0.0000  0.0000  0.0000  ngfft=  45  45  45
+         ecut(hartree)=     40.000   => boxcut(ratio)=   1.95599
+
+ ITER STEP NUMBER     1
+ Max number of non-self-consistent loops: 2
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.2498E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    3.6705E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  1  -266.56513992035    -2.666E+02 7.247E+01 6.227E+02
+ scprqt: <Vxc>= -4.3522189E-01 hartree
+
+ Simple mixing update:
+  residual square of the potential:    274.76726365516816
+{SCF_istep: 1 , Vnl|psi>: 45610 , wall_time: ' 01:08 [minutes] '} <<< TIME
+
+ ITER STEP NUMBER     2
+ Max number of non-self-consistent loops: 2
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.0503E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.7336E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  2  -266.58639940657    -2.126E-02 3.205E-02 4.031E+02
+ scprqt: <Vxc>= -4.5094612E-01 hartree
+
+ Pulay update with  1 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.573      0.427
+{SCF_istep: 2 , Vnl|psi>: 28783 , wall_time: ' 01:07 [minutes] '} <<< TIME
+
+ ITER STEP NUMBER     3
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1736E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    4.7891E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  3  -266.68161042411    -9.521E-02 7.778E-02 5.363E+01
+ scprqt: <Vxc>= -4.4359972E-01 hartree
+
+ Pulay update with  2 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.640      0.279      0.804E-01
+{SCF_istep: 3 , Vnl|psi>: 14221 , wall_time: ' 34.87 [s] '} <<< TIME
+
+ ITER STEP NUMBER     4
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1606E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1040E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  4  -266.69119279347    -9.582E-03 6.633E-02 5.387E+00
+ scprqt: <Vxc>= -4.4511862E-01 hartree
+
+ Pulay update with  3 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.619      0.269      0.115     -0.280E-02
+{SCF_istep: 4 , Vnl|psi>: 14224 , wall_time: ' 34.49 [s] '} <<< TIME
+
+ ITER STEP NUMBER     5
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1548E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.0928E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  5  -266.69195061532    -7.578E-04 8.593E-03 8.025E-01
+ scprqt: <Vxc>= -4.4503253E-01 hartree
+
+ Pulay update with  4 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.943      0.174     -0.103     -0.121E-02 -0.131E-01
+{SCF_istep: 5 , Vnl|psi>: 14221 , wall_time: ' 34.60 [s] '} <<< TIME
+
+ ITER STEP NUMBER     6
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1532E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1544E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  6  -266.69213476580    -1.842E-04 2.739E-02 6.249E-03
+ scprqt: <Vxc>= -4.4532729E-01 hartree
+
+ Pulay update with  5 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.915      0.107     -0.935E-02 -0.106E-01 -0.859E-03
+{SCF_istep: 6 , Vnl|psi>: 14224 , wall_time: ' 33.53 [s] '} <<< TIME
+
+ ITER STEP NUMBER     7
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1530E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1547E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  7  -266.69213544610    -6.803E-07 1.541E-03 8.691E-03
+ scprqt: <Vxc>= -4.4529788E-01 hartree
+
+ Pulay update with  6 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.417      0.593      0.820E-02 -0.193E-01  0.143E-02
+{SCF_istep: 7 , Vnl|psi>: 14221 , wall_time: ' 34.89 [s] '} <<< TIME
+
+ ITER STEP NUMBER     8
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1530E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1559E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  8  -266.69213712848    -1.682E-06 1.593E-02 6.424E-04
+ scprqt: <Vxc>= -4.4531507E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.07     -0.443E-01 -0.253E-01 -0.287E-02 -0.387E-02
+{SCF_istep: 8 , Vnl|psi>: 14224 , wall_time: ' 34.69 [s] '} <<< TIME
+
+ ITER STEP NUMBER     9
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1530E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1564E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT  9  -266.69213723307    -1.046E-07 1.157E-03 2.311E-05
+ scprqt: <Vxc>= -4.4531188E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.962      0.100     -0.348E-01 -0.252E-01 -0.381E-02
+{SCF_istep: 9 , Vnl|psi>: 14560 , wall_time: ' 35.20 [s] '} <<< TIME
+
+ ITER STEP NUMBER    10
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1530E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1566E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 10  -266.69213723648    -3.405E-09 8.650E-03 8.251E-06
+ scprqt: <Vxc>= -4.4531224E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.632      0.380      0.173E-02 -0.246E-02 -0.114E-01
+{SCF_istep: 10 , Vnl|psi>: 14224 , wall_time: ' 35.46 [s] '} <<< TIME
+
+ ITER STEP NUMBER    11
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1530E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1567E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 11  -266.69213723744    -9.581E-10 8.393E-04 3.668E-06
+ scprqt: <Vxc>= -4.4531210E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.642      0.391     -0.414E-01 -0.186E-02  0.133E-01
+{SCF_istep: 11 , Vnl|psi>: 14224 , wall_time: ' 34.01 [s] '} <<< TIME
+
+ ITER STEP NUMBER    12
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1530E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1567E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 12  -266.69213723814    -7.004E-10 4.460E-03 9.711E-08
+ scprqt: <Vxc>= -4.4531215E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.914      0.126      0.129E-01 -0.553E-01 -0.852E-03
+{SCF_istep: 12 , Vnl|psi>: 14335 , wall_time: ' 34.90 [s] '} <<< TIME
+
+ ITER STEP NUMBER    13
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1530E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1567E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 13  -266.69213723815    -1.660E-11 7.164E-04 3.392E-08
+ scprqt: <Vxc>= -4.4531216E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.737      0.243      0.230E-01  0.867E-02 -0.107E-01
+{SCF_istep: 13 , Vnl|psi>: 14227 , wall_time: ' 34.59 [s] '} <<< TIME
+
+ ITER STEP NUMBER    14
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1530E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1567E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 14  -266.69213723815    -2.217E-12 4.974E-03 5.614E-09
+ scprqt: <Vxc>= -4.4531215E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=   1.38     -0.320     -0.645E-01  0.134E-01 -0.918E-02
+{SCF_istep: 14 , Vnl|psi>: 14336 , wall_time: ' 34.20 [s] '} <<< TIME
+
+ ITER STEP NUMBER    15
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1530E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1567E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 15  -266.69213723816    -4.150E-12 6.759E-04 5.536E-10
+ scprqt: <Vxc>= -4.4531216E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.876      0.131      0.193E-02 -0.442E-02 -0.492E-02
+{SCF_istep: 15 , Vnl|psi>: 14349 , wall_time: ' 33.97 [s] '} <<< TIME
+
+ ITER STEP NUMBER    16
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1530E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1567E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 16  -266.69213723816     2.501E-12 5.968E-03 6.124E-11
+ scprqt: <Vxc>= -4.4531216E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.746      0.164      0.918E-01  0.188E-02 -0.220E-02
+{SCF_istep: 16 , Vnl|psi>: 14224 , wall_time: ' 35.18 [s] '} <<< TIME
+
+ ITER STEP NUMBER    17
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1530E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1567E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 17  -266.69213723816    -2.899E-12 6.578E-04 1.383E-12
+ scprqt: <Vxc>= -4.4531216E-01 hartree
+
+ Pulay update with  7 previous iterations:
+ mixing of old trial potential: alpha(m:m-4)=  0.917      0.157     -0.679E-01 -0.470E-02  0.418E-03
+{SCF_istep: 17 , Vnl|psi>: 14224 , wall_time: ' 35.40 [s] '} <<< TIME
+
+ ITER STEP NUMBER    18
+ Total charge density [el/Bohr^3]
+)     Maximum=    2.1530E+00  at reduced coord.    0.9778    0.0667    0.0667
+)     Minimum=    5.1567E-03  at reduced coord.    0.4889    0.0000    0.0000
+   Integrated=    5.0000E+01
+ ETOT 18  -266.69213723816     2.103E-12 6.973E-03 1.641E-13
+ scprqt: <Vxc>= -4.4531216E-01 hartree
+
+ At SCF step   18       vres2   =  1.64E-13 < tolvrs=  1.00E-12 =>converged.
+ 
+ -------------------------------------------------------------------------------------------------
+ Ekinetic   = :     1.042849E+02 Ha ,    2.837735E+03 eV
+ Evext_l    = :    -2.018534E+02 Ha ,   -5.492711E+03 eV
+ Evext_nl   = :    -2.021396E+00 Ha ,   -5.500497E+01 eV
+ Epsp_core  = :     7.573660E+00 Ha ,    2.060898E+02 eV
+ Ehartree   = :     6.018053E+01 Ha ,    1.637595E+03 eV
+ Exc_ks     = :    -4.834790E+01 Ha ,   -1.315613E+03 eV
+ Enn        = :    -1.865085E+02 Ha ,   -5.075154E+03 eV
+ -------------------------------------------------------------------------------------------------
+ Etot       = :    -2.666921E+02 Ha ,   -7.257062E+03 eV
+ -------------------------------------------------------------------------------------------------
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -1.31378130E-04  sigma(3 2)=  8.07146352E-09
+  sigma(2 2)= -9.65154868E-05  sigma(3 1)= -1.99796974E-07
+  sigma(3 3)= -9.65819236E-05  sigma(2 1)= -5.77858053E-08
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.39055312
+    2        2.00000          9.31516205
+    3        2.00000          6.29091405
+    4        2.00000          6.29062888
+    5        2.00000          6.27062090
+- Creating HDf5 file WITHOUT MPI-IO support: condens100_06_GSR.nc
+ Write iteration in HIST netCDF file
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+ -5.31274734556217E-02  6.65040648278237E-05  2.30172127329940E-04
+  3.63797539127376E+00  3.59974353957251E+00  3.60231575900377E+00
+  4.55752972313689E+00  3.59650731220062E+00 -6.02750051025070E-03
+  4.55760946624009E+00 -1.74270796506505E-03  3.59109935263970E+00
+  2.54289007994802E-01  3.59642086777208E+00  3.59080730638251E+00
+ Reduced coordinates (xred)
+ -6.72400027633082E-03  9.30160615867268E-06  3.21929380694436E-05
+  4.60416227907447E-01  5.00136407088459E-01  5.00472462026336E-01
+  5.76812788072560E-01  4.99685279713603E-01 -8.55365043134607E-04
+  5.76812564843211E-01 -2.46992956061107E-04  4.98909983653372E-01
+  3.21650683947687E-02  4.99678688051098E-01  4.98887169839990E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 1.28110E-02 5.65413E-03 (free atoms)
+ -2.00221755996458E-03 -9.88101427380147E-06 -3.43098053660413E-05
+  3.47721666831025E-02 -1.38162870397769E-04 -4.78662995724398E-04
+ -1.28109803274540E-02 -3.66321875887089E-05  4.69389681223418E-04
+ -1.28106283434542E-02  1.35515507773481E-04 -1.26838992227431E-04
+ -7.14834045222979E-03  4.91605644867985E-05  1.70422112094452E-04
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+  1.58198734584539E-02  7.12502215711491E-05  2.47407793319225E-04
+ -2.74740744444033E-01  9.92125196210654E-04  3.43726951509472E-03
+  1.01221651519827E-01  2.64507377064974E-04 -3.37555623639449E-03
+  1.01218995673783E-01 -9.74523969023209E-04  9.15875413219417E-04
+  5.64802237919685E-02 -3.53358825823568E-04 -1.22499648523888E-03
+ Scale of Primitive Cell (acell) [bohr]
+  7.90117181529198E+00  7.19746885817954E+00  7.19762545927043E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.90117181169465E+00  6.59962696611155E-05  2.29108604699789E-04
+  6.59962696611155E-05  7.19746885787437E+00 -6.11599962756539E-06
+#0  0x74e8ed423960 in ???
+#1  0x56b577f5c956 in show_backtrace
+	at ../../../../../../shared/common/src/16_hideleave/m_errors.F90:814
+#2  0x56b577f5c956 in __m_errors_MOD_msg_hndl
+	at ../../../../../../shared/common/src/16_hideleave/m_errors.F90:743
+#3  0x56b5767044f2 in __m_precpred_1geo_MOD_precpred_1geo
+	at ../../../../src/95_drive/m_precpred_1geo.F90:248
+#4  0x56b57680f0f0 in __m_mover_MOD_mover
+	at ../../../../src/95_drive/m_mover.F90:866
+#5  0x56b5768011ea in __m_gstate_MOD_gstate
+	at ../../../../src/95_drive/m_gstate.F90:1404
+#6  0x56b5766c1b4b in __m_gstateimg_MOD_gstateimg
+	at ../../../../src/95_drive/m_gstateimg.F90:564
+#7  0x56b5766ab5bb in __m_driver_MOD_driver
+	at ../../../../src/95_drive/m_driver.F90:775
+#8  0x56b576692438 in abinit
+	at ../../../../src/98_main/abinit.F90:404
+#9  0x56b576698468 in main
+	at ../../../../src/98_main/abinit.F90:74
+  2.29108604699789E-04 -6.11599962756539E-06  7.19762545562143E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.09317716959439E+02
+ Angles (23,13,12)= [degrees]
+  9.00000973556063E+01  8.99965148170017E+01  8.99989960595350E+01
+ Lengths [Bohr]
+  7.90117181529198E+00  7.19746885817954E+00  7.19762545927043E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+ -1.31378129956256E-04 -5.77858052988567E-08 -1.99796973668163E-07
+ -5.77858052988567E-08 -9.65154867859121E-05  8.07146351645034E-09
+ -1.99796973668163E-07  8.07146351645034E-09 -9.65819235739518E-05
+ Total energy (etotal) [Ha]= -2.66692137238157E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-3.63801E-03
+           Relative     =-1.36413E-05
+ fconv : at Broyd/MD step   4, gradients have not converged yet. 
+  max grad (force/stress) = 1.3138E-02 > tolmxf= 5.0000E-04 ha/bohr (free atoms)
+
+
+--- !WARNING
+src_file: m_precpred_1geo.F90
+src_line: 222
+message: |
+    The new primitive vectors rprimd (an evolving quantity)
+    are too large with respect to the old rprimd and the accompanying dilatmx:     1.000000E+00
+    This large change of unit cell parameters is not allowed by the present value of dilatmx.
+    An adequate value would have been dilatmx_new=     1.061460E+00
+    Calculation continues with limited jump, by rescaling the projected move by the factor:     0.000000E+00.
+...
+
+- Creating HDf5 file WITHOUT MPI-IO support: condens100_06_DILATMX_STRUCT.nc
+
+--- !DilatmxError
+src_file: m_precpred_1geo.F90
+src_line: 248
+mpi_rank: 0
+message: |
+    Dilatmx has been exceeded too many times (4)
+    See the description of dilatmx and chkdilatmx input variables.
+    Action: either first do a calculation with chkdilatmx=0, or 
+    restart your calculation with a larger dilatmx, or larger lattice vectors.
+    Warning: With chkdilatmx = 0 the final computation of lattice parameters might be inaccurate.
+...
+
+
+ abinit_abort: decision taken to exit. Check above messages for more info
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+with errorcode 14.
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------
