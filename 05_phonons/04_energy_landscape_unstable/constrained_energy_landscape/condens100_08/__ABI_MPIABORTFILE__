@@ -1,0 +1,16 @@
+
+--- !ERROR
+src_file: m_geometry.F90
+src_line: 1236
+mpi_rank: 2
+message: |
+    Current rprimd gives negative (R1 x R2) . R3 . 
+    Rprimd =   -9.745212E+00   -2.716764E-02   -9.072708E-02
+               -2.716764E-02    1.158638E+01   -2.457093E-03
+               -9.072708E-02   -2.457093E-03    1.158120E+01
+    Action: if the cell size and shape are fixed (optcell==0),
+            exchange two of the input rprim vectors;
+            if you are optimizing the cell size and shape (optcell/=0),
+            maybe the move was too large, and you might try to decrease strprecon.
+...
+
