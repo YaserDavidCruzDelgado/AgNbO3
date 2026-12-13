@@ -14,8 +14,8 @@ NGKPT="6 6 6"
 TOLVRS="1.0d-12"
 NSTEP="100"
 ECUTSM="0.5"     # Keep consistent with the reference calculation; comment out below if not used there.
-RUNS_DIR="scf_energy_landscape"
-CSV_FILE="energy_landscape.csv"
+RUNS_DIR="constrained_energy_landscape_pointc"
+CSV_FILE="constrained_energy_landscape_pointc.csv"
 REFERENCE_ENERGY_HA="${REFERENCE_ENERGY_HA:-}" # Optional: cubic reference energy in Hartree
 SKIP_ABINIT="${SKIP_ABINIT:-0}"             # Set to 1 to only rebuild the CSV from existing .abo files
 
@@ -90,8 +90,52 @@ ABINIT_INPUT
         fi
         cat <<ABINIT_INPUT
 
-ionmov 0
-optcell 0
+
+# ============================================================
+# Constrained relaxation: 2(c)
+# Two sequential datasets
+# ============================================================
+
+ndtset 2
+
+# ------------------------------------------------------------
+# DATASET 1: Relax atomic positions, fixed cell
+# ------------------------------------------------------------
+
+ionmov1 2
+optcell1 0
+
+ntime1 100
+tolmxf1 5.0d-4
+
+# Keep Nb (atom 2) fixed
+natfix1 1
+iatfix1 2
+
+
+# ------------------------------------------------------------
+# DATASET 2: Relax atomic positions AND cell
+# ------------------------------------------------------------
+
+getxred2 -1
+
+ionmov2 2
+optcell2 2
+
+ntime2 100
+tolmxf2 5.0d-4
+
+# Keep Nb fixed at the imposed qAgate displacement
+natfix2 1
+iatfix2 2
+
+# Cell optimization parameters
+dilatmx2 1.05
+strprecon2 0.1
+strfact2 100
+
+
+
 
 # Unique output names for this structure
 output_file "$base.abo"
