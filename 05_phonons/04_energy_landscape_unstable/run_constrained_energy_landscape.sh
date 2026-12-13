@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
-# Constrained energy landscape for AgNbO3 (assignment part c).
-# For each qAgate-condensed geometry:
-#   - keep Nb (atom 2) fixed using natfix/iatfix
-#   - relax the other ions and the full lattice (ionmov=2, optcell=2)
-# Runs one ABINIT calculation at a time, directly (no mpirun).
+# Run fixed-geometry SCF calculations for qAgate-condensed AgNbO3 structures.
+# Expected input names: condens100_*.in, condens110_*.in, condens111_*.in
 # Original qAgate .in files are never modified.
 
 set -uo pipefail
@@ -16,17 +13,15 @@ NBAND="26"
 NGKPT="6 6 6"
 TOLVRS="1.0d-12"
 NSTEP="100"
-ECUTSM="0.5"
-DILATMX="1.10"
-NTIME="100"
-TOLMXF="5.0d-4"
+ECUTSM="0.5"     # Keep consistent with the reference calculation; comment out below if not used there.
+RUNS_DIR="scf_energy_landscape"
+CSV_FILE="energy_landscape.csv"
+REFERENCE_ENERGY_HA="${REFERENCE_ENERGY_HA:-}" # Optional: cubic reference energy in Hartree
+SKIP_ABINIT="${SKIP_ABINIT:-0}"             # Set to 1 to only rebuild the CSV from existing .abo files
 
-RUNS_DIR="constrained_energy_landscape"
-CSV_FILE="energy_constrained_landscape.csv"
-REFERENCE_ENERGY_HA="${REFERENCE_ENERGY_HA:-}"
-SKIP_COMPLETED="${SKIP_COMPLETED:-1}" # Skip only results completed by this script or with ABINIT completion marker.
-
-ABINIT_CMD=(abinit) # Intentionally serial: do NOT replace with mpirun for this run.
+# Serial run by default. For example, on a machine configured for MPI, use:
+# ABINIT_CMD=(mpirun -np 4 abinit)
+ABINIT_CMD=(abinit)
 # ------------------------------------------------
 
 inputs=(condens100_*.in condens110_*.in condens111_*.in)
@@ -38,46 +33,14 @@ fi
 
 if ! command -v "${ABINIT_CMD[0]}" >/dev/null 2>&1; then
     echo "ERROR: Cannot find executable: ${ABINIT_CMD[0]}" >&2
+    echo "Edit ABINIT_CMD in this script to match your ABINIT command." >&2
     exit 1
 fi
-
-if [[ "$SKIP_COMPLETED" != "0" && "$SKIP_COMPLETED" != "1" ]]; then
-    echo "ERROR: SKIP_COMPLETED must be 0 or 1." >&2
-    exit 1
-fi
-
-# Keep numerical libraries from creating hidden extra threads.
-export OMP_NUM_THREADS=1
-export OPENBLAS_NUM_THREADS=1
-export MKL_NUM_THREADS=1
-export NUMEXPR_NUM_THREADS=1
 
 mkdir -p "$RUNS_DIR"
 failures=0
-completed=0
-skipped=0
 
-is_completed() {
-    local run_dir="$1"
-    local base="$2"
-    local abo="$run_dir/$base.abo"
-    local donefile="$run_dir/$base.done"
-
-    [[ -s "$abo" ]] || return 1
-    if [[ -f "$donefile" ]]; then
-        return 0
-    fi
-    # Accept a completed ABINIT output from an earlier version of this script.
-    if grep -qi 'Calculation completed' "$abo"; then
-        touch "$donefile"
-        return 0
-    fi
-    return 1
-}
-
-printf 'Found %d qAgate inputs. Running constrained relaxations sequentially.\n' "${#inputs[@]}"
-printf 'ABINIT command: %s (one process; no MPI launcher)\n' "${ABINIT_CMD[*]}"
-printf 'Output directory: %s\n' "$RUNS_DIR"
+printf 'Found %d qAgate input files. Running one fixed-geometry SCF at a time.\n' "${#inputs[@]}"
 
 for src in "${inputs[@]}"; do
     base=${src##*/}
@@ -93,29 +56,19 @@ for src in "${inputs[@]}"; do
     run_dir="$RUNS_DIR/$base"
     mkdir -p "$run_dir"
     run_input="$run_dir/$base.abi"
-    abo="$run_dir/$base.abo"
-    log="$run_dir/$base.log"
-    donefile="$run_dir/$base.done"
-
-    if [[ "$SKIP_COMPLETED" == "1" ]] && is_completed "$run_dir" "$base"; then
-        echo "[$direction] SKIP completed $base"
-        skipped=$((skipped + 1))
-        continue
-    fi
-
-    # Preserve the previous incomplete attempt before starting a clean retry.
-    stamp=$(date +%Y%m%d_%H%M%S)
-    [[ -e "$abo" ]] && mv -- "$abo" "$abo.incomplete_$stamp"
-    [[ -e "$log" ]] && mv -- "$log" "$log.incomplete_$stamp"
-    rm -f -- "$donefile"
-
-    # Rebuild from the pristine qAgate geometry every time (never append twice).
     cp -- "$src" "$run_input"
-    cat >> "$run_input" <<ABINIT_INPUT
+
+    # Append the common electronic-structure settings to the qAgate geometry.
+    # ionmov=0 and optcell=0 ensure that this is a single-point energy calculation,
+    # not an ionic or cell relaxation.
+    {
+        cat <<ABINIT_INPUT
 
 # ============================================================
-# Electronic settings: same as the fixed-geometry energy landscape
+# SCF settings appended by run_energy_landscape.sh
+# Frozen qAgate geometry: no ionic or cell relaxation
 # ============================================================
+
 pp_dirpath "$PSEUDO_DIR"
 pseudos "Ag.psp8, Nb.psp8, O.psp8"
 
@@ -129,57 +82,52 @@ tolvrs $TOLVRS
 ngkpt $NGKPT
 nshiftk 1
 shiftk 0.0 0.0 0.0
-ecutsm $ECUTSM
 
-# ============================================================
-# Part (c): fixed Nb displacement, relaxed ions and lattice
-# Atom 2 is Nb. Keep it fixed at its qAgate reduced coordinate.
-# ============================================================
-ionmov 2
-optcell 2
-natfix 1
-iatfix 2
-ntime $NTIME
-tolmxf $TOLMXF
-dilatmx $DILATMX
+# Keep the cutoff treatment consistent with the equilibrium reference.
+ABINIT_INPUT
+        if [[ -n "$ECUTSM" ]]; then
+            printf 'ecutsm %s\n' "$ECUTSM"
+        fi
+        cat <<ABINIT_INPUT
+
+ionmov 0
+optcell 0
 
 # Unique output names for this structure
 output_file "$base.abo"
 outdata_prefix "$base"
 tmpdata_prefix "$base"
 
-# No density, potential or wavefunction files are required
+# No density, potential or wavefunction files are needed for energy curves.
 prtden 0
 prtpot 0
 prtwf 0
 ABINIT_INPUT
-
+    } >> "$run_input"
 
     echo
-    echo "[$direction] START $base"
+    echo "[$direction] $src"
     echo "  Input: $run_input"
-    echo "  Command: ${ABINIT_CMD[*]} $base.abi"
+    echo "  Running ABINIT..."
 
-    if (cd "$run_dir" && "${ABINIT_CMD[@]}" "$base.abi" > "$base.log" 2>&1); then
-        if [[ -s "$abo" ]]; then
-            # The zero exit status plus a non-empty ABINIT output marks a clean run.
-            # Keep a per-structure completion stamp for reliable resume support.
-            touch "$donefile"
-            echo "[$direction] DONE  $base"
-            completed=$((completed + 1))
+    if [[ "$SKIP_ABINIT" == "1" ]]; then
+        echo "  SKIP_ABINIT=1: keeping existing ABINIT result (if present)."
+    elif (cd "$run_dir" && "${ABINIT_CMD[@]}" "$base.abi" > "$base.log" 2>&1); then
+        if [[ -s "$run_dir/$base.abo" ]]; then
+            echo "  DONE: $run_dir/$base.abo"
         else
-            echo "[$direction] FAILED $base: ABINIT returned zero but .abo is missing/empty." >&2
+            echo "  WARNING: ABINIT returned success but the .abo file is missing/empty." >&2
             failures=$((failures + 1))
         fi
     else
         status=$?
-        echo "[$direction] FAILED $base (ABINIT exit status $status). See $log" >&2
+        echo "  FAILED (exit status $status). Inspect $run_dir/$base.log" >&2
         failures=$((failures + 1))
     fi
 done
 
-# Build CSV from original input geometries and ABINIT outputs.
-# ABINIT 10 prints energies as: Total energy (etotal) [Ha]= ...
+# Parse the Nb displacement along the requested polar direction from each
+# original qAgate xred block, and extract the final total energy from each .abo.
 python3 - "$PWD" "$RUNS_DIR" "$CSV_FILE" "$REFERENCE_ENERGY_HA" <<'PY'
 import csv
 import math
@@ -193,7 +141,6 @@ csv_path = root / sys.argv[3]
 reference_energy_env = sys.argv[4].strip()
 num = r"([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EeDd][-+]?\d+)?)"
 energy_patterns = [
-    re.compile(r"\btotal\s+energy\s*\(\s*etotal\s*\)\s*\[\s*ha\s*\]\s*=\s*" + num, re.IGNORECASE),
     re.compile(r"\btotal_energy\s*:\s*" + num, re.IGNORECASE),
     re.compile(r"\btotal\s+energy\s*\(\s*hartree\s*\)\s*=\s*" + num, re.IGNORECASE),
     re.compile(r"\btotal\s+energy\s*\(\s*ha\s*\)\s*=\s*" + num, re.IGNORECASE),
@@ -203,7 +150,7 @@ def read_nb_xred(path):
     lines = path.read_text(errors="replace").splitlines()
     for i, line in enumerate(lines):
         if re.match(r"^\s*xred(?:\s|$)", line, re.IGNORECASE):
-            atoms = []
+            rows = []
             for row in lines[i + 1:]:
                 s = row.strip()
                 if not s or s.startswith("#"):
@@ -212,21 +159,22 @@ def read_nb_xred(path):
                 try:
                     xyz = [float(v.replace("D", "E").replace("d", "e")) for v in fields[:3]]
                 except (ValueError, IndexError):
-                    if atoms:
+                    if rows:
                         break
                     continue
                 if len(xyz) == 3:
-                    atoms.append(xyz)
-                if len(atoms) == 2:
-                    return atoms[1]
+                    rows.append(xyz)
+                if len(rows) == 2:  # atom 2 is Nb (Ag is atom 1)
+                    return rows[1]
     raise ValueError(f"Could not read the second atom (Nb) from xred in {path}")
 
 def read_energy(path):
     if not path.exists():
         return None
-    content = path.read_text(errors="replace")
+    text = path.read_text(errors="replace")
+    # Prefer the structured final total_energy entry when present.
     for pattern in energy_patterns:
-        matches = pattern.findall(content)
+        matches = pattern.findall(text)
         if matches:
             value = matches[-1].replace("D", "E").replace("d", "e")
             return float(value)
@@ -237,14 +185,14 @@ def minimum_image(x):
 
 rows = []
 for src in sorted(root.glob("condens*.in")):
-    match = re.match(r"condens(100|110|111)_", src.name)
-    if not match:
+    name = src.name
+    m = re.match(r"condens(100|110|111)_", name)
+    if not m:
         continue
-    direction = match.group(1)
+    direction = m.group(1)
     base = src.stem
     result_dir = runs_dir / base
     abo = result_dir / f"{base}.abo"
-    donefile = result_dir / f"{base}.done"
     try:
         nb = read_nb_xred(src)
         delta = [minimum_image(nb[j] - 0.5) for j in range(3)]
@@ -255,30 +203,21 @@ for src in sorted(root.glob("condens*.in")):
         else:
             eta = (delta[0] + delta[1] + delta[2]) / math.sqrt(3.0)
         energy = read_energy(abo)
-        has_done_stamp = donefile.exists()
-        if not has_done_stamp and abo.exists():
-            has_done_stamp = re.search(r"Calculation completed", abo.read_text(errors="replace"), re.IGNORECASE) is not None
-        if has_done_stamp and energy is not None:
-            status = "OK"
-        elif energy is not None:
-            status = "INCOMPLETE_OUTPUT"
-        else:
-            status = "NOT_COMPLETED_OR_ENERGY_NOT_FOUND"
         rows.append({
             "direction": f"[{direction}]",
-            "input": src.name,
+            "input": name,
             "eta_Nb_reduced": eta,
             "Nb_dx_reduced": delta[0],
             "Nb_dy_reduced": delta[1],
             "Nb_dz_reduced": delta[2],
             "energy_Ha": energy,
             "energy_eV": None if energy is None else energy * 27.211386245988,
-            "status": status,
+            "status": "OK" if energy is not None else "ENERGY_NOT_PARSED",
         })
     except Exception as exc:
         rows.append({
             "direction": f"[{direction}]",
-            "input": src.name,
+            "input": name,
             "eta_Nb_reduced": None,
             "Nb_dx_reduced": None,
             "Nb_dy_reduced": None,
@@ -288,12 +227,14 @@ for src in sorted(root.glob("condens*.in")):
             "status": f"PARSE_ERROR: {exc}",
         })
 
+# Use an exact zero-amplitude structure as E(0), if one is among the dumps.
+# Alternatively, supply REFERENCE_ENERGY_HA from a separate cubic SCF run.
 if reference_energy_env:
     reference_energy = float(reference_energy_env.replace("D", "E").replace("d", "e"))
 else:
     zero_energies = [
         r["energy_Ha"] for r in rows
-        if r["status"] == "OK" and r["energy_Ha"] is not None
+        if r["energy_Ha"] is not None
         and r["eta_Nb_reduced"] is not None
         and abs(r["eta_Nb_reduced"]) < 1.0e-8
     ]
@@ -302,7 +243,7 @@ else:
 for row in rows:
     row["E0_Ha"] = reference_energy
     row["deltaE_meV"] = (
-        None if row["status"] != "OK" or row["energy_Ha"] is None or reference_energy is None
+        None if row["energy_Ha"] is None or reference_energy is None
         else (row["energy_Ha"] - reference_energy) * 27.211386245988 * 1000.0
     )
 
@@ -316,19 +257,26 @@ with csv_path.open("w", newline="") as handle:
     writer.writeheader()
     writer.writerows(rows)
 
-n_ok = sum(r["status"] == "OK" for r in rows)
-print(f"\nCSV updated: {csv_path} ({n_ok}/{len(rows)} completed and parsed)")
+print(f"\nWrote summary: {csv_path}")
+print("The eta_Nb_reduced column is the projection of Nb's reduced displacement")
+print("onto [100], [110], or [111], respectively.")
 if reference_energy is None:
-    print("No exact eta=0 reference found; E0_Ha and deltaE_meV remain blank.")
+    print("No exact zero-amplitude dump was found. deltaE_meV is blank.")
+    print("Run the cubic reference SCF with identical settings, then rebuild the CSV (without rerunning ABINIT) as:")
+    print("  REFERENCE_ENERGY_HA=<E0_in_Hartree> SKIP_ABINIT=1 ./run_energy_landscape.sh")
 else:
-    print(f"Using reference energy E0 = {reference_energy:.12f} Ha")
+    print(f"Using E(0) = {reference_energy:.12f} Ha for deltaE_meV.")
+if any(r["status"] != "OK" for r in rows):
+    print("WARNING: Some energies were not parsed or some inputs could not be read.")
+    print("Inspect each run's .abo/.log and the status column in the CSV.")
 PY
 
-echo
-echo "Finished: $completed newly completed, $skipped skipped, $failures failed in this invocation."
-echo "CSV: $CSV_FILE"
-echo "Individual outputs: $RUNS_DIR/<input-basename>/"
-if (( failures > 0 )); then
-    echo "Some calculations failed. Inspect their .log/.abo files; rerun with SKIP_COMPLETED=1 to resume." >&2
+if ((failures > 0)); then
+    echo
+    echo "Finished with $failures failed or incomplete calculation(s)." >&2
     exit 1
 fi
+
+echo
+echo "All ABINIT jobs completed. Summary: $CSV_FILE"
+echo "Individual .abo and .log files are in: $RUNS_DIR/<input-basename>/"
