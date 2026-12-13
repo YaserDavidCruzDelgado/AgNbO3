@@ -11,7 +11,7 @@ PSEUDO_DIR="/packages/pseudos/NC/PBEsol_SR_standard"
 ECUT="40.0"
 NBAND="26"
 NGKPT="6 6 6"
-TOLVRS="1.0d-12"
+TOLVRS="1.0d-9"
 NSTEP="100"
 ECUTSM="0.5"     # Keep consistent with the reference calculation; comment out below if not used there.
 RUNS_DIR="constrained_energy_landscape_pointc"
@@ -20,8 +20,8 @@ REFERENCE_ENERGY_HA="${REFERENCE_ENERGY_HA:-}" # Optional: cubic reference energ
 SKIP_ABINIT="${SKIP_ABINIT:-0}"             # Set to 1 to only rebuild the CSV from existing .abo files
 
 # Serial run by default. For example, on a machine configured for MPI, use:
-# ABINIT_CMD=(mpirun -np 4 abinit)
-ABINIT_CMD=(abinit)
+ABINIT_CMD=(mpirun -np 8 abinit)
+#ABINIT_CMD=(abinit)
 # ------------------------------------------------
 
 inputs=(condens100_*.in condens110_*.in condens111_*.in)
