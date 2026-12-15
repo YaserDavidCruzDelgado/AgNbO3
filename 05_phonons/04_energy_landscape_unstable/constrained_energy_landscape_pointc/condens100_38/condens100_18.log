@@ -1,0 +1,32 @@
+#0  0x7af888223960 in ???
+#1  0x5f92ed72c956 in show_backtrace
+	at ../../../../../../shared/common/src/16_hideleave/m_errors.F90:814
+#2  0x5f92ed72c956 in __m_errors_MOD_msg_hndl
+	at ../../../../../../shared/common/src/16_hideleave/m_errors.F90:743
+#3  0x5f92ed72ed2b in __m_errors_MOD_assert1
+	at ../../../../../../shared/common/src/16_hideleave/m_errors.F90:306
+#4  0x5f92ebe6ce92 in __m_argparse_MOD_args_parser
+	at ../../../../src/95_drive/m_argparse.F90:228
+#5  0x5f92ebe5e3d3 in abinit
+	at ../../../../src/98_main/abinit.F90:198
+#6  0x5f92ebe68468 in main
+	at ../../../../src/98_main/abinit.F90:74
+
+--- !ERROR
+src_file: m_argparse.F90
+src_line: 154
+mpi_rank: 0
+message: |
+    Cannot find input file: condens100_18.abi
+...
+
+
+ abinit_abort: decision taken to exit. Check above messages for more info
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+with errorcode 14.
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------
