@@ -1,0 +1,2873 @@
+
+.Version 10.0.0.3 of ABINIT, released May 2025.
+.(MPI version, prepared for a x86_64_linux_gnu11.4 computer) 
+
+.Copyright (C) 1998-2025 ABINIT group . 
+ ABINIT comes with ABSOLUTELY NO WARRANTY.
+ It is free software, and you are welcome to redistribute it
+ under certain conditions (GNU General Public License,
+ see ~abinit/COPYING or http://www.gnu.org/copyleft/gpl.txt).
+
+ ABINIT is a project of the Universite Catholique de Louvain,
+ Corning Inc. and other collaborators, see ~abinit/doc/developers/contributors.txt .
+ Please read https://docs.abinit.org/theory/acknowledgments for suggested
+ acknowledgments of the ABINIT effort.
+ For more information, see https://www.abinit.org .
+
+.Starting date : Fri 18 Dec 2026.
+- ( at 03h08 )
+  
+- input  file    -> condens110_36.abi
+- output file    -> condens110_36.abo
+- root for input  files -> condens110_36i
+- root for output files -> condens110_36
+
+ DATASET    1 : space group P1 (#  1); Bravais aP (primitive triclinic)
+================================================================================
+ Values of the parameters that define the memory need for DATASET  1.
+     intxc =       0    ionmov =       2      iscf =       7    lmnmax =       6
+     lnmax =       6     mgfft =      45  mpssoang =       3    mqgrid =    3001
+     natom =       5  nloc_mem =       1    nspden =       1   nspinor =       1
+    nsppol =       1      nsym =       1    n1xccc =    2501    ntypat =       3
+    occopt =       1   xclevel =       2
+-    mband =          26        mffmem =           1         mkmem =           7
+       mpw =        5058          nfft =       91125          nkpt =         112
+================================================================================
+P This job should need less than                      44.495 Mbytes of memory.
+  Rough estimation (10% accuracy) of disk space for files :
+_ WF disk file :    224.747 Mbytes ; DEN or POT disk file :      0.697 Mbytes.
+================================================================================
+
+ DATASET    2 : space group P1 (#  1); Bravais aP (primitive triclinic)
+================================================================================
+ Values of the parameters that define the memory need for DATASET  2.
+     intxc =       0    ionmov =       2      iscf =       7    lmnmax =       6
+     lnmax =       6     mgfft =      50  mpssoang =       3    mqgrid =    3001
+     natom =       5  nloc_mem =       1    nspden =       1   nspinor =       1
+    nsppol =       1      nsym =       1    n1xccc =    2501    ntypat =       3
+    occopt =       1   xclevel =       2
+-    mband =          26        mffmem =           1         mkmem =           7
+       mpw =        7672          nfft =      125000          nkpt =         112
+================================================================================
+P This job should need less than                      62.730 Mbytes of memory.
+  Rough estimation (10% accuracy) of disk space for files :
+_ WF disk file :    340.897 Mbytes ; DEN or POT disk file :      0.956 Mbytes.
+================================================================================
+
+--------------------------------------------------------------------------------
+------------- Echo of variables that govern the present computation ------------
+--------------------------------------------------------------------------------
+-
+- outvars: echo of selected default values
+-   iomode0 =  0 , fftalg0 =312 , wfoptalg0 =  0
+-
+- outvars: echo of global parameters not present in the input file
+-  max_nthreads =    1
+-
+ -outvars: echo values of preprocessed input variables --------
+            acell      7.4619615809E+00  7.4619615809E+00  7.4619615809E+00 Bohr
+              amu      1.07868200E+02  9.29063800E+01  1.59994000E+01
+       chkdilatmx1          1
+       chkdilatmx2          0
+          dilatmx1     1.00000000E+00
+          dilatmx2     1.15000000E+00
+             ecut      4.00000000E+01 Hartree
+           ecutsm      5.00000000E-01 Hartree
+-          fftalg         312
+          getxred1          0
+          getxred2         -1
+           iatfix        1    2    3    4    5
+           ionmov           2
+           istwfk        2    0    0    3    0    0    0    0    0    0
+                         0    0    0    0    0    0    6    0    0    7
+                         0    0    0    0    0    0    0    0    0    0
+                         0    0    0    0    0    0    0    0    0    0
+                         0    0    0    0    0    0    0    0    0    0
+                       outvar_i_n : Printing only first  50 k-points.
+              ixc     -116133
+           jdtset        1    2
+              kpt      0.00000000E+00  0.00000000E+00  0.00000000E+00
+                       1.66666667E-01  0.00000000E+00  0.00000000E+00
+                       3.33333333E-01  0.00000000E+00  0.00000000E+00
+                       5.00000000E-01  0.00000000E+00  0.00000000E+00
+                       0.00000000E+00  1.66666667E-01  0.00000000E+00
+                       1.66666667E-01  1.66666667E-01  0.00000000E+00
+                       3.33333333E-01  1.66666667E-01  0.00000000E+00
+                       5.00000000E-01  1.66666667E-01  0.00000000E+00
+                      -3.33333333E-01  1.66666667E-01  0.00000000E+00
+                      -1.66666667E-01  1.66666667E-01  0.00000000E+00
+                       0.00000000E+00  3.33333333E-01  0.00000000E+00
+                       1.66666667E-01  3.33333333E-01  0.00000000E+00
+                       3.33333333E-01  3.33333333E-01  0.00000000E+00
+                       5.00000000E-01  3.33333333E-01  0.00000000E+00
+                      -3.33333333E-01  3.33333333E-01  0.00000000E+00
+                      -1.66666667E-01  3.33333333E-01  0.00000000E+00
+                       0.00000000E+00  5.00000000E-01  0.00000000E+00
+                       1.66666667E-01  5.00000000E-01  0.00000000E+00
+                       3.33333333E-01  5.00000000E-01  0.00000000E+00
+                       5.00000000E-01  5.00000000E-01  0.00000000E+00
+                       0.00000000E+00  0.00000000E+00  1.66666667E-01
+                       1.66666667E-01  0.00000000E+00  1.66666667E-01
+                       3.33333333E-01  0.00000000E+00  1.66666667E-01
+                       5.00000000E-01  0.00000000E+00  1.66666667E-01
+                      -3.33333333E-01  0.00000000E+00  1.66666667E-01
+                      -1.66666667E-01  0.00000000E+00  1.66666667E-01
+                       0.00000000E+00  1.66666667E-01  1.66666667E-01
+                       1.66666667E-01  1.66666667E-01  1.66666667E-01
+                       3.33333333E-01  1.66666667E-01  1.66666667E-01
+                       5.00000000E-01  1.66666667E-01  1.66666667E-01
+                      -3.33333333E-01  1.66666667E-01  1.66666667E-01
+                      -1.66666667E-01  1.66666667E-01  1.66666667E-01
+                       0.00000000E+00  3.33333333E-01  1.66666667E-01
+                       1.66666667E-01  3.33333333E-01  1.66666667E-01
+                       3.33333333E-01  3.33333333E-01  1.66666667E-01
+                       5.00000000E-01  3.33333333E-01  1.66666667E-01
+                      -3.33333333E-01  3.33333333E-01  1.66666667E-01
+                      -1.66666667E-01  3.33333333E-01  1.66666667E-01
+                       0.00000000E+00  5.00000000E-01  1.66666667E-01
+                       1.66666667E-01  5.00000000E-01  1.66666667E-01
+                       3.33333333E-01  5.00000000E-01  1.66666667E-01
+                       5.00000000E-01  5.00000000E-01  1.66666667E-01
+                      -3.33333333E-01  5.00000000E-01  1.66666667E-01
+                      -1.66666667E-01  5.00000000E-01  1.66666667E-01
+                       0.00000000E+00 -3.33333333E-01  1.66666667E-01
+                       1.66666667E-01 -3.33333333E-01  1.66666667E-01
+                       3.33333333E-01 -3.33333333E-01  1.66666667E-01
+                       5.00000000E-01 -3.33333333E-01  1.66666667E-01
+                      -3.33333333E-01 -3.33333333E-01  1.66666667E-01
+                      -1.66666667E-01 -3.33333333E-01  1.66666667E-01
+                       outvar_i_n : Printing only first  50 k-points.
+         kptrlatt        6    0    0      0    6    0      0    0    6
+          kptrlen      4.47717695E+01
+P           mkmem           7
+           natfix           5
+            natom           5
+            nband          26
+           ndtset           2
+            ngfft1         45      45      45
+            ngfft2         50      50      50
+             nkpt         112
+            nstep         100
+             nsym           1
+            ntime         100
+           ntypat           3
+              occ      2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  0.000000
+          optcell1          0
+          optcell2          2
+           prtden           0
+            prtwf           0
+          spgroup           1
+           tolmxf      5.00000000E-04
+           tolvrs      1.00000000E-09
+            typat      1  2  3  3  3
+              wtk        0.00463    0.00926    0.00926    0.00463    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00463    0.00926
+                         0.00926    0.00463    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926
+                       outvars : Printing only first  50 k-points.
+           xangst      1.0370531501E-02  8.5954246069E-05 -1.0620000213E-02
+                       2.0802325261E+00  1.9752275879E+00  1.8659204128E+00
+                       1.7332761259E+00  1.9723519035E+00  2.0750306608E-01
+                       1.7332761259E+00 -1.6794509645E-03  2.2212230358E+00
+                      -2.0262872317E-01  1.9723519035E+00  2.2212230358E+00
+            xcart      1.9597464389E-02  1.6242998503E-04 -2.0068891935E-02
+                       3.9310697671E+00  3.7326391912E+00  3.5260785659E+00
+                       3.2754171906E+00  3.7272049352E+00  3.9212396662E-01
+                       3.2754171906E+00 -3.1737023766E-03  4.1975032178E+00
+                      -3.8291279345E-01  3.7272049352E+00  4.1975032178E+00
+             xred      2.6263153699E-03  2.1767732689E-05 -2.6894927985E-03
+                       5.2681452785E-01  5.0022224729E-01  4.7254043426E-01
+                       4.3894854658E-01  4.9949398624E-01  5.2549716636E-02
+                       4.3894854658E-01 -4.2531743727E-04  5.6252007897E-01
+                      -5.1315299510E-02  4.9949398624E-01  5.6252007897E-01
+            znucl       47.00000   41.00000    8.00000
+
+================================================================================
+
+ chkinp: Checking input parameters for consistency, jdtset=   1.
+
+ chkinp: Checking input parameters for consistency, jdtset=   2.
+
+================================================================================
+== DATASET  1 ==================================================================
+-   mpi_nproc: 16, omp_nthreads: 1 (-1 if OMP is not activated)
+
+
+--- !DatasetInfo
+iteration_state: {dtset: 1, }
+dimensions: {natom: 5, nkpt: 112, mband: 26, nsppol: 1, nspinor: 1, nspden: 1, mpw: 5058, }
+cutoff_energies: {ecut:  40.0, pawecutdg:  -1.0, }
+electrons: {nelect:   5.00000000E+01, charge:   0.00000000E+00, occopt:   1.00000000E+00, tsmear:   1.00000000E-02, }
+meta: {optdriver: 0, ionmov: 2, optcell: 0, iscf: 7, paral_kgb: 0, }
+...
+
+ Real(R)+Recip(G) space primitive vectors, cartesian coordinates (Bohr,Bohr^-1):
+ R(1)=  7.4619616  0.0000000  0.0000000  G(1)=  0.1340130  0.0000000  0.0000000
+ R(2)=  0.0000000  7.4619616  0.0000000  G(2)=  0.0000000  0.1340130  0.0000000
+ R(3)=  0.0000000  0.0000000  7.4619616  G(3)=  0.0000000  0.0000000  0.1340130
+ Unit cell volume ucvol=  4.1548852E+02 bohr^3
+ Angles (23,13,12)=  9.00000000E+01  9.00000000E+01  9.00000000E+01 degrees
+
+ getcut: wavevector=  0.0000  0.0000  0.0000  ngfft=  45  45  45
+         ecut(hartree)=     40.000   => boxcut(ratio)=   2.07112
+
+--- Pseudopotential description ------------------------------------------------
+- pspini: atom type   1  psp file is /packages/pseudos/NC/PBEsol_SR_standard/Ag.psp8
+- pspatm: opening atomic psp file    /packages/pseudos/NC/PBEsol_SR_standard/Ag.psp8
+- Ag    ONCVPSP-3.3.0  r_core=   1.41384   1.46535   1.61207
+- 47.00000  19.00000    180112                znucl, zion, pspdat
+    8 -116133    2    4       600   0.00000   pspcod,pspxc,lmax,lloc,mmax,r2well
+    5.99000000000000    7.00000000000000    0.00000000000000   rchrg,fchrg,qchrg
+     nproj     2     2     2
+     extension_switch     1
+  pspatm : epsatm=   27.64581383
+         --- l  ekb(1:nproj) -->
+             0    9.559407   -0.398585
+             1    3.418858   -0.136622
+             2   -1.644397   -0.401551
+ pspatm: atomic psp has been read  and splines computed
+
+- pspini: atom type   2  psp file is /packages/pseudos/NC/PBEsol_SR_standard/Nb.psp8
+- pspatm: opening atomic psp file    /packages/pseudos/NC/PBEsol_SR_standard/Nb.psp8
+- Nb    ONCVPSP-3.3.0  r_core=   1.50879   1.40458   1.40458
+- 41.00000  13.00000    180112                znucl, zion, pspdat
+    8 -116133    2    4       600   0.00000   pspcod,pspxc,lmax,lloc,mmax,r2well
+    5.99000000000000    5.00000000000000    0.00000000000000   rchrg,fchrg,qchrg
+     nproj     2     2     2
+     extension_switch     1
+  pspatm : epsatm=   15.66753381
+         --- l  ekb(1:nproj) -->
+             0   12.953547    1.345168
+             1    7.772306    0.779703
+             2    3.518917    1.091480
+ pspatm: atomic psp has been read  and splines computed
+
+- pspini: atom type   3  psp file is /packages/pseudos/NC/PBEsol_SR_standard/O.psp8
+- pspatm: opening atomic psp file    /packages/pseudos/NC/PBEsol_SR_standard/O.psp8
+- O     ONCVPSP-3.3.0  r_core=   1.35509   1.45563   1.26150
+-  8.00000   6.00000    180112                znucl, zion, pspdat
+    8 -116133    2    4       600   0.00000   pspcod,pspxc,lmax,lloc,mmax,r2well
+    5.99000000000000    4.00000000000000    0.00000000000000   rchrg,fchrg,qchrg
+     nproj     2     2     1
+     extension_switch     1
+  pspatm : epsatm=    6.22910522
+         --- l  ekb(1:nproj) -->
+             0    6.050032    0.820363
+             1   -4.739617   -1.153841
+             2   -1.335834
+ pspatm: atomic psp has been read  and splines computed
+
+   3.10003316E+03                                ecore*ucvol(ha*bohr**3)
+--------------------------------------------------------------------------------
+
+_setup2: Arith. and geom. avg. npw (full set) are    5020.921    5020.899
+
+================================================================================
+
+=== [ionmov= 2] Broyden-Fletcher-Goldfarb-Shanno method (forces)            
+================================================================================
+
+--- Iteration: (  1/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 1, itime: 1, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -263.76634774879    -2.638E+02 1.849E-01 1.106E+04
+ ETOT  2  -262.99963966599     7.667E-01 2.544E-01 1.999E+04
+ ETOT  3  -266.39044880954    -3.391E+00 1.460E-01 2.057E+03
+ ETOT  4  -266.51366936472    -1.232E-01 3.346E-02 1.445E+03
+ ETOT  5  -266.56811303441    -5.444E-02 4.372E-03 8.086E+02
+ ETOT  6  -266.63730722236    -6.919E-02 7.074E-03 2.294E+02
+ ETOT  7  -266.65462201959    -1.731E-02 3.510E-03 9.313E+01
+ ETOT  8  -266.66208865952    -7.467E-03 2.309E-03 3.509E+01
+ ETOT  9  -266.66573149287    -3.643E-03 6.379E-03 3.905E+00
+ ETOT 10  -266.66616749871    -4.360E-04 4.354E-03 8.043E-02
+ ETOT 11  -266.66618412428    -1.663E-05 3.262E-03 1.950E-02
+ ETOT 12  -266.66618919109    -5.067E-06 2.106E-03 1.917E-03
+ ETOT 13  -266.66618954264    -3.516E-07 2.179E-03 1.576E-04
+ ETOT 14  -266.66618957401    -3.137E-08 1.060E-03 2.320E-06
+ ETOT 15  -266.66618957513    -1.119E-09 1.462E-03 3.560E-07
+ ETOT 16  -266.66618957528    -1.482E-10 5.861E-04 5.135E-08
+ ETOT 17  -266.66618957530    -1.984E-11 5.730E-04 1.787E-09
+ ETOT 18  -266.66618957530     1.478E-12 2.490E-04 1.414E-09
+ ETOT 19  -266.66618957530    -5.798E-12 6.421E-04 1.186E-10
+
+ At SCF step   19       vres2   =  1.19E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -7.83982017E-04  sigma(3 2)= -1.26658924E-06
+  sigma(2 2)=  1.39188236E-04  sigma(3 1)= -2.45955573E-04
+  sigma(3 3)= -8.33185494E-04  sigma(2 1)=  1.19244309E-06
+
+
+--- !ResultsGS
+iteration_state: {dtset: 1, itime: 1, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.4619616,   0.0000000,   0.0000000, ]
+- [  0.0000000,   7.4619616,   0.0000000, ]
+- [  0.0000000,   0.0000000,   7.4619616, ]
+lattice_lengths: [   7.46196,    7.46196,    7.46196, ]
+lattice_angles: [ 90.000,  90.000,  90.000, ] # degrees, (23, 13, 12)
+lattice_volume:   4.1548852E+02
+convergence: {deltae: -5.798E-12, res2:  1.186E-10, residm:  6.421E-04, diffor: null, }
+etotal    :  -2.66666190E+02
+entropy   :   0.00000000E+00
+fermie    :   2.50637299E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [ -7.83982017E-04,   1.19244309E-06,  -2.45955573E-04, ]
+- [  1.19244309E-06,   1.39188236E-04,  -1.26658924E-06, ]
+- [ -2.45955573E-04,  -1.26658924E-06,  -8.33185494E-04, ]
+pressure_GPa:   1.4495E+01
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  2.69459909E-04,  -1.40796814E-05,  -4.15453812E-04, ]
+- [ -9.88794212E-02,   1.02484285E-04,   1.06856407E-01, ]
+- [ -5.74484346E-03,  -1.35693320E-04,  -1.04246438E-01, ]
+- [  6.39455705E-03,   1.74039511E-04,  -6.78775384E-03, ]
+- [  9.79602477E-02,  -1.26750795E-04,   4.59323816E-03, ]
+force_length_stats: {min:   4.95387475E-04, max:   1.45586545E-01, mean:   7.15763320E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37413531
+    2        2.00000          9.50963927
+    3        2.00000          6.46459551
+    4        2.00000          6.20602823
+    5        2.00000          6.45449663
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  1.95974643894358E-02  1.62429985028135E-04 -2.00688919345052E-02
+  3.93106976712448E+00  3.73263919120469E+00  3.52607856586303E+00
+  3.27541719056230E+00  3.72720493521735E+00  3.92123966624257E-01
+  3.27541719056224E+00 -3.17370237658877E-03  4.19750321775313E+00
+ -3.82912793453797E-01  3.72720493521735E+00  4.19750321775309E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  2.69459909400332E-04 -1.40796814457188E-05 -4.15453812173558E-04
+ -9.88794212424470E-02  1.02484284865263E-04  1.06856407030882E-01
+ -5.74484345742908E-03 -1.35693320129412E-04 -1.04246437539722E-01
+  6.39455704982758E-03  1.74039511268847E-04 -6.78775384109254E-03
+  9.79602477406482E-02 -1.26750794558978E-04  4.59323816210562E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -2.01069949154494E-03  1.05062042019623E-04  3.10010038508813E-03
+  7.37834442455288E-01 -7.64733796313214E-04 -7.97358403940181E-01
+  4.28678011677670E-02  1.01253834159390E-03  7.77882911869754E-01
+ -4.77159390328497E-02 -1.29867614665118E-03  5.06499583830120E-02
+ -7.30975605098661E-01  9.45809559350878E-04 -3.42745666976730E-02
+ Total energy (etotal) [Ha]= -2.66666189575302E+02
+
+ At Broyd/MD step   1, gradients are converged : 
+  max grad (force/stress) = 0.0000E+00 < tolmxf= 5.0000E-04 ha/bohr (free atoms)
+
+================================================================================
+
+ ----iterations are completed or convergence reached----
+
+ Mean square residual over all n,k,spin=   78.652E-08; max=  64.210E-05
+ reduced coordinates (array xred) for    5 atoms
+       0.002626315370      0.000021767733     -0.002689492798
+       0.526814527855      0.500222247290      0.472540434257
+       0.438948546577      0.499493986239      0.052549716636
+       0.438948546577     -0.000425317437      0.562520078967
+      -0.051315299510      0.499493986239      0.562520078967
+ rms dE/dt=  3.9391E-01; max dE/dt=  7.7794E-01; dE/dt below (all hartree)
+    1      -0.002079372248      0.000108699219      0.003161261347
+    2       0.737765769699     -0.000761096619     -0.797297242978
+    3       0.042799128411      0.001016175519      0.777944072832
+    4      -0.047784611789     -0.001295038970      0.050711119345
+    5      -0.731044277855      0.000949446736     -0.034213405736
+
+ cartesian coordinates (angstrom) at end:
+    1      0.01037053150104     0.00008595424607    -0.01062000021340
+    2      2.08023252613948     1.97522758787533     1.86592041275243
+    3      1.73327612586946     1.97235190346119     0.20750306607946
+    4      1.73327612586942    -0.00167945096454     2.22122303581814
+    5     -0.20262872317328     1.97235190346119     2.22122303581812
+
+ cartesian forces (hartree/bohr) at end:
+    1      0.00026945990940    -0.00001407968145    -0.00041545381217
+    2     -0.09887942124245     0.00010248428487     0.10685640703088
+    3     -0.00574484345743    -0.00013569332013    -0.10424643753972
+    4      0.00639455704983     0.00017403951127    -0.00678775384109
+    5      0.09796024774065    -0.00012675079456     0.00459323816211
+ frms,max,avg= 0.0000000E+00 0.0000000E+00   9.203E-06 -4.874E-07 -8.196E-06 h/b
+
+ cartesian forces (eV/Angstrom) at end:
+    1      0.01385618448895    -0.00072400626903    -0.02136349218304
+    2     -5.08458384753971     0.00526995337255     5.49477691483610
+    3     -0.29541170329736    -0.00697763048246    -5.36056689873187
+    4      0.32882131670252     0.00894947074641    -0.34904030694993
+    5      5.03731804964559    -0.00651778736748     0.23619378302873
+ frms,max,avg= 0.0000000E+00 0.0000000E+00   4.732E-04 -2.506E-05 -4.215E-04 e/A
+ length scales=  7.461961580926  7.461961580926  7.461961580926 bohr
+              =  3.948700000000  3.948700000000  3.948700000000 angstroms
+ prteigrs : about to open file condens110_36_DS1_EIG
+ Fermi (or HOMO) energy (hartree) =   0.25064   Average Vxc (hartree)=  -0.44029
+ Eigenvalues (hartree) for nkpt= 112  k points:
+ kpt#   1, nband= 26, wtk=  0.00463, kpt=  0.0000  0.0000  0.0000 (reduced coord)
+  -3.02244   -1.74674   -1.68358   -1.68352   -1.68264   -0.90120   -0.88019   -0.86602
+  -0.40061   -0.36259   -0.35850    0.10278    0.11940    0.12858    0.12967    0.14462
+   0.15253    0.15876    0.16430    0.19226    0.19612    0.19613    0.20555    0.21434
+   0.21640    0.30215
+ prteigrs : prtvol=0 or 1, do not print more k-points.
+
+
+--- !EnergyTerms
+iteration_state     : {dtset: 1, itime: 1, icycle: 1, }
+comment             : Components of total free energy in Hartree
+kinetic             :  1.04632916036246E+02
+hartree             :  6.15778390761245E+01
+xc                  : -4.84197428947570E+01
+Ewald energy        : -1.84614377861423E+02
+psp_core            :  7.46117650486348E+00
+local_psp           : -2.05243957930026E+02
+non_local_psp       : -2.06004250632983E+00
+total_energy        : -2.66666189575302E+02
+total_energy_eV     : -7.25635604701707E+03
+band_energy         : -2.27279104532662E+01
+...
+
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -7.83982017E-04  sigma(3 2)= -1.26658924E-06
+  sigma(2 2)=  1.39188236E-04  sigma(3 1)= -2.45955573E-04
+  sigma(3 3)= -8.33185494E-04  sigma(2 1)=  1.19244309E-06
+
+-Cartesian components of stress tensor (GPa)         [Pressure=  1.4495E+01 GPa]
+- sigma(1 1)= -2.30655434E+01  sigma(3 2)= -3.72643358E-02
+- sigma(2 2)=  4.09505861E+00  sigma(3 1)= -7.23626157E+00
+- sigma(3 3)= -2.45131594E+01  sigma(2 1)=  3.50828810E-02
+
+================================================================================
+== DATASET  2 ==================================================================
+-   mpi_nproc: 16, omp_nthreads: 1 (-1 if OMP is not activated)
+
+
+--- !DatasetInfo
+iteration_state: {dtset: 2, }
+dimensions: {natom: 5, nkpt: 112, mband: 26, nsppol: 1, nspinor: 1, nspden: 1, mpw: 7672, }
+cutoff_energies: {ecut:  40.0, pawecutdg:  -1.0, }
+electrons: {nelect:   5.00000000E+01, charge:   0.00000000E+00, occopt:   1.00000000E+00, tsmear:   1.00000000E-02, }
+meta: {optdriver: 0, ionmov: 2, optcell: 2, iscf: 7, paral_kgb: 0, }
+...
+
+ find_getdtset : getxred/=0, take data from output of dataset with index  1.
+
+ Real(R)+Recip(G) space primitive vectors, cartesian coordinates (Bohr,Bohr^-1):
+ R(1)=  7.4619616  0.0000000  0.0000000  G(1)=  0.1340130  0.0000000  0.0000000
+ R(2)=  0.0000000  7.4619616  0.0000000  G(2)=  0.0000000  0.1340130  0.0000000
+ R(3)=  0.0000000  0.0000000  7.4619616  G(3)=  0.0000000  0.0000000  0.1340130
+ Unit cell volume ucvol=  4.1548852E+02 bohr^3
+ Angles (23,13,12)=  9.00000000E+01  9.00000000E+01  9.00000000E+01 degrees
+
+ getcut: wavevector=  0.0000  0.0000  0.0000  ngfft=  50  50  50
+         ecut(hartree)=     52.900   => boxcut(ratio)=   2.04656
+
+--- Pseudopotential description ------------------------------------------------
+- pspini: atom type   1  psp file is /packages/pseudos/NC/PBEsol_SR_standard/Ag.psp8
+- pspatm: opening atomic psp file    /packages/pseudos/NC/PBEsol_SR_standard/Ag.psp8
+- Ag    ONCVPSP-3.3.0  r_core=   1.41384   1.46535   1.61207
+- 47.00000  19.00000    180112                znucl, zion, pspdat
+    8 -116133    2    4       600   0.00000   pspcod,pspxc,lmax,lloc,mmax,r2well
+    5.99000000000000    7.00000000000000    0.00000000000000   rchrg,fchrg,qchrg
+     nproj     2     2     2
+     extension_switch     1
+  pspatm : epsatm=   27.64581383
+         --- l  ekb(1:nproj) -->
+             0    9.559407   -0.398585
+             1    3.418858   -0.136622
+             2   -1.644397   -0.401551
+ pspatm: atomic psp has been read  and splines computed
+
+- pspini: atom type   2  psp file is /packages/pseudos/NC/PBEsol_SR_standard/Nb.psp8
+- pspatm: opening atomic psp file    /packages/pseudos/NC/PBEsol_SR_standard/Nb.psp8
+- Nb    ONCVPSP-3.3.0  r_core=   1.50879   1.40458   1.40458
+- 41.00000  13.00000    180112                znucl, zion, pspdat
+    8 -116133    2    4       600   0.00000   pspcod,pspxc,lmax,lloc,mmax,r2well
+    5.99000000000000    5.00000000000000    0.00000000000000   rchrg,fchrg,qchrg
+     nproj     2     2     2
+     extension_switch     1
+  pspatm : epsatm=   15.66753381
+         --- l  ekb(1:nproj) -->
+             0   12.953547    1.345168
+             1    7.772306    0.779703
+             2    3.518917    1.091480
+ pspatm: atomic psp has been read  and splines computed
+
+- pspini: atom type   3  psp file is /packages/pseudos/NC/PBEsol_SR_standard/O.psp8
+- pspatm: opening atomic psp file    /packages/pseudos/NC/PBEsol_SR_standard/O.psp8
+- O     ONCVPSP-3.3.0  r_core=   1.35509   1.45563   1.26150
+-  8.00000   6.00000    180112                znucl, zion, pspdat
+    8 -116133    2    4       600   0.00000   pspcod,pspxc,lmax,lloc,mmax,r2well
+    5.99000000000000    4.00000000000000    0.00000000000000   rchrg,fchrg,qchrg
+     nproj     2     2     1
+     extension_switch     1
+  pspatm : epsatm=    6.22910522
+         --- l  ekb(1:nproj) -->
+             0    6.050032    0.820363
+             1   -4.739617   -1.153841
+             2   -1.335834
+ pspatm: atomic psp has been read  and splines computed
+
+--------------------------------------------------------------------------------
+
+_setup2: Arith. and geom. avg. npw (full set) are    7636.421    7636.405
+
+================================================================================
+
+=== [ionmov= 2] Broyden-Fletcher-Goldfarb-Shanno method (forces)            
+================================================================================
+
+--- Iteration: (  1/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 1, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -263.72366505521    -2.637E+02 1.718E-01 1.553E+04
+ ETOT  2  -262.95776263111     7.659E-01 1.732E-01 2.798E+04
+ ETOT  3  -266.38608601596    -3.428E+00 1.950E-01 2.877E+03
+ ETOT  4  -266.50763878547    -1.216E-01 5.018E-02 2.054E+03
+ ETOT  5  -266.56908074367    -6.144E-02 8.046E-03 1.097E+03
+ ETOT  6  -266.63986707706    -7.079E-02 1.194E-02 2.886E+02
+ ETOT  7  -266.65372193542    -1.385E-02 3.092E-03 1.391E+02
+ ETOT  8  -266.66133995419    -7.618E-03 2.262E-03 5.749E+01
+ ETOT  9  -266.66564975146    -4.310E-03 7.671E-03 6.396E+00
+ ETOT 10  -266.66617564749    -5.259E-04 2.813E-03 5.984E-02
+ ETOT 11  -266.66618445287    -8.805E-06 2.954E-03 2.874E-02
+ ETOT 12  -266.66618968566    -5.233E-06 1.626E-03 4.347E-03
+ ETOT 13  -266.66619021605    -5.304E-07 2.368E-03 4.592E-04
+ ETOT 14  -266.66619027045    -5.440E-08 1.152E-03 6.520E-06
+ ETOT 15  -266.66619027230    -1.848E-09 1.939E-03 6.561E-08
+ ETOT 16  -266.66619027235    -4.439E-11 9.407E-04 3.347E-07
+ ETOT 17  -266.66619027239    -4.553E-11 1.279E-03 9.635E-09
+ ETOT 18  -266.66619027239    -6.253E-13 4.808E-04 1.071E-09
+ ETOT 19  -266.66619027239     2.274E-13 7.212E-04 5.049E-11
+
+ At SCF step   19       vres2   =  5.05E-11 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -7.83987066E-04  sigma(3 2)= -1.26665720E-06
+  sigma(2 2)=  1.39166568E-04  sigma(3 1)= -2.45955486E-04
+  sigma(3 3)= -8.33200790E-04  sigma(2 1)=  1.19242725E-06
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 1, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.4619616,   0.0000000,   0.0000000, ]
+- [  0.0000000,   7.4619616,   0.0000000, ]
+- [  0.0000000,   0.0000000,   7.4619616, ]
+lattice_lengths: [   7.46196,    7.46196,    7.46196, ]
+lattice_angles: [ 90.000,  90.000,  90.000, ] # degrees, (23, 13, 12)
+lattice_volume:   4.1548852E+02
+convergence: {deltae:  2.274E-13, res2:  5.049E-11, residm:  7.212E-04, diffor: null, }
+etotal    :  -2.66666190E+02
+entropy   :   0.00000000E+00
+fermie    :   2.50637351E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [ -7.83987066E-04,   1.19242725E-06,  -2.45955486E-04, ]
+- [  1.19242725E-06,   1.39166568E-04,  -1.26665720E-06, ]
+- [ -2.45955486E-04,  -1.26665720E-06,  -8.33200790E-04, ]
+pressure_GPa:   1.4495E+01
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  2.81616062E-04,  -1.44224259E-05,  -4.26732825E-04, ]
+- [ -9.88702285E-02,   1.02126158E-04,   1.06848127E-01, ]
+- [ -5.75218435E-03,  -1.33762633E-04,  -1.04241169E-01, ]
+- [  6.38756666E-03,   1.71069083E-04,  -6.78064938E-03, ]
+- [  9.79532302E-02,  -1.25010181E-04,   4.60042418E-03, ]
+force_length_stats: {min:   5.11484620E-04, max:   1.45574224E-01, mean:   7.15727768E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.38605113
+    2        2.00000          9.51247040
+    3        2.00000          6.45637902
+    4        2.00000          6.20706091
+    5        2.00000          6.43784582
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  1.95974643894358E-02  1.62429985028135E-04 -2.00688919345052E-02
+  3.93106976712448E+00  3.73263919120469E+00  3.52607856586303E+00
+  3.27541719056230E+00  3.72720493521735E+00  3.92123966624257E-01
+  3.27541719056224E+00 -3.17370237658877E-03  4.19750321775313E+00
+ -3.82912793453797E-01  3.72720493521735E+00  4.19750321775309E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  2.81616062190493E-04 -1.44224258673975E-05 -4.26732825110073E-04
+ -9.88702285465529E-02  1.02126157677676E-04  1.06848126853685E-01
+ -5.75218435067595E-03 -1.33762633176626E-04 -1.04241168824085E-01
+  6.38756666076540E-03  1.71069082522966E-04 -6.78064937994603E-03
+  9.79532301742730E-02 -1.25010181156619E-04  4.60042417545622E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -2.10140823663698E-03  1.07619587726266E-04  3.18426394629117E-03
+  7.37765846911702E-01 -7.62061464998357E-04 -7.97296617576053E-01
+  4.29225786311448E-02  9.98131629727411E-04  7.77843596916093E-01
+ -4.76637770182320E-02 -1.27651092147055E-03  5.05969451668836E-02
+ -7.30923240287978E-01  9.32821169015228E-04 -3.43281884532152E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.46196158092550E+00  7.46196158092550E+00  7.46196158092550E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.46196158092550E+00  0.00000000000000E+00  0.00000000000000E+00
+  0.00000000000000E+00  7.46196158092550E+00  0.00000000000000E+00
+  0.00000000000000E+00  0.00000000000000E+00  7.46196158092550E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.15488517472406E+02
+ Angles (23,13,12)= [degrees]
+  9.00000000000000E+01  9.00000000000000E+01  9.00000000000000E+01
+ Lengths [Bohr]
+  7.46196158092550E+00  7.46196158092550E+00  7.46196158092550E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+ -7.83987066448690E-04  1.19242725152880E-06 -2.45955486142084E-04
+  1.19242725152880E-06  1.39166567862548E-04 -1.26665720399522E-06
+ -2.45955486142084E-04 -1.26665720399522E-06 -8.33200789776941E-04
+ Total energy (etotal) [Ha]= -2.66666190272391E+02
+
+--- Iteration: (  2/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 2, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.66645053460    -2.667E+02 2.814E+01 1.074E+01
+ ETOT  2  -266.66679092554    -3.404E-04 4.627E+00 6.851E+00
+ ETOT  3  -266.66799436633    -1.203E-03 2.205E+02 5.332E-01
+ ETOT  4  -266.66806950007    -7.513E-05 1.048E+02 6.074E-02
+ ETOT  5  -266.66807879006    -9.290E-06 1.311E+02 5.928E-03
+ ETOT  6  -266.66807963115    -8.411E-07 9.825E+01 2.276E-04
+ ETOT  7  -266.66807965617    -2.502E-08 6.503E+01 9.102E-05
+ ETOT  8  -266.66807967389    -1.773E-08 6.342E+01 3.701E-06
+ ETOT  9  -266.66807967444    -5.408E-10 3.544E+01 2.786E-07
+ ETOT 10  -266.66807967447    -3.200E-11 4.011E+01 2.712E-08
+ ETOT 11  -266.66807967447    -4.889E-12 1.994E+01 1.068E-08
+ ETOT 12  -266.66807967448    -2.842E-12 2.448E+01 6.990E-10
+
+ At SCF step   12       vres2   =  6.99E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -7.26417423E-04  sigma(3 2)= -1.16677538E-06
+  sigma(2 2)=  1.54770499E-04  sigma(3 1)= -2.28891391E-04
+  sigma(3 3)= -7.72950149E-04  sigma(2 1)=  1.09884035E-06
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 2, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.4795118,  -0.0000534,   0.0110119, ]
+- [ -0.0000534,   7.4588462,   0.0000567, ]
+- [  0.0110119,   0.0000567,   7.4806135, ]
+lattice_lengths: [   7.47952,    7.45885,    7.48062, ]
+lattice_angles: [ 89.999,  89.831,  90.001, ] # degrees, (23, 13, 12)
+lattice_volume:   4.1733152E+02
+convergence: {deltae: -2.842E-12, res2:  6.990E-10, residm:  2.448E+01, diffor: null, }
+etotal    :  -2.66668080E+02
+entropy   :   0.00000000E+00
+fermie    :   2.48467066E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [ -7.26417423E-04,   1.09884035E-06,  -2.28891391E-04, ]
+- [  1.09884035E-06,   1.54770499E-04,  -1.16677538E-06, ]
+- [ -2.28891391E-04,  -1.16677538E-06,  -7.72950149E-04, ]
+pressure_GPa:   1.3186E+01
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  4.30938984E-04,  -1.32709883E-05,  -5.82210619E-04, ]
+- [ -9.52859601E-02,   8.69178120E-05,   1.02871071E-01, ]
+- [ -4.78265453E-03,  -1.22601507E-04,  -9.91594725E-02, ]
+- [  6.42344934E-03,   1.63491285E-04,  -6.81756002E-03, ]
+- [  9.32142263E-02,  -1.14536602E-04,   3.68817229E-03, ]
+force_length_stats: {min:   7.24467896E-04, max:   1.40220822E-01, mean:   6.85751445E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.38719471
+    2        2.00000          9.50145016
+    3        2.00000          6.44001598
+    4        2.00000          6.20669447
+    5        2.00000          6.42888714
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  1.96139393787372E-02  1.62069436814669E-04 -2.00901343265895E-02
+  3.94549233549158E+00  3.73107948835736E+00  3.54072193710042E+00
+  3.28367284842679E+00  3.72562837420126E+00  3.97966088130731E-01
+  3.28931526107960E+00 -3.16391075095882E-03  4.21282892358608E+00
+ -3.77645662344122E-01  3.72568346862173E+00  4.20745855627377E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  4.30938984435899E-04 -1.32709883432750E-05 -5.82210618803937E-04
+ -9.52859600875471E-02  8.69178120131715E-05  1.02871070881230E-01
+ -4.78265452596513E-03 -1.22601506688215E-04 -9.91594725309106E-02
+  6.42344933985033E-03  1.63491285103594E-04 -6.81756002059150E-03
+  9.32142262892260E-02 -1.14536602085275E-04  3.68817228907563E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -3.21680271527520E-03  9.90422851820064E-05  4.35054793705099E-03
+  7.11559667804687E-01 -6.59227500321470E-04 -7.68489452476676E-01
+  3.68638449968289E-02  9.19833833779001E-04  7.41826363515973E-01
+ -4.79691825342326E-02 -1.21872679662388E-03  5.09287882367864E-02
+ -6.97237527552008E-01  8.59078177984344E-04 -2.86162472131344E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.47951993143933E+00  7.45884621458393E+00  7.48062162300813E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.47951182503485E+00 -5.33870780337388E-05  1.10118623292605E-02
+ -5.33870780337388E-05  7.45884621417728E+00  5.67104843544893E-05
+  1.10118623292605E-02  5.67104843544893E-05  7.48061351777304E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.17331515621528E+02
+ Angles (23,13,12)= [degrees]
+  8.99991306191356E+01  8.98313028112849E+01  9.00008184196868E+01
+ Lengths [Bohr]
+  7.47951993143933E+00  7.45884621458393E+00  7.48062162300813E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+ -7.26417422988238E-04  1.09884034551339E-06 -2.28891391014515E-04
+  1.09884034551339E-06  1.54770499178961E-04 -1.16677537570907E-06
+ -2.28891391014515E-04 -1.16677537570907E-06 -7.72950148580628E-04
+ Total energy (etotal) [Ha]= -2.66668079674475E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-1.88940E-03
+           Relative     =-7.08525E-06
+
+--- Iteration: (  3/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 3, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -265.71706543428    -2.657E+02 9.886E+00 5.896E+03
+ ETOT  2  -265.93724601072    -2.202E-01 3.386E+01 5.465E+03
+ ETOT  3  -266.64631961250    -7.091E-01 5.627E-01 3.642E+02
+ ETOT  4  -266.66535835150    -1.904E-02 1.895E-01 1.442E+02
+ ETOT  5  -266.67858356779    -1.323E-02 4.065E-02 3.098E+01
+ ETOT  6  -266.68185753696    -3.274E-03 7.820E-02 6.437E-01
+ ETOT  7  -266.68196368883    -1.062E-04 1.469E-03 9.244E-02
+ ETOT  8  -266.68198150265    -1.781E-05 3.801E-02 1.094E-02
+ ETOT  9  -266.68198339888    -1.896E-06 4.592E-04 1.006E-04
+ ETOT 10  -266.68198341522    -1.633E-08 1.938E-02 7.985E-05
+ ETOT 11  -266.68198342159    -6.377E-09 2.789E-04 3.921E-05
+ ETOT 12  -266.68198342777    -6.177E-09 8.837E-03 2.574E-06
+ ETOT 13  -266.68198342811    -3.431E-10 1.567E-04 6.872E-07
+ ETOT 14  -266.68198342821    -9.379E-11 3.706E-03 7.338E-08
+ ETOT 15  -266.68198342822    -9.152E-12 1.182E-04 1.193E-08
+ ETOT 16  -266.68198342822    -1.421E-12 1.474E-03 1.254E-09
+ ETOT 17  -266.68198342822    -5.230E-12 8.702E-05 7.097E-10
+
+ At SCF step   17       vres2   =  7.10E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -5.50240081E-05  sigma(3 2)=  3.58281213E-09
+  sigma(2 2)=  3.34417729E-04  sigma(3 1)= -8.84163824E-06
+  sigma(3 3)= -7.34821484E-05  sigma(2 1)=  7.49962724E-09
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 3, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.7290690,  -0.0008084,   0.1682762, ]
+- [ -0.0008084,   7.4057359,   0.0008584, ]
+- [  0.1682762,   0.0008584,   7.7461546, ]
+lattice_lengths: [   7.73090,    7.40574,    7.74798, ]
+lattice_angles: [ 89.987,  87.508,  90.012, ] # degrees, (23, 13, 12)
+lattice_volume:   4.4317586E+02
+convergence: {deltae: -5.230E-12, res2:  7.097E-10, residm:  8.702E-05, diffor: null, }
+etotal    :  -2.66681983E+02
+entropy   :   0.00000000E+00
+fermie    :   2.18929581E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [ -5.50240081E-05,   7.49962724E-09,  -8.84163824E-06, ]
+- [  7.49962724E-09,   3.34417729E-04,   3.58281213E-09, ]
+- [ -8.84163824E-06,   3.58281213E-09,  -7.34821484E-05, ]
+pressure_GPa:  -2.0194E+00
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  2.22898590E-03,   1.67997587E-06,  -2.45090360E-03, ]
+- [ -5.28506668E-02,  -9.34214430E-05,   5.60712944E-02, ]
+- [  7.31779655E-03,   5.82673957E-06,  -3.86604494E-02, ]
+- [  6.71735740E-03,   7.99081485E-05,  -7.14986257E-03, ]
+- [  3.65865270E-02,   6.00657908E-06,  -7.81007878E-03, ]
+force_length_stats: {min:   3.31290045E-03, max:   7.70531749E-02, mean:   3.33869089E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37762625
+    2        2.00000          9.37087703
+    3        2.00000          6.29075696
+    4        2.00000          6.20512924
+    5        2.00000          6.28914648
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  1.98463773121968E-02  1.56774198215979E-04 -2.03912617955409E-02
+  4.15089876095173E+00  3.70449360048268E+00  3.74945101754212E+00
+  3.40110266158643E+00  3.69881079440552E+00  4.81351615446406E-01
+  3.48732269968127E+00 -3.02176246944943E-03  4.43123173036089E+00
+ -3.02364525943571E-01  3.69964490239742E+00  4.34916111627986E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  2.22898589721364E-03  1.67997586596308E-06 -2.45090360193151E-03
+ -5.28506668026038E-02 -9.34214430337156E-05  5.60712943559316E-02
+  7.31779654987798E-03  5.82673956878748E-06 -3.86604494082760E-02
+  6.71735740124082E-03  7.99081485165856E-05 -7.14986256573742E-03
+  3.65865269542714E-02  6.00657908237946E-06 -7.81007877998671E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.68155555443490E-02 -8.53559516194169E-06  1.86099913513518E-02
+  3.99050907011804E-01  6.00996259255343E-04 -4.25443321852842E-01
+ -5.00541145450328E-02 -4.04845833233837E-06  2.98238400895507E-01
+ -5.07157020994464E-02 -5.80210609633646E-04  5.42535004133068E-02
+ -2.81465534822976E-01 -8.20159612741673E-06  5.43414291926766E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.73090064327363E+00  7.40573597902470E+00  7.74798221333166E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.72906897433758E+00 -8.08417665460170E-04  1.68276238850752E-01
+ -8.08417665460170E-04  7.40573588514960E+00  8.58422509061239E-04
+  1.68276238850752E-01  8.58422509061239E-04  7.74615457815378E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.43175858605681E+02
+ Angles (23,13,12)= [degrees]
+  8.99871480951144E+01  8.75082730939886E+01  9.00120998239336E+01
+ Lengths [Bohr]
+  7.73090064327363E+00  7.40573597902470E+00  7.74798221333166E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+ -5.50240081319334E-05  7.49962724040273E-09 -8.84163823909124E-06
+  7.49962724040273E-09  3.34417728772331E-04  3.58281213483131E-09
+ -8.84163823909124E-06  3.58281213483131E-09 -7.34821483856715E-05
+ Total energy (etotal) [Ha]= -2.66681983428223E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-1.39038E-02
+           Relative     =-5.21374E-05
+
+--- Iteration: (  4/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 4, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.67739494865    -2.667E+02 1.991E+00 3.162E+01
+ ETOT  2  -266.67810298225    -7.080E-04 1.705E+00 2.218E+01
+ ETOT  3  -266.68195387834    -3.851E-03 3.285E+01 2.769E+00
+ ETOT  4  -266.68237148385    -4.176E-04 7.134E-02 2.665E-01
+ ETOT  5  -266.68241705242    -4.557E-05 2.790E+00 1.461E-02
+ ETOT  6  -266.68241922985    -2.177E-06 3.456E-02 4.468E-04
+ ETOT  7  -266.68241924810    -1.825E-08 5.440E-01 2.958E-04
+ ETOT  8  -266.68241930659    -5.849E-08 8.953E-03 2.241E-05
+ ETOT  9  -266.68241930995    -3.361E-09 1.538E-01 1.600E-06
+ ETOT 10  -266.68241931017    -2.235E-10 2.417E-03 2.132E-07
+ ETOT 11  -266.68241931020    -2.495E-11 4.292E-02 7.152E-08
+ ETOT 12  -266.68241931021    -1.216E-11 6.771E-04 5.337E-09
+ ETOT 13  -266.68241931021     9.663E-13 1.168E-02 1.144E-09
+ ETOT 14  -266.68241931021    -1.648E-12 1.879E-04 9.849E-11
+
+ At SCF step   14       vres2   =  9.85E-11 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)=  1.76222517E-05  sigma(3 2)=  1.22129294E-07
+  sigma(2 2)=  3.45734010E-04  sigma(3 1)=  1.89120217E-05
+  sigma(3 3)=  2.51535134E-06  sigma(2 1)= -1.08414291E-07
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 4, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.7648841,  -0.0009127,   0.1903791, ]
+- [ -0.0009127,   7.3893938,   0.0009685, ]
+- [  0.1903791,   0.0009685,   7.7846678, ]
+lattice_lengths: [   7.76722,    7.38939,    7.78700, ]
+lattice_angles: [ 89.986,  87.195,  90.014, ] # degrees, (23, 13, 12)
+lattice_volume:   4.4639917E+02
+convergence: {deltae: -1.648E-12, res2:  9.849E-11, residm:  1.879E-04, diffor: null, }
+etotal    :  -2.66682419E+02
+entropy   :   0.00000000E+00
+fermie    :   2.15509405E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [  1.76222517E-05,  -1.08414291E-07,   1.89120217E-05, ]
+- [ -1.08414291E-07,   3.45734010E-04,   1.22129294E-07, ]
+- [  1.89120217E-05,   1.22129294E-07,   2.51535134E-06, ]
+pressure_GPa:  -3.5881E+00
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  2.41293149E-03,   3.22228427E-06,  -2.64263385E-03, ]
+- [ -4.78331050E-02,  -1.22473503E-04,   5.05490211E-02, ]
+- [  8.75046646E-03,   2.03928742E-05,  -3.16974492E-02, ]
+- [  6.59366606E-03,   7.92078082E-05,  -7.03261956E-03, ]
+- [  3.00760410E-02,   1.96505359E-05,  -9.17631848E-03, ]
+force_length_stats: {min:   3.57851400E-03, max:   6.95932789E-02, mean:   2.94280481E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37491461
+    2        2.00000          9.36119702
+    3        2.00000          6.27454444
+    4        2.00000          6.20829827
+    5        2.00000          6.26809573
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  1.98809914420710E-02  1.55848561740562E-04 -2.04367913504654E-02
+  4.18015903852017E+00  3.69631600180549E+00  3.77934924299740E+00
+  3.41793308761154E+00  3.69060802363791E+00  4.93132477589332E-01
+  3.51547705127103E+00 -2.99865366687076E-03  4.46259815845678E+00
+ -2.91821170240673E-01  3.69154938909143E+00  4.36974634681859E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  2.41293149087197E-03  3.22228426738976E-06 -2.64263384765233E-03
+ -4.78331049917507E-02 -1.22473502550042E-04  5.05490211253570E-02
+  8.75046646400591E-03  2.03928741862655E-05 -3.16974492337447E-02
+  6.59366605782092E-03  7.92078082094684E-05 -7.03261955959742E-03
+  3.00760409790519E-02  1.96505358869179E-05 -9.17631848436251E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.82330282389049E-02 -1.90490757234595E-05  2.01126517761085E-02
+  3.61794928766402E-01  8.12391382757127E-04 -3.84400795018128E-01
+ -6.19118077926949E-02 -1.12005356630363E-04  2.45088186628231E-01
+ -4.98601168371778E-02 -5.72468614640197E-04  5.34912341169450E-02
+ -2.31789975897625E-01 -1.08868335763107E-04  6.57087224968430E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.76721767788471E+00  7.38939388869604E+00  7.78699543031697E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.76488412166250E+00 -9.12682515409438E-04  1.90379094989161E-01
+ -9.12682515409438E-04  7.38939376886236E+00  9.68507681519194E-04
+  1.90379094989161E-01  9.68507681519194E-04  7.78466779599242E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.46399168792906E+02
+ Angles (23,13,12)= [degrees]
+  8.99855394944517E+01  8.71945806350302E+01  9.00136230622577E+01
+ Lengths [Bohr]
+  7.76721767788471E+00  7.38939388869604E+00  7.78699543031697E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+  1.76222517195030E-05 -1.08414291341491E-07  1.89120217495920E-05
+ -1.08414291341491E-07  3.45734009581350E-04  1.22129294155715E-07
+  1.89120217495920E-05  1.22129294155715E-07  2.51535133913815E-06
+ Total energy (etotal) [Ha]= -2.66682419310211E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-4.35882E-04
+           Relative     =-1.63446E-06
+
+--- Iteration: (  5/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 5, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.68151648169    -2.667E+02 1.801E-02 7.956E+00
+ ETOT  2  -266.68156401410    -4.753E-05 2.532E-04 6.400E+00
+ ETOT  3  -266.68252590857    -9.619E-04 4.002E-02 1.392E+00
+ ETOT  4  -266.68274136574    -2.155E-04 3.893E-04 7.339E-02
+ ETOT  5  -266.68275393660    -1.257E-05 1.601E-03 4.344E-03
+ ETOT  6  -266.68275453517    -5.986E-07 6.523E-05 2.332E-04
+ ETOT  7  -266.68275454621    -1.104E-08 2.827E-04 1.618E-04
+ ETOT  8  -266.68275458028    -3.407E-08 2.768E-05 9.158E-06
+ ETOT  9  -266.68275458144    -1.163E-09 1.982E-04 5.842E-07
+ ETOT 10  -266.68275458151    -6.418E-11 2.475E-05 1.118E-07
+ ETOT 11  -266.68275458152    -1.580E-11 1.380E-04 1.948E-08
+ ETOT 12  -266.68275458152    -2.274E-13 2.191E-05 3.197E-10
+
+ At SCF step   12       vres2   =  3.20E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)=  5.83205237E-05  sigma(3 2)=  1.74829830E-07
+  sigma(2 2)=  3.39116292E-04  sigma(3 1)=  3.57846008E-05
+  sigma(3 3)=  4.53065762E-05  sigma(2 1)= -1.55434561E-07
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 5, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.7883569,  -0.0009756,   0.2039220, ]
+- [ -0.0009756,   7.3671562,   0.0010345, ]
+- [  0.2039220,   0.0010345,   7.8104456, ]
+lattice_lengths: [   7.79103,    7.36716,    7.81311, ]
+lattice_angles: [ 89.985,  87.005,  90.015, ] # degrees, (23, 13, 12)
+lattice_volume:   4.4784170E+02
+convergence: {deltae: -2.274E-13, res2:  3.197E-10, residm:  2.191E-05, diffor: null, }
+etotal    :  -2.66682755E+02
+entropy   :   0.00000000E+00
+fermie    :   2.13885305E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [  5.83205237E-05,  -1.55434561E-07,   3.57846008E-05, ]
+- [ -1.55434561E-07,   3.39116292E-04,   1.74829830E-07, ]
+- [  3.57846008E-05,   1.74829830E-07,   4.53065762E-05, ]
+pressure_GPa:  -4.3420E+00
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  2.48946811E-03,   3.69395681E-06,  -2.72380967E-03, ]
+- [ -4.45525766E-02,  -1.52678706E-04,   4.69001622E-02, ]
+- [  9.57797853E-03,   2.96679431E-05,  -2.74869127E-02, ]
+- [  6.29756517E-03,   9.10201876E-05,  -6.73772769E-03, ]
+- [  2.61875647E-02,   2.82966184E-05,  -9.95171213E-03, ]
+force_length_stats: {min:   3.69006833E-03, max:   6.46883344E-02, mean:   2.69448156E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37759968
+    2        2.00000          9.35501987
+    3        2.00000          6.26061242
+    4        2.00000          6.21254922
+    5        2.00000          6.25784525
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  1.99062135445179E-02  1.55021607994517E-04 -2.04705511436695E-02
+  4.19889292325606E+00  3.68519029802911E+00  3.79869789717979E+00
+  3.42891667195572E+00  3.67947631417467E+00  5.00464702123840E-01
+  3.53339857238062E+00 -2.97968269687262E-03  4.48304327135622E+00
+ -2.85438979051519E-01  3.68048221090694E+00  4.38358488141576E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  2.48946811357188E-03  3.69395681339054E-06 -2.72380966979834E-03
+ -4.45525765572448E-02 -1.52678705865082E-04  4.69001621809603E-02
+  9.57797853223386E-03  2.96679430625821E-05 -2.74869126945198E-02
+  6.29756516573294E-03  9.10201876375361E-05 -6.73772768938652E-03
+  2.61875647457061E-02  2.82966183515728E-05 -9.95171212725563E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.88334179381266E-02 -2.19672884083679E-05  2.07665060603320E-02
+  3.37427244927295E-01  1.03282132202504E-03 -3.57225756012302E-01
+ -6.89915007508170E-02 -1.80787654695872E-04  2.12731844244193E-01
+ -4.76736256486919E-02 -6.57445447842030E-04  5.13403492118966E-02
+ -2.01928700589660E-01 -1.72620931078772E-04  7.23870564958799E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.79102615828965E+00  7.36715630073463E+00  7.81310726471648E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.78835691743626E+00 -9.75626246032911E-04  2.03921980006730E-01
+ -9.75626246032911E-04  7.36715616349644E+00  1.03453552503092E-03
+  2.03921980006730E-01  1.03453552503092E-03  7.81044556256375E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.47841697648013E+02
+ Angles (23,13,12)= [degrees]
+  8.99845684491400E+01  8.70045836486458E+01  9.00145492691264E+01
+ Lengths [Bohr]
+  7.79102615828965E+00  7.36715630073463E+00  7.81310726471648E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+  5.83205237081972E-05 -1.55434561086946E-07  3.57846007680397E-05
+ -1.55434561086946E-07  3.39116292242489E-04  1.74829830404752E-07
+  3.57846007680397E-05  1.74829830404752E-07  4.53065762005146E-05
+ Total energy (etotal) [Ha]= -2.66682754581525E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-3.35271E-04
+           Relative     =-1.25719E-06
+
+--- Iteration: (  6/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 6, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.68188596767    -2.667E+02 2.208E+00 1.117E+01
+ ETOT  2  -266.68137275931     5.132E-04 1.393E-02 1.260E+01
+ ETOT  3  -266.68289359477    -1.521E-03 8.148E-02 3.617E+00
+ ETOT  4  -266.68347307848    -5.795E-04 4.381E-02 8.614E-02
+ ETOT  5  -266.68348731513    -1.424E-05 3.840E-02 8.119E-03
+ ETOT  6  -266.68348863541    -1.320E-06 7.144E-03 1.460E-03
+ ETOT  7  -266.68348881570    -1.803E-07 8.580E-03 7.628E-04
+ ETOT  8  -266.68348890000    -8.430E-08 2.874E-03 1.988E-04
+ ETOT  9  -266.68348892675    -2.676E-08 2.226E-03 1.414E-06
+ ETOT 10  -266.68348892696    -2.080E-10 1.214E-03 1.155E-06
+ ETOT 11  -266.68348892705    -9.038E-11 5.803E-04 5.047E-07
+ ETOT 12  -266.68348892711    -6.378E-11 5.273E-04 1.996E-08
+ ETOT 13  -266.68348892712    -4.434E-12 1.473E-04 3.847E-09
+ ETOT 14  -266.68348892712    -3.411E-12 2.326E-04 1.602E-09
+ ETOT 15  -266.68348892712     1.023E-12 3.656E-05 1.741E-11
+
+ At SCF step   15       vres2   =  1.74E-11 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)=  1.04856285E-04  sigma(3 2)=  2.05315134E-07
+  sigma(2 2)=  2.95761777E-04  sigma(3 1)=  5.89571982E-05
+  sigma(3 3)=  9.56382750E-05  sigma(2 1)= -1.72830079E-07
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 6, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.8231841,  -0.0010587,   0.2216780, ]
+- [ -0.0010587,   7.3081928,   0.0011200, ]
+- [  0.2216780,   0.0011200,   7.8499253, ]
+lattice_lengths: [   7.82632,    7.30819,    7.85305, ]
+lattice_angles: [ 89.983,  86.759,  90.016, ] # degrees, (23, 13, 12)
+lattice_volume:   4.4844728E+02
+convergence: {deltae:  1.023E-12, res2:  1.741E-11, residm:  3.656E-05, diffor: null, }
+etotal    :  -2.66683489E+02
+entropy   :   0.00000000E+00
+fermie    :   2.12711902E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [  1.04856285E-04,  -1.72830079E-07,   5.89571982E-05, ]
+- [ -1.72830079E-07,   2.95761777E-04,   2.05315134E-07, ]
+- [  5.89571982E-05,   2.05315134E-07,   9.56382750E-05, ]
+pressure_GPa:  -4.8668E+00
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  2.50450455E-03,   3.16394510E-06,  -2.74567828E-03, ]
+- [ -3.94789613E-02,  -2.24579032E-04,   4.11880343E-02, ]
+- [  1.05694651E-02,   4.31604804E-05,  -2.18710918E-02, ]
+- [  5.29206270E-03,   1.37501992E-04,  -5.72377680E-03, ]
+- [  2.11129290E-02,   4.07526143E-05,  -1.08474874E-02, ]
+force_length_stats: {min:   3.71635604E-03, max:   5.70534222E-02, mean:   2.33188164E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37704416
+    2        2.00000          9.34516706
+    3        2.00000          6.24499449
+    4        2.00000          6.22900062
+    5        2.00000          6.24106862
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  1.99499244063864E-02  1.53290233747792E-04 -2.05300969645337E-02
+  4.22558928507651E+00  3.65569209982278E+00  3.82675051714832E+00
+  3.44509561464539E+00  3.64999248160803E+00  5.10375982583070E-01
+  3.55867406916850E+00 -2.94301747357215E-03  4.51304535503668E+00
+ -2.77279537148898E-01  3.65108266065640E+00  4.40492454553650E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  2.50450455107358E-03  3.16394510323557E-06 -2.74567827504109E-03
+ -3.94789612851375E-02 -2.24579031553312E-04  4.11880342738378E-02
+  1.05694650744630E-02  4.31604804288916E-05 -2.18710917787065E-02
+  5.29206269804855E-03  1.37501991672172E-04 -5.72377679511764E-03
+  2.11129289615524E-02  4.07526143490135E-05 -1.08474874249725E-02
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.89845405534304E-02 -1.73962027418031E-05  2.09981723697152E-02
+  2.99720466312916E-01  1.55334230916062E-03 -3.14571125404645E-01
+ -7.78384866405813E-02 -2.79740780673142E-04  1.69343371125435E-01
+ -4.01318001891016E-02 -9.92878060232887E-04  4.37579326495287E-02
+ -1.62765638929803E-01 -2.63327265512787E-04  8.04716492599661E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.82632432148640E+00  7.30819293255530E+00  7.85305480917082E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.82318414340407E+00 -1.05868991938068E-03  2.21677970615802E-01
+ -1.05868991938068E-03  7.30819277005864E+00  1.11995068512348E-03
+  2.21677970615802E-01  1.11995068512348E-03  7.84992531549791E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.48447279799775E+02
+ Angles (23,13,12)= [degrees]
+  8.99832863065248E+01  8.67593263325926E+01  9.00157986015359E+01
+ Lengths [Bohr]
+  7.82632432148640E+00  7.30819293255530E+00  7.85305480917081E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+  1.04856284655733E-04 -1.72830078816951E-07  5.89571981759322E-05
+ -1.72830078816951E-07  2.95761776519174E-04  2.05315134033459E-07
+  5.89571981759322E-05  2.05315134033459E-07  9.56382749678561E-05
+ Total energy (etotal) [Ha]= -2.66683488927120E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-7.34346E-04
+           Relative     =-2.75363E-06
+
+--- Iteration: (  7/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 7, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.67950775319    -2.667E+02 2.948E+02 3.488E+01
+ ETOT  2  -266.67892081870     5.869E-04 1.075E-01 3.136E+01
+ ETOT  3  -266.68335544166    -4.435E-03 9.120E-01 6.916E+00
+ ETOT  4  -266.68445473142    -1.099E-03 1.270E-02 3.370E-01
+ ETOT  5  -266.68451488146    -6.015E-05 3.999E-02 1.799E-02
+ ETOT  6  -266.68451656167    -1.680E-06 3.858E-03 5.542E-03
+ ETOT  7  -266.68451759162    -1.030E-06 7.434E-03 9.161E-04
+ ETOT  8  -266.68451773113    -1.395E-07 5.860E-04 1.071E-04
+ ETOT  9  -266.68451774444    -1.332E-08 1.611E-03 9.966E-06
+ ETOT 10  -266.68451774577    -1.328E-09 1.591E-04 6.567E-07
+ ETOT 11  -266.68451774588    -1.037E-10 3.579E-04 1.630E-07
+ ETOT 12  -266.68451774589    -1.825E-11 5.291E-05 6.190E-08
+ ETOT 13  -266.68451774590    -1.012E-11 1.661E-04 3.796E-09
+ ETOT 14  -266.68451774590     1.307E-12 5.994E-05 1.230E-10
+
+ At SCF step   14       vres2   =  1.23E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)=  1.19684431E-04  sigma(3 2)=  1.00451015E-07
+  sigma(2 2)=  1.87390867E-04  sigma(3 1)=  7.57532215E-05
+  sigma(3 3)=  1.14198256E-04  sigma(2 1)= -8.03062992E-08
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 7, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.8525546,  -0.0011115,   0.2316265, ]
+- [ -0.0011115,   7.2082291,   0.0011697, ]
+- [  0.2316265,   0.0011697,   7.8856152, ]
+lattice_lengths: [   7.85597,    7.20823,    7.88902, ]
+lattice_angles: [ 89.982,  86.628,  90.017, ] # degrees, (23, 13, 12)
+lattice_volume:   4.4596283E+02
+convergence: {deltae:  1.307E-12, res2:  1.230E-10, residm:  5.994E-05, diffor: null, }
+etotal    :  -2.66684518E+02
+entropy   :   0.00000000E+00
+fermie    :   2.14056699E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [  1.19684431E-04,  -8.03062992E-08,   7.57532215E-05, ]
+- [ -8.03062992E-08,   1.87390867E-04,   1.00451015E-07, ]
+- [  7.57532215E-05,   1.00451015E-07,   1.14198256E-04, ]
+pressure_GPa:  -4.1314E+00
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  2.32299736E-03,   1.77440928E-07,  -2.56961373E-03, ]
+- [ -3.43242199E-02,  -3.44169512E-04,   3.52893197E-02, ]
+- [  1.09814248E-02,   5.47346825E-05,  -1.80970312E-02, ]
+- [  3.08740346E-03,   2.37978519E-04,  -3.48207320E-03, ]
+- [  1.79323943E-02,   5.12788696E-05,  -1.11406016E-02, ]
+force_length_stats: {min:   3.46399069E-03, max:   4.92301393E-02, mean:   1.99267001E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37481023
+    2        2.00000          9.33964569
+    3        2.00000          6.22881000
+    4        2.00000          6.26344553
+    5        2.00000          6.22835648
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  2.00003029877546E-02  1.50841875448228E-04 -2.05999557826291E-02
+  4.24573673551938E+00  3.60568373158442E+00  3.84888132968526E+00
+  3.45848415788498E+00  3.60004067930924E+00  5.16643184968657E-01
+  3.57716245675588E+00 -2.89572547775723E-03  4.53748851674860E+00
+ -2.73216839536671E-01  3.60118209720025E+00  4.42451516247199E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  2.32299736342489E-03  1.77440927997632E-07 -2.56961373408658E-03
+ -3.43242199161366E-02 -3.44169511878502E-04  3.52893197282897E-02
+  1.09814247787942E-02  5.47346825308308E-05 -1.80970311880772E-02
+  3.08740345714436E-03  2.37978518867358E-04 -3.48207320248928E-03
+  1.79323943167731E-02  5.12788695523153E-05 -1.11406016036367E-02
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.76462729346156E-02  4.30853897456399E-06  1.97249173383326E-02
+  2.61358488764301E-01  2.40142498706969E-03 -2.70327197030773E-01
+ -8.20404256240652E-02 -3.61167010079316E-04  1.40162572297408E-01
+ -2.34371994586772E-02 -1.70789922051316E-03  2.67428867997081E-02
+ -1.38234590746943E-01 -3.36667295451781E-04  8.36968205953240E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.85597010363352E+00  7.20822932129203E+00  7.88901641383123E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.85255462956376E+00 -1.11150338123803E-03  2.31626474006323E-01
+ -1.11150338123803E-03  7.20822914069802E+00  1.16965222382873E-03
+  2.31626474006323E-01  1.16965222382873E-03  7.88561524461799E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.45962834552985E+02
+ Angles (23,13,12)= [degrees]
+  8.99824713721410E+01  8.66279581131694E+01  9.00166635087079E+01
+ Lengths [Bohr]
+  7.85597010363352E+00  7.20822932129203E+00  7.88901641383123E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+  1.19684431010819E-04 -8.03062992345667E-08  7.57532214663978E-05
+ -8.03062992345667E-08  1.87390867174595E-04  1.00451015080741E-07
+  7.57532214663978E-05  1.00451015080741E-07  1.14198255579463E-04
+ Total energy (etotal) [Ha]= -2.66684517745904E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-1.02882E-03
+           Relative     =-3.85782E-06
+
+--- Iteration: (  8/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 8, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.67263116243    -2.667E+02 7.572E+03 8.382E+01
+ ETOT  2  -266.67421146227    -1.580E-03 2.920E+00 5.540E+01
+ ETOT  3  -266.68418873644    -9.977E-03 6.989E+00 6.516E+00
+ ETOT  4  -266.68517507983    -9.863E-04 5.264E-02 6.518E-01
+ ETOT  5  -266.68526618971    -9.111E-05 9.637E-02 4.190E-02
+ ETOT  6  -266.68527313454    -6.945E-06 2.521E-02 5.436E-04
+ ETOT  7  -266.68527313857    -4.032E-09 1.043E-02 4.879E-04
+ ETOT  8  -266.68527322294    -8.437E-08 1.530E-02 1.243E-04
+ ETOT  9  -266.68527323780    -1.486E-08 5.926E-03 9.694E-06
+ ETOT 10  -266.68527323904    -1.242E-09 9.757E-03 5.849E-07
+ ETOT 11  -266.68527323913    -8.794E-11 3.521E-03 1.002E-07
+ ETOT 12  -266.68527323915    -1.648E-11 6.185E-03 1.653E-08
+ ETOT 13  -266.68527323915     2.046E-12 2.118E-03 2.738E-09
+ ETOT 14  -266.68527323915    -3.411E-13 3.895E-03 2.785E-10
+
+ At SCF step   14       vres2   =  2.78E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)=  7.30974805E-05  sigma(3 2)= -9.28449314E-08
+  sigma(2 2)=  4.92770088E-05  sigma(3 1)=  6.93008385E-05
+  sigma(3 3)=  7.01104989E-05  sigma(2 1)=  1.25409644E-07
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 8, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.8508505,  -0.0010807,   0.2205173, ]
+- [ -0.0010807,   7.1175418,   0.0011306, ]
+- [  0.2205173,   0.0011306,   7.8882182, ]
+lattice_lengths: [   7.85395,    7.11754,    7.89130, ]
+lattice_angles: [ 89.983,  86.790,  90.016, ] # degrees, (23, 13, 12)
+lattice_volume:   4.4043769E+02
+convergence: {deltae: -3.411E-13, res2:  2.785E-10, residm:  3.895E-03, diffor: null, }
+etotal    :  -2.66685273E+02
+entropy   :   0.00000000E+00
+fermie    :   2.18539577E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [  7.30974805E-05,   1.25409644E-07,   6.93008385E-05, ]
+- [  1.25409644E-07,   4.92770088E-05,  -9.28449314E-08, ]
+- [  6.93008385E-05,  -9.28449314E-08,   7.01104989E-05, ]
+pressure_GPa:  -1.8877E+00
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  1.97019476E-03,  -4.58271491E-06,  -2.21769249E-03, ]
+- [ -3.26307952E-02,  -4.56589172E-04,   3.31327134E-02, ]
+- [  1.02450991E-02,   5.62014620E-05,  -1.97587022E-02, ]
+- [  5.09511989E-04,   3.52705839E-04,  -8.44142735E-04, ]
+- [  1.99059894E-02,   5.22645860E-05,  -1.03121759E-02, ]
+force_length_stats: {min:   1.04717756E-03, max:   4.65054187E-02, mean:   1.90389120E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37439272
+    2        2.00000          9.35695491
+    3        2.00000          6.23080237
+    4        2.00000          6.29206967
+    5        2.00000          6.23380402
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  2.00257061481764E-02  1.49053660228501E-04 -2.06361335191642E-02
+  4.23960481469556E+00  3.56031770591141E+00  3.84423930981125E+00
+  3.45716772167746E+00  3.55475437421624E+00  5.11884107483833E-01
+  3.57016524401276E+00 -2.86557327880364E-03  4.53407636084845E+00
+ -2.79363157682916E-01  3.55586079151893E+00  4.42652995309223E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  1.97019476036350E-03 -4.58271490642225E-06 -2.21769249460977E-03
+ -3.26307952033509E-02 -4.56589171989918E-04  3.31327133930241E-02
+  1.02450990633009E-02  5.62014619741735E-05 -1.97587022383028E-02
+  5.09511989385861E-04  3.52705838887678E-04 -8.44142735065248E-04
+  1.99059893903006E-02  5.22645860344887E-05 -1.03121759250463E-02
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.49786699407873E-02  3.72542515899113E-05  1.70591854936419E-02
+  2.48872665240519E-01  3.17706749600874E-03 -2.54161902499014E-01
+ -7.60755452250360E-02 -3.66604457124855E-04  1.53601669532989E-01
+ -3.81357323403318E-03 -2.50889350409105E-03  6.54602709952059E-03
+ -1.54004876840662E-01 -3.38823786382746E-04  7.69550203728624E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.85394690853490E+00  7.11754197355211E+00  7.89129996796219E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.85085046440785E+00 -1.08069034189394E-03  2.20517254881280E-01
+ -1.08069034189394E-03  7.11754180170606E+00  1.13064197812321E-03
+  2.20517254881280E-01  1.13064197812321E-03  7.88821817943117E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.40437691146196E+02
+ Angles (23,13,12)= [degrees]
+  8.99829358881527E+01  8.67897798049370E+01  9.00163243200059E+01
+ Lengths [Bohr]
+  7.85394690853490E+00  7.11754197355211E+00  7.89129996796219E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+  7.30974804914464E-05  1.25409643529418E-07  6.93008384566075E-05
+  1.25409643529418E-07  4.92770087560102E-05 -9.28449314202747E-08
+  6.93008384566075E-05 -9.28449314202747E-08  7.01104988753004E-05
+ Total energy (etotal) [Ha]= -2.66685273239148E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-7.55493E-04
+           Relative     =-2.83291E-06
+
+--- Iteration: (  9/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 9, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.67864827428    -2.667E+02 1.388E+04 4.451E+01
+ ETOT  2  -266.67991248779    -1.264E-03 1.613E+01 2.764E+01
+ ETOT  3  -266.68514473846    -5.232E-03 5.218E+00 2.424E+00
+ ETOT  4  -266.68549072193    -3.460E-04 1.382E+00 3.156E-01
+ ETOT  5  -266.68553631938    -4.560E-05 5.879E-01 3.318E-02
+ ETOT  6  -266.68554326878    -6.949E-06 4.692E-01 1.412E-03
+ ETOT  7  -266.68554342027    -1.515E-07 2.652E-01 6.227E-04
+ ETOT  8  -266.68554351553    -9.527E-08 2.763E-01 3.461E-05
+ ETOT  9  -266.68554352056    -5.022E-09 1.629E-01 8.644E-07
+ ETOT 10  -266.68554352065    -9.021E-11 1.743E-01 3.374E-07
+ ETOT 11  -266.68554352070    -5.332E-11 1.023E-01 6.912E-08
+ ETOT 12  -266.68554352071    -1.017E-11 1.103E-01 3.308E-09
+ ETOT 13  -266.68554352071    -3.638E-12 6.443E-02 8.071E-10
+
+ At SCF step   13       vres2   =  8.07E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)=  6.23619081E-06  sigma(3 2)= -2.58111418E-07
+  sigma(2 2)= -1.19690001E-05  sigma(3 1)=  4.66678105E-05
+  sigma(3 3)=  3.32024460E-06  sigma(2 1)=  2.83372676E-07
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 9, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.8253876,  -0.0010110,   0.1987470, ]
+- [ -0.0010110,   7.0944779,   0.0010522, ]
+- [  0.1987470,   0.0010522,   7.8626447, ]
+lattice_lengths: [   7.82791,    7.09448,    7.86516, ]
+lattice_angles: [ 89.984,  87.097,  90.015, ] # degrees, (23, 13, 12)
+lattice_volume:   4.3623050E+02
+convergence: {deltae: -3.638E-12, res2:  8.071E-10, residm:  6.443E-02, diffor: null, }
+etotal    :  -2.66685544E+02
+entropy   :   0.00000000E+00
+fermie    :   2.22642079E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [  6.23619081E-06,   2.83372676E-07,   4.66678105E-05, ]
+- [  2.83372676E-07,  -1.19690001E-05,  -2.58111418E-07, ]
+- [  4.66678105E-05,  -2.58111418E-07,   3.32024460E-06, ]
+pressure_GPa:   2.3660E-02
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  1.73639631E-03,  -7.64232502E-06,  -1.97965419E-03, ]
+- [ -3.53142494E-02,  -4.83521753E-04,   3.58442910E-02, ]
+- [  9.08743107E-03,   4.88639260E-05,  -2.47542028E-02, ]
+- [ -3.30740343E-04,   3.97169416E-04,   2.13921597E-05, ]
+- [  2.48211623E-02,   4.51307359E-05,  -9.13182619E-03, ]
+force_length_stats: {min:   5.17291353E-04, max:   5.03204054E-02, mean:   2.12576556E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37172670
+    2        2.00000          9.37639822
+    3        2.00000          6.24715632
+    4        2.00000          6.30413010
+    5        2.00000          6.24937794
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  2.00173849506799E-02  1.48945628016410E-04 -2.06245308714421E-02
+  4.21593814565760E+00  3.54878026370470E+00  3.82064667071268E+00
+  3.44488161157224E+00  3.54326055993442E+00  5.00945029691320E-01
+  3.54674213636998E+00 -2.86931629849121E-03  4.51013476864946E+00
+ -2.90267903205232E-01  3.54429280388629E+00  4.41322228583731E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  1.73639631217842E-03 -7.64232501636206E-06 -1.97965418634679E-03
+ -3.53142493615499E-02 -4.83521752539439E-04  3.58442910161041E-02
+  9.08743107303335E-03  4.88639259629942E-05 -2.47542028019670E-02
+ -3.30740342711668E-04  3.97169415741633E-04  2.13921597431450E-05
+  2.48211623190498E-02  4.51307358511734E-05 -9.13182618753346E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.31945314617628E-02  5.80567784443345E-05  1.52202218236246E-02
+  2.69223252955737E-01  3.35691656492703E-03 -2.74811811943920E-01
+ -6.61927963860807E-02 -3.11430660803439E-04  1.92827348927917E-01
+  2.58432128690156E-03 -2.81806653789683E-03 -1.02883180243934E-04
+ -1.92420246394794E-01 -2.85476144671103E-04  6.68671243726218E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.82791110383343E+00  7.09447805970121E+00  7.86515622653288E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.82538758413759E+00 -1.01101408322190E-03  1.98747038706183E-01
+ -1.01101408322190E-03  7.09447790963866E+00  1.05217937868827E-03
+  1.98747038706183E-01  1.05217937868827E-03  7.86264465528572E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.36230500988174E+02
+ Angles (23,13,12)= [degrees]
+  8.99840466485108E+01  8.70971526588685E+01  9.00153467180171E+01
+ Lengths [Bohr]
+  7.82791110383343E+00  7.09447805970121E+00  7.86515622653288E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+  6.23619081021806E-06  2.83372676099942E-07  4.66678104941232E-05
+  2.83372676099942E-07 -1.19690001449124E-05 -2.58111418039884E-07
+  4.66678104941232E-05 -2.58111418039884E-07  3.32024459642061E-06
+ Total energy (etotal) [Ha]= -2.66685543520712E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-2.70282E-04
+           Relative     =-1.01348E-06
+
+--- Iteration: ( 10/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 10, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.68498431439    -2.667E+02 1.970E+00 3.867E+00
+ ETOT  2  -266.68505636203    -7.205E-05 2.653E+00 2.784E+00
+ ETOT  3  -266.68551303471    -4.567E-04 9.107E-02 4.405E-01
+ ETOT  4  -266.68557896412    -6.593E-05 8.045E-01 3.342E-02
+ ETOT  5  -266.68558418106    -5.217E-06 2.418E-03 1.965E-03
+ ETOT  6  -266.68558451069    -3.296E-07 7.667E-01 5.316E-05
+ ETOT  7  -266.68558450814     2.552E-09 1.508E-03 6.981E-05
+ ETOT  8  -266.68558452060    -1.246E-08 8.813E-01 4.669E-06
+ ETOT  9  -266.68558452120    -6.004E-10 5.899E-03 1.405E-07
+ ETOT 10  -266.68558452122    -1.501E-11 9.764E-01 2.523E-08
+ ETOT 11  -266.68558452121     2.274E-12 1.212E-02 1.676E-08
+ ETOT 12  -266.68558452121    -1.023E-12 1.063E+00 8.120E-10
+
+ At SCF step   12       vres2   =  8.12E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -2.18033438E-05  sigma(3 2)= -2.82312524E-07
+  sigma(2 2)= -1.19111045E-05  sigma(3 1)=  3.44289108E-05
+  sigma(3 3)= -2.52197041E-05  sigma(2 1)=  3.08083444E-07
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 10, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.8113821,  -0.0009902,   0.1873153, ]
+- [ -0.0009902,   7.1024492,   0.0010275, ]
+- [  0.1873153,   0.0010275,   7.8476381, ]
+lattice_lengths: [   7.81363,    7.10245,    7.84987, ]
+lattice_angles: [ 89.984,  87.259,  90.015, ] # degrees, (23, 13, 12)
+lattice_volume:   4.3513731E+02
+convergence: {deltae: -1.023E-12, res2:  8.120E-10, residm:  1.063E+00, diffor: null, }
+etotal    :  -2.66685585E+02
+entropy   :   0.00000000E+00
+fermie    :   2.23893639E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [ -2.18033438E-05,   3.08083444E-07,   3.44289108E-05, ]
+- [  3.08083444E-07,  -1.19111045E-05,  -2.82312524E-07, ]
+- [  3.44289108E-05,  -2.82312524E-07,  -2.52197041E-05, ]
+pressure_GPa:   5.7797E-01
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  1.69761453E-03,  -8.38263102E-06,  -1.93782101E-03, ]
+- [ -3.74108911E-02,  -4.70280255E-04,   3.80680599E-02, ]
+- [  8.56872140E-03,   4.41927593E-05,  -2.73339166E-02, ]
+- [ -1.37413942E-04,   3.93787206E-04,  -1.74343942E-04, ]
+- [  2.72819691E-02,   4.06829210E-05,  -8.62197831E-03, ]
+force_length_stats: {min:   4.52047304E-04, max:   5.33757728E-02, mean:   2.27323255E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37114113
+    2        2.00000          9.37767677
+    3        2.00000          6.25416687
+    4        2.00000          6.30287481
+    5        2.00000          6.25824361
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  2.00113483432721E-02  1.49240070896610E-04 -2.06141947560686E-02
+  4.20316829727609E+00  3.55276696975690E+00  3.80752069603501E+00
+  3.43814358843362E+00  3.54724999112268E+00  4.95126161091741E-01
+  3.53416385502696E+00 -2.87745250440184E-03  4.49667531714935E+00
+ -2.95969425493453E-01  3.54825946616368E+00  4.40535509036229E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  1.69761453050749E-03 -8.38263102120110E-06 -1.93782101163169E-03
+ -3.74108911133755E-02 -4.70280255422564E-04  3.80680598571313E-02
+  8.56872139543064E-03  4.41927592943544E-05 -2.73339165978983E-02
+ -1.37413941534067E-04  3.93787206199292E-04 -1.74343942226503E-04
+  2.72819691289714E-02  4.06829209501193E-05 -8.62197830537484E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.28977406552802E-02  6.32093766184187E-05  1.48893374475419E-02
+  2.85099571999917E-01  3.26398081399678E-03 -2.91736241692306E-01
+ -6.18134535702824E-02 -2.77305756890975E-04  2.12901586891460E-01
+  1.10644002746348E-03 -2.79681054811003E-03  1.39352326453468E-03
+ -2.11494817801818E-01 -2.53073885614188E-04  6.25517940887696E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.81362776482169E+00  7.10244932225754E+00  7.84987333818008E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.81138213488854E+00 -9.90223448181117E-04  1.87315267381361E-01
+ -9.90223448181117E-04  7.10244917890291E+00  1.02751909428665E-03
+  1.87315267381361E-01  1.02751909428665E-03  7.84763807526066E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.35137305867621E+02
+ Angles (23,13,12)= [degrees]
+  8.99844041293398E+01  8.72589904726234E+01  9.00150482809205E+01
+ Lengths [Bohr]
+  7.81362776482169E+00  7.10244932225754E+00  7.84987333818008E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+ -2.18033438482874E-05  3.08083443953040E-07  3.44289107631044E-05
+  3.08083443953040E-07 -1.19111044580497E-05 -2.82312524267124E-07
+  3.44289107631044E-05 -2.82312524267124E-07 -2.52197041261705E-05
+ Total energy (etotal) [Ha]= -2.66685584521215E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-4.10005E-05
+           Relative     =-1.53741E-07
+
+--- Iteration: ( 11/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 11, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.68558626477    -2.667E+02 4.207E+03 5.670E-02
+ ETOT  2  -266.68558648199    -2.172E-07 1.200E+00 4.810E-02
+ ETOT  3  -266.68559145421    -4.972E-06 7.674E-01 1.860E-02
+ ETOT  4  -266.68559443918    -2.985E-06 3.429E-04 3.821E-04
+ ETOT  5  -266.68559450318    -6.400E-08 1.309E-02 4.059E-05
+ ETOT  6  -266.68559450949    -6.310E-09 3.266E-04 1.176E-05
+ ETOT  7  -266.68559451106    -1.567E-09 5.345E-05 5.525E-06
+ ETOT  8  -266.68559451165    -5.899E-10 3.522E-04 9.097E-07
+ ETOT  9  -266.68559451177    -1.240E-10 5.297E-05 5.788E-09
+ ETOT 10  -266.68559451177     8.527E-13 3.673E-04 1.875E-09
+ ETOT 11  -266.68559451178    -3.809E-12 5.252E-05 2.091E-10
+
+ At SCF step   11       vres2   =  2.09E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -2.57479071E-05  sigma(3 2)= -2.76086608E-07
+  sigma(2 2)= -9.56298883E-06  sigma(3 1)=  3.17279444E-05
+  sigma(3 3)= -2.92004700E-05  sigma(2 1)=  3.00249317E-07
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 11, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.8095611,  -0.0010032,   0.1836099, ]
+- [ -0.0010032,   7.1049151,   0.0010386, ]
+- [  0.1836099,   0.0010386,   7.8456980, ]
+lattice_lengths: [   7.81172,    7.10492,    7.84785, ]
+lattice_angles: [ 89.984,  87.313,  90.015, ] # degrees, (23, 13, 12)
+lattice_volume:   4.3508896E+02
+convergence: {deltae: -3.809E-12, res2:  2.091E-10, residm:  5.252E-05, diffor: null, }
+etotal    :  -2.66685595E+02
+entropy   :   0.00000000E+00
+fermie    :   2.23947136E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [ -2.57479071E-05,   3.00249317E-07,   3.17279444E-05, ]
+- [  3.00249317E-07,  -9.56298883E-06,  -2.76086608E-07, ]
+- [  3.17279444E-05,  -2.76086608E-07,  -2.92004700E-05, ]
+pressure_GPa:   6.3266E-01
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  1.71092113E-03,  -8.57210344E-06,  -1.95070612E-03, ]
+- [ -3.78098236E-02,  -4.66039157E-04,   3.84829523E-02, ]
+- [  8.48033024E-03,   4.35594937E-05,  -2.77522597E-02, ]
+- [ -6.76970505E-05,   3.90968032E-04,  -2.45497761E-04, ]
+- [  2.76862693E-02,   4.00837353E-05,  -8.53448870E-03, ]
+force_length_stats: {min:   4.66591945E-04, max:   5.39512518E-02, mean:   2.30006967E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37121136
+    2        2.00000          9.37835761
+    3        2.00000          6.25567970
+    4        2.00000          6.30040393
+    5        2.00000          6.25946343
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  2.00165310153987E-02  1.49229883617880E-04 -2.06187080586209E-02
+  4.20045151502689E+00  3.55399882020779E+00  3.80465740318344E+00
+  3.43714303872101E+00  3.54847655126573E+00  4.93403261963517E-01
+  3.53128018489123E+00 -2.87800025463578E-03  4.49395750115500E+00
+ -2.97966816684304E-01  3.54949803537181E+00  4.40445939873705E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  1.71092113013474E-03 -8.57210343910488E-06 -1.95070611852788E-03
+ -3.78098235816561E-02 -4.66039157123864E-04  3.84829523070819E-02
+  8.48033023616594E-03  4.35594936538792E-05 -2.77522597239242E-02
+ -6.76970505316888E-05  3.90968031590800E-04 -2.45497761123257E-04
+  2.76862692658871E-02  4.00837353182898E-05 -8.53448870350653E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.30033827515654E-02  6.46464463191837E-05  1.49905178651816E-02
+  2.88211808992334E-01  3.23326967474460E-03 -2.94982878552372E-01
+ -6.11320236875263E-02 -2.72156338799593E-04  2.16178729864424E-01
+  5.74152306099742E-04 -2.77760760509308E-03  1.93812509076293E-03
+ -2.14650554859342E-01 -2.48152177171105E-04  6.18755057320041E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.81171929481432E+00  7.10491520166581E+00  7.84784622024271E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.80956111036603E+00 -1.00323263045791E-03  1.83609907023113E-01
+ -1.00323263045791E-03  7.10491505493042E+00  1.03856117389145E-03
+  1.83609907023113E-01  1.03856117389145E-03  7.84569796895162E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.35088960701337E+02
+ Angles (23,13,12)= [degrees]
+  8.99842340061304E+01  8.73125463081063E+01  9.00152495272447E+01
+ Lengths [Bohr]
+  7.81171929481432E+00  7.10491520166581E+00  7.84784622024272E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+ -2.57479070851080E-05  3.00249316738682E-07  3.17279444070043E-05
+  3.00249316738682E-07 -9.56298882844389E-06 -2.76086607737444E-07
+  3.17279444070043E-05 -2.76086607737444E-07 -2.92004699852591E-05
+ Total energy (etotal) [Ha]= -2.66685594511776E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-9.99056E-06
+           Relative     =-3.74619E-08
+
+--- Iteration: ( 12/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 12, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.68549716907    -2.667E+02 1.444E-02 1.109E+00
+ ETOT  2  -266.68554647138    -4.930E-05 8.309E-04 6.287E-01
+ ETOT  3  -266.68558683513    -4.036E-05 5.336E-03 3.700E-01
+ ETOT  4  -266.68564736938    -6.053E-05 9.343E-05 4.098E-03
+ ETOT  5  -266.68564818981    -8.204E-07 1.180E-03 8.673E-04
+ ETOT  6  -266.68564832472    -1.349E-07 2.877E-05 3.289E-04
+ ETOT  7  -266.68564836989    -4.517E-08 1.107E-03 1.075E-04
+ ETOT  8  -266.68564838139    -1.150E-08 2.226E-05 1.253E-05
+ ETOT  9  -266.68564838310    -1.712E-09 1.003E-03 1.983E-07
+ ETOT 10  -266.68564838315    -4.820E-11 2.157E-05 2.188E-08
+ ETOT 11  -266.68564838315    -3.581E-12 8.777E-04 6.457E-09
+ ETOT 12  -266.68564838315     6.821E-13 2.067E-05 4.821E-10
+
+ At SCF step   12       vres2   =  4.82E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -3.68940937E-05  sigma(3 2)= -2.14843538E-07
+  sigma(2 2)= -2.34367226E-07  sigma(3 1)=  1.97541094E-05
+  sigma(3 3)= -4.00814457E-05  sigma(2 1)=  2.35792894E-07
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 12, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.8065862,  -0.0011247,   0.1624104, ]
+- [ -0.0011247,   7.1123941,   0.0011469, ]
+- [  0.1624104,   0.0011469,   7.8428826, ]
+lattice_lengths: [   7.80828,    7.11239,    7.84456, ]
+lattice_angles: [ 89.983,  87.622,  90.017, ] # degrees, (23, 13, 12)
+lattice_volume:   4.3527681E+02
+convergence: {deltae:  6.821E-13, res2:  4.821E-10, residm:  2.067E-05, diffor: null, }
+etotal    :  -2.66685648E+02
+entropy   :   0.00000000E+00
+fermie    :   2.23609676E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [ -3.68940937E-05,   2.35792894E-07,   1.97541094E-05, ]
+- [  2.35792894E-07,  -2.34367226E-07,  -2.14843538E-07, ]
+- [  1.97541094E-05,  -2.14843538E-07,  -4.00814457E-05, ]
+pressure_GPa:   7.5720E-01
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  1.82700129E-03,  -9.80551605E-06,  -2.06562397E-03, ]
+- [ -3.91363486E-02,  -4.50777262E-04,   3.97946880E-02, ]
+- [  8.16161481E-03,   4.25508455E-05,  -2.90514663E-02, ]
+- [  1.51150795E-04,   3.78901581E-04,  -4.69187443E-04, ]
+- [  2.89965817E-02,   3.91303521E-05,  -8.20841036E-03, ]
+force_length_stats: {min:   6.21731315E-04, max:   5.58164329E-02, mean:   2.39016140E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37338044
+    2        2.00000          9.37624002
+    3        2.00000          6.26075967
+    4        2.00000          6.29612736
+    5        2.00000          6.26107578
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  2.00657313030725E-02  1.48782284597436E-04 -2.06668105715052E-02
+  4.18880590634266E+00  3.55772727043055E+00  3.79221303962310E+00
+  3.43466252169064E+00  3.55216470332062E+00  4.84003948593570E-01
+  3.51804923478903E+00 -2.87351213425862E-03  4.48306827114001E+00
+ -3.09799974845705E-01  3.55330099096907E+00  4.40401771933557E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  1.82700128562711E-03 -9.80551605488390E-06 -2.06562397275351E-03
+ -3.91363486368911E-02 -4.50777262387745E-04  3.97946880250697E-02
+  8.16161481238875E-03  4.25508454607343E-05 -2.90514662506921E-02
+  1.51150795153550E-04  3.78901580837905E-04 -4.69187443034680E-04
+  2.89965817437217E-02  3.91303521439895E-05 -8.20841035858943E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.39271752852021E-02  7.41646057412517E-05  1.59037336951927E-02
+  2.99057701934664E-01  3.11644818979573E-03 -3.05748402132630E-01
+ -5.89960422856396E-02 -2.60138895435802E-04  2.26521660721849E-01
+ -1.10334466981248E-03 -2.69418925603838E-03  3.65479901702523E-03
+ -2.25031139694010E-01 -2.36284644062803E-04  5.96682086985636E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.80827550536887E+00  7.11239431733823E+00  7.84456414272783E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.80658619211183E+00 -1.12465807623677E-03  1.62410369178025E-01
+ -1.12465807623677E-03  7.11239413594074E+00  1.14694597501648E-03
+  1.62410369178025E-01  1.14694597501648E-03  7.84288264261742E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.35276809298870E+02
+ Angles (23,13,12)= [degrees]
+  8.99825728673450E+01  8.76218648845522E+01  9.00171183884399E+01
+ Lengths [Bohr]
+  7.80827550536887E+00  7.11239431733823E+00  7.84456414272783E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+ -3.68940937135638E-05  2.35792894250356E-07  1.97541093919007E-05
+  2.35792894250356E-07 -2.34367225588478E-07 -2.14843537586190E-07
+  1.97541093919007E-05 -2.14843537586190E-07 -4.00814456541047E-05
+ Total energy (etotal) [Ha]= -2.66685648383149E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-5.38714E-05
+           Relative     =-2.02003E-07
+
+--- Iteration: ( 13/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 13, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.68528395632    -2.667E+02 7.403E+01 3.079E+00
+ ETOT  2  -266.68549085495    -2.069E-04 1.983E+01 1.263E+00
+ ETOT  3  -266.68567266829    -1.818E-04 3.950E-01 2.568E-01
+ ETOT  4  -266.68571325733    -4.059E-05 3.149E+00 2.699E-02
+ ETOT  5  -266.68571744069    -4.183E-06 2.465E-01 9.905E-04
+ ETOT  6  -266.68571757771    -1.370E-07 1.439E+00 1.155E-04
+ ETOT  7  -266.68571759490    -1.719E-08 7.725E-02 2.594E-05
+ ETOT  8  -266.68571760050    -5.601E-09 5.086E-01 5.316E-07
+ ETOT  9  -266.68571760059    -9.248E-11 2.432E-02 7.465E-08
+ ETOT 10  -266.68571760059     1.648E-12 1.630E-01 2.804E-08
+ ETOT 11  -266.68571760061    -1.205E-11 7.226E-03 1.020E-08
+ ETOT 12  -266.68571760060     6.025E-12 4.990E-02 6.236E-10
+
+ At SCF step   12       vres2   =  6.24E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -3.91048208E-05  sigma(3 2)= -1.22260410E-07
+  sigma(2 2)=  7.20315729E-06  sigma(3 1)=  7.21008625E-06
+  sigma(3 3)= -4.14413787E-05  sigma(2 1)=  1.33533918E-07
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 13, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.8111335,  -0.0013482,   0.1327220, ]
+- [ -0.0013482,   7.1145657,   0.0013497, ]
+- [  0.1327220,   0.0013497,   7.8486574, ]
+lattice_lengths: [   7.81226,    7.11457,    7.84978, ]
+lattice_angles: [ 89.979,  88.058,  90.021, ] # degrees, (23, 13, 12)
+lattice_volume:   4.3604669E+02
+convergence: {deltae:  6.025E-12, res2:  6.236E-10, residm:  4.990E-02, diffor: null, }
+etotal    :  -2.66685718E+02
+entropy   :   0.00000000E+00
+fermie    :   2.22430597E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [ -3.91048208E-05,   1.33533918E-07,   7.21008625E-06, ]
+- [  1.33533918E-07,   7.20315729E-06,  -1.22260410E-07, ]
+- [  7.21008625E-06,  -1.22260410E-07,  -4.14413787E-05, ]
+pressure_GPa:   7.1928E-01
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  2.02720613E-03,  -1.16577213E-05,  -2.26618058E-03, ]
+- [ -3.98431000E-02,  -4.40890855E-04,   4.03510158E-02, ]
+- [  7.93425047E-03,   4.42495909E-05,  -2.95677320E-02, ]
+- [  2.40725441E-04,   3.67560527E-04,  -5.61337273E-04, ]
+- [  2.96409180E-02,   4.07384589E-05,  -7.95576596E-03, ]
+force_length_stats: {min:   7.12845715E-04, max:   5.67086544E-02, mean:   2.43531943E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37420077
+    2        2.00000          9.38002348
+    3        2.00000          6.26291780
+    4        2.00000          6.29497708
+    5        2.00000          6.26115869
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  2.01575156491773E-02  1.47697283863155E-04 -2.07603082822916E-02
+  4.17706071463352E+00  3.55879157031579E+00  3.77940298609675E+00
+  3.43498678191872E+00  3.55316191149011E+00  4.71377010455343E-01
+  3.50334504268425E+00 -2.85849864900308E-03  4.47328492237336E+00
+ -3.26845263430251E-01  3.55451116834778E+00  4.40889085810685E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  2.02720613219051E-03 -1.16577213464389E-05 -2.26618057595278E-03
+ -3.98431000382585E-02 -4.40890855256582E-04  4.03510158473564E-02
+  7.93425047371894E-03  4.42495909043454E-05 -2.95677320408289E-02
+  2.40725441432570E-04  3.67560526756695E-04 -5.61337272878610E-04
+  2.96409179909164E-02  4.07384589419811E-05 -7.95576595769611E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.55340213449711E-02  8.87312663533923E-05  1.75174357747640E-02
+  3.05863709890068E-01  3.02857062826143E-03 -3.11412647169493E-01
+ -5.80511411464722E-02 -2.64212776364073E-04  2.31013888868739E-01
+ -1.80534121174662E-03 -2.61395133423550E-03  4.37329827393591E-03
+ -2.30473206186878E-01 -2.39137784015246E-04  5.85080242520547E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.81226105974922E+00  7.11456591451365E+00  7.84977958697325E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.81113345928111E+00 -1.34816572506865E-03  1.32722000521044E-01
+ -1.34816572506865E-03  7.11456565875639E+00  1.34968616801986E-03
+  1.32722000521044E-01  1.34968616801986E-03  7.84865737645534E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.36046685291660E+02
+ Angles (23,13,12)= [degrees]
+  8.99794642877214E+01  8.80577725148292E+01  9.00205585253423E+01
+ Lengths [Bohr]
+  7.81226105974922E+00  7.11456591451365E+00  7.84977958697324E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+ -3.91048208311963E-05  1.33533918216551E-07  7.21008625284545E-06
+  1.33533918216551E-07  7.20315728763160E-06 -1.22260410189501E-07
+  7.21008625284545E-06 -1.22260410189501E-07 -4.14413787075130E-05
+ Total energy (etotal) [Ha]= -2.66685717600599E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-6.92175E-05
+           Relative     =-2.59547E-07
+
+--- Iteration: ( 14/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 14, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.68449648309    -2.667E+02 2.255E+02 8.880E+00
+ ETOT  2  -266.68501809042    -5.216E-04 8.190E-03 4.126E+00
+ ETOT  3  -266.68572450673    -7.064E-04 1.595E+00 4.059E-01
+ ETOT  4  -266.68578757942    -6.307E-05 6.160E-03 4.739E-02
+ ETOT  5  -266.68579574393    -8.165E-06 1.015E-02 5.403E-03
+ ETOT  6  -266.68579683097    -1.087E-06 2.118E-04 1.659E-04
+ ETOT  7  -266.68579684807    -1.709E-08 2.011E-03 7.497E-05
+ ETOT  8  -266.68579685830    -1.024E-08 2.568E-05 7.599E-06
+ ETOT  9  -266.68579685945    -1.145E-09 3.728E-04 3.430E-07
+ ETOT 10  -266.68579685950    -4.968E-11 8.862E-06 2.014E-07
+ ETOT 11  -266.68579685952    -2.393E-11 1.873E-04 5.237E-08
+ ETOT 12  -266.68579685953    -7.844E-12 4.802E-06 2.501E-09
+ ETOT 13  -266.68579685953    -4.434E-12 9.142E-05 5.147E-10
+
+ At SCF step   13       vres2   =  5.15E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -2.75377588E-05  sigma(3 2)=  2.15729263E-08
+  sigma(2 2)=  9.30736211E-06  sigma(3 1)= -3.31264397E-06
+  sigma(3 3)= -2.80189678E-05  sigma(2 1)= -1.48444809E-08
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 14, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.8270338,  -0.0016933,   0.0949176, ]
+- [ -0.0016933,   7.1073898,   0.0016658, ]
+- [  0.0949176,   0.0016658,   7.8672939, ]
+lattice_lengths: [   7.82761,    7.10739,    7.86787, ]
+lattice_angles: [ 89.975,  88.614,  90.026, ] # degrees, (23, 13, 12)
+lattice_volume:   4.3759175E+02
+convergence: {deltae: -4.434E-12, res2:  5.147E-10, residm:  9.142E-05, diffor: null, }
+etotal    :  -2.66685797E+02
+entropy   :   0.00000000E+00
+fermie    :   2.20155944E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [ -2.75377588E-05,  -1.48444809E-08,  -3.31264397E-06, ]
+- [ -1.48444809E-08,   9.30736211E-06,   2.15729263E-08, ]
+- [ -3.31264397E-06,   2.15729263E-08,  -2.80189678E-05, ]
+pressure_GPa:   4.5357E-01
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  2.31339731E-03,  -1.40703360E-05,  -2.55442617E-03, ]
+- [ -3.93517628E-02,  -4.41882047E-04,   3.95201861E-02, ]
+- [  7.88755767E-03,   5.01328596E-05,  -2.86720047E-02, ]
+- [  1.12702025E-04,   3.59463748E-04,  -4.31119459E-04, ]
+- [  2.90381058E-02,   4.63557754E-05,  -7.86263573E-03, ]
+force_length_stats: {min:   5.72520673E-04, max:   5.57727676E-02, mean:   2.39225164E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37797434
+    2        2.00000          9.37984643
+    3        2.00000          6.26193585
+    4        2.00000          6.29397184
+    5        2.00000          6.26272089
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  2.03009421467804E-02  1.45784578653462E-04 -2.09097104233730E-02
+  4.16740051683785E+00  3.55516959514054E+00  3.76845170173433E+00
+  3.43980723310935E+00  3.54944272380918E+00  4.55920058501366E-01
+  3.48905889151118E+00 -2.82911257388872E-03  4.46717400781181E+00
+ -3.49099305272181E-01  3.55112237464233E+00  4.42147210173868E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  2.31339731349353E-03 -1.40703360276674E-05 -2.55442616806839E-03
+ -3.93517628393695E-02 -4.41882046982345E-04  3.95201860577653E-02
+  7.88755767299527E-03  5.01328596272767E-05 -2.86720047031543E-02
+  1.12702024951367E-04  3.59463748013443E-04 -4.31119458976381E-04
+  2.90381058279294E-02  4.63557753692931E-05 -7.86263572756619E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.78646028223592E-02  1.08175697857091E-04  1.98768626777793E-02
+  3.04255668958027E-01  3.00816258833644E-03 -3.07181006967924E-01
+ -5.90146178830522E-02 -2.95196483297589E-04  2.24822335566332E-01
+ -8.40593068654294E-04 -2.55393997282313E-03  3.38044728394081E-03
+ -2.26535855183961E-01 -2.67201830072809E-04  5.91013614398719E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.82760950270836E+00  7.10739015792337E+00  7.86786661746728E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.82703381295846E+00 -1.69326566338587E-03  9.49175987193003E-02
+ -1.69326566338587E-03  7.10738976101204E+00  1.66579071907928E-03
+  9.49175987193003E-02  1.66579071907928E-03  7.86729387940038E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.37591749782500E+02
+ Angles (23,13,12)= [degrees]
+  8.99746062788342E+01  8.86139864182093E+01  9.00258805174269E+01
+ Lengths [Bohr]
+  7.82760950270836E+00  7.10739015792337E+00  7.86786661746728E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+ -2.75377588258227E-05 -1.48444809227126E-08 -3.31264396890359E-06
+ -1.48444809227126E-08  9.30736210575864E-06  2.15729263355553E-08
+ -3.31264396890359E-06  2.15729263355553E-08 -2.80189678277462E-05
+ Total energy (etotal) [Ha]= -2.66685796859533E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-7.92589E-05
+           Relative     =-2.97200E-07
+
+--- Iteration: ( 15/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 15, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.68508604477    -2.667E+02 2.763E-01 4.956E+00
+ ETOT  2  -266.68528919359    -2.031E-04 9.774E-05 2.848E+00
+ ETOT  3  -266.68577186323    -4.827E-04 3.555E-02 3.492E-01
+ ETOT  4  -266.68582132234    -4.946E-05 8.752E-04 4.581E-02
+ ETOT  5  -266.68582928939    -7.967E-06 1.685E-03 2.452E-03
+ ETOT  6  -266.68582969332    -4.039E-07 1.207E-05 1.279E-04
+ ETOT  7  -266.68582969950    -6.179E-09 1.188E-04 4.275E-05
+ ETOT  8  -266.68582970781    -8.311E-09 5.492E-06 3.737E-06
+ ETOT  9  -266.68582970843    -6.227E-10 1.317E-05 1.383E-07
+ ETOT 10  -266.68582970845    -2.154E-11 5.090E-06 3.797E-08
+ ETOT 11  -266.68582970845     3.354E-12 2.862E-06 7.742E-09
+ ETOT 12  -266.68582970845    -4.547E-12 4.715E-06 7.274E-10
+
+ At SCF step   12       vres2   =  7.27E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -9.56986289E-06  sigma(3 2)=  1.20186391E-07
+  sigma(2 2)=  4.92850245E-06  sigma(3 1)= -4.39562644E-06
+  sigma(3 3)= -8.63379682E-06  sigma(2 1)= -1.12425376E-07
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 15, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.8430275,  -0.0019046,   0.0770214, ]
+- [ -0.0019046,   7.0959054,   0.0018608, ]
+- [  0.0770214,   0.0018608,   7.8855342, ]
+lattice_lengths: [   7.84341,    7.09591,    7.88591, ]
+lattice_angles: [ 89.972,  88.878,  90.029, ] # degrees, (23, 13, 12)
+lattice_volume:   4.3881449E+02
+convergence: {deltae: -4.547E-12, res2:  7.274E-10, residm:  4.715E-06, diffor: null, }
+etotal    :  -2.66685830E+02
+entropy   :   0.00000000E+00
+fermie    :   2.18410195E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [ -9.56986289E-06,  -1.12425376E-07,  -4.39562644E-06, ]
+- [ -1.12425376E-07,   4.92850245E-06,   1.20186391E-07, ]
+- [ -4.39562644E-06,   1.20186391E-07,  -8.63379682E-06, ]
+pressure_GPa:   1.3019E-01
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  2.47935886E-03,  -1.52096257E-05,  -2.72256289E-03, ]
+- [ -3.79516106E-02,  -4.53054290E-04,   3.78494221E-02, ]
+- [  8.05535492E-03,   5.60106227E-05,  -2.69624455E-02, ]
+- [ -1.48269151E-04,   3.60273214E-04,  -1.64666908E-04, ]
+- [  2.75651660E-02,   5.19800787E-05,  -7.99974677E-03, ]
+force_length_stats: {min:   4.22960661E-04, max:   5.36013877E-02, mean:   2.29098750E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37861488
+    2        2.00000          9.37647773
+    3        2.00000          6.25829214
+    4        2.00000          6.29684524
+    5        2.00000          6.25966771
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  2.03910737424891E-02  1.44455231741655E-04 -2.10057644683338E-02
+  4.16726388478803E+00  3.54940567670632E+00  3.76774058203560E+00
+  3.44578167925416E+00  3.54362383457682E+00  4.49120485138118E-01
+  3.48601244292232E+00 -2.80727838348355E-03  4.46957898586456E+00
+ -3.60092522252652E-01  3.54550651601972E+00  4.43274841389728E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  2.47935886280103E-03 -1.52096257223811E-05 -2.72256289021334E-03
+ -3.79516106270373E-02 -4.53054290059823E-04  3.78494220655260E-02
+  8.05535492432950E-03  5.60106226601839E-05 -2.69624454971588E-02
+ -1.48269150769485E-04  3.60273214454076E-04 -1.64666908257009E-04
+  2.75651659906763E-02  5.19800786679439E-05 -7.99974676989689E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.92360131309476E-02  1.17714254237788E-04  2.12779274148097E-02
+  2.94739447948798E-01  3.07211966984929E-03 -2.95538983143762E-01
+ -6.11015779124123E-02 -3.31932717323544E-04  2.11992747709633E-01
+  1.17624806970478E-03 -2.55644060545394E-03  1.30923604803211E-03
+ -2.15578104975143E-01 -3.01460601309594E-04  6.09590719712875E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.84340594540302E+00  7.09590585107223E+00  7.88591058867545E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.84302753391194E+00 -1.90455025060614E-03  7.70214215068328E-02
+ -1.90455025060614E-03  7.09590535149805E+00  1.86079306185436E-03
+  7.70214215068328E-02  1.86079306185436E-03  7.88553422734705E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.38814489795092E+02
+ Angles (23,13,12)= [degrees]
+  8.99716062154330E+01  8.88777409090366E+01  9.00291426423424E+01
+ Lengths [Bohr]
+  7.84340594540302E+00  7.09590585107223E+00  7.88591058867545E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+ -9.56986288817505E-06 -1.12425376197317E-07 -4.39562643692940E-06
+ -1.12425376197317E-07  4.92850245038118E-06  1.20186391066031E-07
+ -4.39562643692940E-06  1.20186391066031E-07 -8.63379681544790E-06
+ Total energy (etotal) [Ha]= -2.66685829708452E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-3.28489E-05
+           Relative     =-1.23175E-07
+
+--- Iteration: ( 16/100) Internal Cycle: (1/1)
+--------------------------------------------------------------------------------
+
+---SELF-CONSISTENT-FIELD CONVERGENCE--------------------------------------------
+
+--- !BeginCycle
+iteration_state: {dtset: 2, itime: 16, icycle: 1, }
+solver: {iscf: 7, nstep: 100, nline: 4, wfoptalg: 0, }
+tolerances: {tolvrs: 1.00E-09, }
+...
+
+     iter   Etot(hartree)      deltaE(h)  residm     vres2
+ ETOT  1  -266.68579179909    -2.667E+02 3.563E-02 2.787E-01
+ ETOT  2  -266.68579308539    -1.286E-06 1.843E-03 2.275E-01
+ ETOT  3  -266.68582619480    -3.311E-05 9.022E-02 4.902E-02
+ ETOT  4  -266.68583372243    -7.528E-06 2.532E-03 2.504E-03
+ ETOT  5  -266.68583413200    -4.096E-07 1.530E-02 1.336E-04
+ ETOT  6  -266.68583415300    -2.100E-08 5.785E-04 6.756E-06
+ ETOT  7  -266.68583415319    -1.921E-10 7.302E-03 8.202E-06
+ ETOT  8  -266.68583415459    -1.406E-09 3.885E-04 6.464E-07
+ ETOT  9  -266.68583415468    -8.163E-11 4.244E-03 1.571E-08
+ ETOT 10  -266.68583415467     2.956E-12 6.366E-04 3.202E-09
+ ETOT 11  -266.68583415468    -1.074E-11 2.723E-03 6.135E-10
+
+ At SCF step   11       vres2   =  6.13E-10 < tolvrs=  1.00E-09 =>converged.
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -1.90261086E-06  sigma(3 2)=  1.18854338E-07
+  sigma(2 2)=  1.15232429E-06  sigma(3 1)= -1.41503118E-06
+  sigma(3 3)= -7.09387633E-07  sigma(2 1)= -1.16463455E-07
+
+
+--- !ResultsGS
+iteration_state: {dtset: 2, itime: 16, icycle: 1, }
+comment   : Summary of ground state results
+lattice_vectors:
+- [  7.8479126,  -0.0019167,   0.0787119, ]
+- [ -0.0019167,   7.0907978,   0.0018722, ]
+- [  0.0787119,   0.0018722,   7.8909091, ]
+lattice_lengths: [   7.84831,    7.09080,    7.89130, ]
+lattice_angles: [ 89.971,  88.854,  90.029, ] # degrees, (23, 13, 12)
+lattice_volume:   4.3906902E+02
+convergence: {deltae: -1.074E-11, res2:  6.135E-10, residm:  2.723E-03, diffor: null, }
+etotal    :  -2.66685834E+02
+entropy   :   0.00000000E+00
+fermie    :   2.18057072E-01
+cartesian_stress_tensor: # hartree/bohr^3
+- [ -1.90261086E-06,  -1.16463455E-07,  -1.41503118E-06, ]
+- [ -1.16463455E-07,   1.15232429E-06,   1.18854338E-07, ]
+- [ -1.41503118E-06,   1.18854338E-07,  -7.09387633E-07, ]
+pressure_GPa:   1.4315E-02
+xred      :
+- [  2.6263E-03,   2.1768E-05,  -2.6895E-03, Ag]
+- [  5.2681E-01,   5.0022E-01,   4.7254E-01, Nb]
+- [  4.3895E-01,   4.9949E-01,   5.2550E-02,  O]
+- [  4.3895E-01,  -4.2532E-04,   5.6252E-01,  O]
+- [ -5.1315E-02,   4.9949E-01,   5.6252E-01,  O]
+cartesian_forces: # hartree/bohr
+- [  2.49205153E-03,  -1.51221701E-05,  -2.73606626E-03, ]
+- [ -3.72154688E-02,  -4.60258378E-04,   3.70581170E-02, ]
+- [  8.18315144E-03,   5.77120434E-05,  -2.61734963E-02, ]
+- [ -2.84928661E-04,   3.64048527E-04,  -2.52625579E-05, ]
+- [  2.68251945E-02,   5.36199780E-05,  -8.12329188E-03, ]
+force_length_stats: {min:   4.62983659E-04, max:   5.25214907E-02, mean:   2.24273136E-02, }
+...
+
+ Integrated electronic density in atomic spheres:
+ ------------------------------------------------
+ Atom  Sphere_radius  Integrated_density
+    1        2.00000         16.37813293
+    2        2.00000          9.37774043
+    3        2.00000          6.25626727
+    4        2.00000          6.29835327
+    5        2.00000          6.25727578
+
+---OUTPUT-----------------------------------------------------------------------
+
+ Cartesian coordinates (xcart) [bohr]
+  2.03993566166559E-02  1.44281490239361E-04 -2.10157800774918E-02
+  4.17063018797749E+00  3.54684976397611E+00  3.77117672754542E+00
+  3.44800875178965E+00  3.54106792302298E+00  4.50150680539137E-01
+  3.48910770907625E+00 -2.80402954299734E-03  4.47334451651840E+00
+ -3.59398316283369E-01  3.54296237337756E+00  4.43569083703861E+00
+ Reduced coordinates (xred)
+  2.62631536987961E-03  2.17677326888608E-05 -2.68949279848960E-03
+  5.26814527854607E-01  5.00222247290334E-01  4.72540434257461E-01
+  4.38948546577220E-01  4.99493986238813E-01  5.25497166357190E-02
+  4.38948546577211E-01 -4.25317437267633E-04  5.62520078967294E-01
+ -5.13152995095299E-02  4.99493986238813E-01  5.62520078967289E-01
+ Cartesian forces (fcart) [Ha/bohr]; max,rms= 0.00000E+00 0.00000E+00 (free atoms)
+  2.49205152802513E-03 -1.51221700621717E-05 -2.73606626258151E-03
+ -3.72154687738252E-02 -4.60258377980356E-04  3.70581170022000E-02
+  8.18315144305689E-03  5.77120434491134E-05 -2.61734963016913E-02
+ -2.84928661226702E-04  3.64048526572122E-04 -2.52625578752677E-05
+  2.68251944639699E-02  5.36199780212919E-05 -8.12329188005193E-03
+ Gradient of E wrt nuclear positions in reduced coordinates (gred)
+ -1.93420705353691E-02  1.17127202708131E-04  2.13939242832365E-02
+  2.89145948589016E-01  3.12288836328291E-03 -2.89492069382946E-01
+ -6.21603800325345E-02 -3.44538044393718E-04  2.05888460631671E-01
+  2.23878147635929E-03 -2.58189332898118E-03  2.21090270792571E-04
+ -2.09882279497472E-01 -3.13584192616140E-04  6.19885941972462E-02
+ Scale of Primitive Cell (acell) [bohr]
+  7.84830758034433E+00  7.09079833563606E+00  7.89130190151679E+00
+ Real space primitive translations (rprimd) [bohr]
+  7.84791262891199E+00 -1.91670165459073E-03  7.87119489584095E-02
+ -1.91670165459073E-03  7.09079782942813E+00  1.87218885668240E-03
+  7.87119489584095E-02  1.87218885668240E-03  7.89090911269941E+00
+ Unitary Cell Volume (ucvol) [Bohr^3]=  4.39069020541542E+02
+ Angles (23,13,12)= [degrees]
+  8.99714341251437E+01  8.88538576816585E+01  9.00293277136076E+01
+ Lengths [Bohr]
+  7.84830758034433E+00  7.09079833563606E+00  7.89130190151679E+00
+ Stress tensor in cartesian coordinates (strten) [Ha/bohr^3]
+ -1.90261085693255E-06 -1.16463455240414E-07 -1.41503118155872E-06
+ -1.16463455240414E-07  1.15232428615428E-06  1.18854337780424E-07
+ -1.41503118155872E-06  1.18854337780424E-07 -7.09387633066050E-07
+ Total energy (etotal) [Ha]= -2.66685834154684E+02
+
+ Difference of energy with previous step (new-old):
+           Absolute (Ha)=-4.44623E-06
+           Relative     =-1.66722E-08
+
+ At Broyd/MD step  16, gradients are converged : 
+  max grad (force/stress) = 1.9026E-04 < tolmxf= 5.0000E-04 ha/bohr (free atoms)
+
+================================================================================
+
+ ----iterations are completed or convergence reached----
+
+ Mean square residual over all n,k,spin=   18.264E-07; max=  27.232E-04
+ reduced coordinates (array xred) for    5 atoms
+       0.002626315370      0.000021767733     -0.002689492798
+       0.526814527855      0.500222247290      0.472540434257
+       0.438948546577      0.499493986239      0.052549716636
+       0.438948546577     -0.000425317437      0.562520078967
+      -0.051315299510      0.499493986239      0.562520078967
+ rms dE/dt=  1.3227E-01; max dE/dt=  2.8915E-01; dE/dt below (all hartree)
+    1      -0.019341144105      0.000118485952      0.021397819061
+    2       0.289146875020      0.003124247112     -0.289488174606
+    3      -0.062159453602     -0.000343179295      0.205892355409
+    4       0.002239707907     -0.002580534580      0.000224985048
+    5      -0.209881353067     -0.000312225444      0.061992488975
+
+ cartesian coordinates (angstrom) at end:
+    1      0.01079487459143     0.00007635047626    -0.01112107183775
+    2      2.20700244093512     1.87691205738898     1.99562077378206
+    3      1.82460764646594     1.87385243893289     0.23820948057259
+    4      1.84635627795882    -0.00148382852637     2.36719196431259
+    5     -0.19018539778278     1.87485493888334     2.34726649531233
+
+ cartesian forces (hartree/bohr) at end:
+    1      0.00249205152803    -0.00001512217006    -0.00273606626258
+    2     -0.03721546877383    -0.00046025837798     0.03705811700220
+    3      0.00818315144306     0.00005771204345    -0.02617349630169
+    4     -0.00028492866123     0.00036404852657    -0.00002526255788
+    5      0.02682519446397     0.00005361997802    -0.00812329188005
+ frms,max,avg= 0.0000000E+00 0.0000000E+00  -1.132E-07 -1.915E-07 -4.924E-07 h/b
+
+ cartesian forces (eV/Angstrom) at end:
+    1      0.12814643115239    -0.00077761318454    -0.14069417225258
+    2     -1.91369618701590    -0.02366743539726     1.90560483427198
+    3      0.42079453061642     0.00296767234519    -1.34589518078703
+    4     -0.01465161962288     0.01872012633843    -0.00129905284746
+    5      1.37940684486997     0.00275724989818    -0.41771642838492
+ frms,max,avg= 0.0000000E+00 0.0000000E+00  -5.819E-06 -9.848E-06 -2.532E-05 e/A
+ length scales=  7.848307580344  7.090798335636  7.891301901517 bohr
+              =  4.153145497522  3.752288869927  4.175897112386 angstroms
+ prteigrs : about to open file condens110_36_DS2_EIG
+ Fermi (or HOMO) energy (hartree) =   0.21806   Average Vxc (hartree)=  -0.42875
+ Eigenvalues (hartree) for nkpt= 112  k points:
+ kpt#   1, nband= 26, wtk=  0.00463, kpt=  0.0000  0.0000  0.0000 (reduced coord)
+  -3.04813   -1.78039   -1.70950   -1.70859   -1.70836   -0.91700   -0.90820   -0.90449
+  -0.41803   -0.39223   -0.37707    0.08359    0.10150    0.10410    0.12546    0.12612
+   0.13364    0.13898    0.13937    0.16481    0.17134    0.17176    0.18221    0.18363
+   0.18616    0.27191
+ prteigrs : prtvol=0 or 1, do not print more k-points.
+
+
+--- !EnergyTerms
+iteration_state     : {dtset: 2, itime: 16, icycle: 1, }
+comment             : Components of total free energy in Hartree
+kinetic             :  1.04195707557611E+02
+hartree             :  6.32858690320159E+01
+xc                  : -4.82993532499343E+01
+Ewald energy        : -1.81326087200008E+02
+psp_core            :  7.06046890027026E+00
+local_psp           : -2.09595062776206E+02
+non_local_psp       : -2.00737641843244E+00
+total_energy        : -2.66685834154683E+02
+total_energy_eV     : -7.25689060320739E+03
+band_energy         : -2.38899278549114E+01
+...
+
+
+ Cartesian components of stress tensor (hartree/bohr^3)
+  sigma(1 1)= -1.90261086E-06  sigma(3 2)=  1.18854338E-07
+  sigma(2 2)=  1.15232429E-06  sigma(3 1)= -1.41503118E-06
+  sigma(3 3)= -7.09387633E-07  sigma(2 1)= -1.16463455E-07
+
+-Cartesian components of stress tensor (GPa)         [Pressure=  1.4315E-02 GPa]
+- sigma(1 1)= -5.59767346E-02  sigma(3 2)=  3.49681476E-03
+- sigma(2 2)=  3.39025453E-02  sigma(3 1)= -4.16316477E-02
+- sigma(3 3)= -2.08709012E-02  sigma(2 1)= -3.42647257E-03
+
+== END DATASET(S) ==============================================================
+================================================================================
+  
+ -outvars: echo values of variables after computation  --------
+            acell1     7.4619615809E+00  7.4619615809E+00  7.4619615809E+00 Bohr
+            acell2     7.8483075803E+00  7.0907983356E+00  7.8913019015E+00 Bohr
+              amu      1.07868200E+02  9.29063800E+01  1.59994000E+01
+       chkdilatmx1          1
+       chkdilatmx2          0
+          dilatmx1     1.00000000E+00
+          dilatmx2     1.15000000E+00
+             ecut      4.00000000E+01 Hartree
+           ecutsm      5.00000000E-01 Hartree
+           etotal1    -2.6666618958E+02
+           etotal2    -2.6668583415E+02
+            fcart1     2.6945990940E-04 -1.4079681446E-05 -4.1545381217E-04
+                      -9.8879421242E-02  1.0248428487E-04  1.0685640703E-01
+                      -5.7448434574E-03 -1.3569332013E-04 -1.0424643754E-01
+                       6.3945570498E-03  1.7403951127E-04 -6.7877538411E-03
+                       9.7960247741E-02 -1.2675079456E-04  4.5932381621E-03
+            fcart2     2.4920515280E-03 -1.5122170062E-05 -2.7360662626E-03
+                      -3.7215468774E-02 -4.6025837798E-04  3.7058117002E-02
+                       8.1831514431E-03  5.7712043449E-05 -2.6173496302E-02
+                      -2.8492866123E-04  3.6404852657E-04 -2.5262557875E-05
+                       2.6825194464E-02  5.3619978021E-05 -8.1232918801E-03
+-          fftalg         312
+          getxred1          0
+          getxred2         -1
+           iatfix        1    2    3    4    5
+           ionmov           2
+           istwfk        2    0    0    3    0    0    0    0    0    0
+                         0    0    0    0    0    0    6    0    0    7
+                         0    0    0    0    0    0    0    0    0    0
+                         0    0    0    0    0    0    0    0    0    0
+                         0    0    0    0    0    0    0    0    0    0
+                       outvar_i_n : Printing only first  50 k-points.
+              ixc     -116133
+           jdtset        1    2
+              kpt      0.00000000E+00  0.00000000E+00  0.00000000E+00
+                       1.66666667E-01  0.00000000E+00  0.00000000E+00
+                       3.33333333E-01  0.00000000E+00  0.00000000E+00
+                       5.00000000E-01  0.00000000E+00  0.00000000E+00
+                       0.00000000E+00  1.66666667E-01  0.00000000E+00
+                       1.66666667E-01  1.66666667E-01  0.00000000E+00
+                       3.33333333E-01  1.66666667E-01  0.00000000E+00
+                       5.00000000E-01  1.66666667E-01  0.00000000E+00
+                      -3.33333333E-01  1.66666667E-01  0.00000000E+00
+                      -1.66666667E-01  1.66666667E-01  0.00000000E+00
+                       0.00000000E+00  3.33333333E-01  0.00000000E+00
+                       1.66666667E-01  3.33333333E-01  0.00000000E+00
+                       3.33333333E-01  3.33333333E-01  0.00000000E+00
+                       5.00000000E-01  3.33333333E-01  0.00000000E+00
+                      -3.33333333E-01  3.33333333E-01  0.00000000E+00
+                      -1.66666667E-01  3.33333333E-01  0.00000000E+00
+                       0.00000000E+00  5.00000000E-01  0.00000000E+00
+                       1.66666667E-01  5.00000000E-01  0.00000000E+00
+                       3.33333333E-01  5.00000000E-01  0.00000000E+00
+                       5.00000000E-01  5.00000000E-01  0.00000000E+00
+                       0.00000000E+00  0.00000000E+00  1.66666667E-01
+                       1.66666667E-01  0.00000000E+00  1.66666667E-01
+                       3.33333333E-01  0.00000000E+00  1.66666667E-01
+                       5.00000000E-01  0.00000000E+00  1.66666667E-01
+                      -3.33333333E-01  0.00000000E+00  1.66666667E-01
+                      -1.66666667E-01  0.00000000E+00  1.66666667E-01
+                       0.00000000E+00  1.66666667E-01  1.66666667E-01
+                       1.66666667E-01  1.66666667E-01  1.66666667E-01
+                       3.33333333E-01  1.66666667E-01  1.66666667E-01
+                       5.00000000E-01  1.66666667E-01  1.66666667E-01
+                      -3.33333333E-01  1.66666667E-01  1.66666667E-01
+                      -1.66666667E-01  1.66666667E-01  1.66666667E-01
+                       0.00000000E+00  3.33333333E-01  1.66666667E-01
+                       1.66666667E-01  3.33333333E-01  1.66666667E-01
+                       3.33333333E-01  3.33333333E-01  1.66666667E-01
+                       5.00000000E-01  3.33333333E-01  1.66666667E-01
+                      -3.33333333E-01  3.33333333E-01  1.66666667E-01
+                      -1.66666667E-01  3.33333333E-01  1.66666667E-01
+                       0.00000000E+00  5.00000000E-01  1.66666667E-01
+                       1.66666667E-01  5.00000000E-01  1.66666667E-01
+                       3.33333333E-01  5.00000000E-01  1.66666667E-01
+                       5.00000000E-01  5.00000000E-01  1.66666667E-01
+                      -3.33333333E-01  5.00000000E-01  1.66666667E-01
+                      -1.66666667E-01  5.00000000E-01  1.66666667E-01
+                       0.00000000E+00 -3.33333333E-01  1.66666667E-01
+                       1.66666667E-01 -3.33333333E-01  1.66666667E-01
+                       3.33333333E-01 -3.33333333E-01  1.66666667E-01
+                       5.00000000E-01 -3.33333333E-01  1.66666667E-01
+                      -3.33333333E-01 -3.33333333E-01  1.66666667E-01
+                      -1.66666667E-01 -3.33333333E-01  1.66666667E-01
+                       outvar_i_n : Printing only first  50 k-points.
+         kptrlatt        6    0    0      0    6    0      0    0    6
+          kptrlen      4.47717695E+01
+P           mkmem           7
+           natfix           5
+            natom           5
+            nband          26
+           ndtset           2
+            ngfft1         45      45      45
+            ngfft2         50      50      50
+             nkpt         112
+            nstep         100
+             nsym           1
+            ntime         100
+           ntypat           3
+              occ      2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  2.000000  2.000000  2.000000  2.000000  2.000000
+                       2.000000  0.000000
+          optcell1          0
+          optcell2          2
+           prtden           0
+            prtwf           0
+            rprim1     1.0000000000E+00  0.0000000000E+00  0.0000000000E+00
+                       0.0000000000E+00  1.0000000000E+00  0.0000000000E+00
+                       0.0000000000E+00  0.0000000000E+00  1.0000000000E+00
+            rprim2     9.9994967687E-01 -2.4421846812E-04  1.0029162103E-02
+                      -2.7030830153E-04  9.9999992861E-01  2.6403075762E-04
+                       9.9745200400E-03  2.3724714629E-04  9.9995022509E-01
+          spgroup           1
+           strten1    -7.8398201710E-04  1.3918823634E-04 -8.3318549354E-04
+                      -1.2665892438E-06 -2.4595557285E-04  1.1924430897E-06
+           strten2    -1.9026108569E-06  1.1523242862E-06 -7.0938763307E-07
+                       1.1885433778E-07 -1.4150311816E-06 -1.1646345524E-07
+           tolmxf      5.00000000E-04
+           tolvrs      1.00000000E-09
+            typat      1  2  3  3  3
+              wtk        0.00463    0.00926    0.00926    0.00463    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00463    0.00926
+                         0.00926    0.00463    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926    0.00926    0.00926    0.00926    0.00926
+                         0.00926    0.00926
+                       outvars : Printing only first  50 k-points.
+           xangst1     1.0370531501E-02  8.5954246069E-05 -1.0620000213E-02
+                       2.0802325261E+00  1.9752275879E+00  1.8659204128E+00
+                       1.7332761259E+00  1.9723519035E+00  2.0750306608E-01
+                       1.7332761259E+00 -1.6794509645E-03  2.2212230358E+00
+                      -2.0262872317E-01  1.9723519035E+00  2.2212230358E+00
+           xangst2     1.0794874591E-02  7.6350476256E-05 -1.1121071838E-02
+                       2.2070024409E+00  1.8769120574E+00  1.9956207738E+00
+                       1.8246076465E+00  1.8738524389E+00  2.3820948057E-01
+                       1.8463562780E+00 -1.4838285264E-03  2.3671919643E+00
+                      -1.9018539778E-01  1.8748549389E+00  2.3472664953E+00
+            xcart1     1.9597464389E-02  1.6242998503E-04 -2.0068891935E-02
+                       3.9310697671E+00  3.7326391912E+00  3.5260785659E+00
+                       3.2754171906E+00  3.7272049352E+00  3.9212396662E-01
+                       3.2754171906E+00 -3.1737023766E-03  4.1975032178E+00
+                      -3.8291279345E-01  3.7272049352E+00  4.1975032178E+00
+            xcart2     2.0399356617E-02  1.4428149024E-04 -2.1015780077E-02
+                       4.1706301880E+00  3.5468497640E+00  3.7711767275E+00
+                       3.4480087518E+00  3.5410679230E+00  4.5015068054E-01
+                       3.4891077091E+00 -2.8040295430E-03  4.4733445165E+00
+                      -3.5939831628E-01  3.5429623734E+00  4.4356908370E+00
+             xred      2.6263153699E-03  2.1767732689E-05 -2.6894927985E-03
+                       5.2681452785E-01  5.0022224729E-01  4.7254043426E-01
+                       4.3894854658E-01  4.9949398624E-01  5.2549716636E-02
+                       4.3894854658E-01 -4.2531743727E-04  5.6252007897E-01
+                      -5.1315299510E-02  4.9949398624E-01  5.6252007897E-01
+            znucl       47.00000   41.00000    8.00000
+
+================================================================================
+
+
+- Timing analysis has been suppressed with timopt=0
+
+
+
+================================================================================
+
+ Suggested references for the acknowledgment of ABINIT usage.
+
+ The users of ABINIT have little formal obligations with respect to the ABINIT group
+ (those specified in the GNU General Public License, http://www.gnu.org/copyleft/gpl.txt).
+ However, it is common practice in the scientific literature,
+ to acknowledge the efforts of people that have made the research possible.
+ In this spirit, please find below suggested citations of work written by ABINIT developers,
+ corresponding to implementations inside of ABINIT that you have used in the present run.
+ Note also that it will be of great value to readers of publications presenting these results,
+ to read papers enabling them to understand the theoretical formalism and details
+ of the ABINIT implementation.
+ For information on why they are suggested, see also https://docs.abinit.org/theory/acknowledgments.
+-
+- [1] Libxc: A library of exchange and correlation functionals for density functional theory.
+- M.A.L. Marques, M.J.T. Oliveira, T. Burnus, Computer Physics Communications 183, 2227 (2012).
+- Comment: to be cited when LibXC is used (negative value of ixc)
+- Strong suggestion to cite this paper.
+- DOI and bibtex: see https://docs.abinit.org/theory/bibliography/#marques2012
+-
+- [2] The Abinit project: Impact, environment and recent developments.
+- Computer Phys. Comm. 248, 107042 (2020).
+- X.Gonze, B. Amadon, G. Antonius, F.Arnardi, L.Baguet, J.-M.Beuken,
+- J.Bieder, F.Bottin, J.Bouchet, E.Bousquet, N.Brouwer, F.Bruneval,
+- G.Brunin, T.Cavignac, J.-B. Charraud, Wei Chen, M.Cote, S.Cottenier,
+- J.Denier, G.Geneste, Ph.Ghosez, M.Giantomassi, Y.Gillet, O.Gingras,
+- D.R.Hamann, G.Hautier, Xu He, N.Helbig, N.Holzwarth, Y.Jia, F.Jollet,
+- W.Lafargue-Dit-Hauret, K.Lejaeghere, M.A.L.Marques, A.Martin, C.Martins,
+- H.P.C. Miranda, F.Naccarato, K. Persson, G.Petretto, V.Planes, Y.Pouillon,
+- S.Prokhorenko, F.Ricci, G.-M.Rignanese, A.H.Romero, M.M.Schmitt, M.Torrent,
+- M.J.van Setten, B.Van Troeye, M.J.Verstraete, G.Zerah and J.W.Zwanzig
+- Comment: the fifth generic paper describing the ABINIT project.
+- Note that a version of this paper, that is not formatted for Computer Phys. Comm. 
+- is available at https://www.abinit.org/sites/default/files/ABINIT20.pdf .
+- The licence allows the authors to put it on the Web.
+- DOI and bibtex: see https://docs.abinit.org/theory/bibliography/#gonze2020
+-
+- [3] Optimized norm-conserving Vanderbilt pseudopotentials.
+- D.R. Hamann, Phys. Rev. B 88, 085117 (2013).
+- Comment: Some pseudopotential generated using the ONCVPSP code were used.
+- DOI and bibtex: see https://docs.abinit.org/theory/bibliography/#hamann2013
+-
+- [4] ABINIT: Overview, and focus on selected capabilities
+- J. Chem. Phys. 152, 124102 (2020).
+- A. Romero, D.C. Allan, B. Amadon, G. Antonius, T. Applencourt, L.Baguet,
+- J.Bieder, F.Bottin, J.Bouchet, E.Bousquet, F.Bruneval,
+- G.Brunin, D.Caliste, M.Cote,
+- J.Denier, C. Dreyer, Ph.Ghosez, M.Giantomassi, Y.Gillet, O.Gingras,
+- D.R.Hamann, G.Hautier, F.Jollet, G. Jomard,
+- A.Martin, 
+- H.P.C. Miranda, F.Naccarato, G.Petretto, N.A. Pike, V.Planes,
+- S.Prokhorenko, T. Rangel, F.Ricci, G.-M.Rignanese, M.Royo, M.Stengel, M.Torrent,
+- M.J.van Setten, B.Van Troeye, M.J.Verstraete, J.Wiktor, J.W.Zwanziger, and X.Gonze.
+- Comment: a global overview of ABINIT, with focus on selected capabilities .
+- Note that a version of this paper, that is not formatted for J. Chem. Phys 
+- is available at https://www.abinit.org/sites/default/files/ABINIT20_JPC.pdf .
+- The licence allows the authors to put it on the Web.
+- DOI and bibtex: see https://docs.abinit.org/theory/bibliography/#romero2020
+-
+- [5] Recent developments in the ABINIT software package.
+- Computer Phys. Comm. 205, 106 (2016).
+- X.Gonze, F.Jollet, F.Abreu Araujo, D.Adams, B.Amadon, T.Applencourt,
+- C.Audouze, J.-M.Beuken, J.Bieder, A.Bokhanchuk, E.Bousquet, F.Bruneval
+- D.Caliste, M.Cote, F.Dahm, F.Da Pieve, M.Delaveau, M.Di Gennaro,
+- B.Dorado, C.Espejo, G.Geneste, L.Genovese, A.Gerossier, M.Giantomassi,
+- Y.Gillet, D.R.Hamann, L.He, G.Jomard, J.Laflamme Janssen, S.Le Roux,
+- A.Levitt, A.Lherbier, F.Liu, I.Lukacevic, A.Martin, C.Martins,
+- M.J.T.Oliveira, S.Ponce, Y.Pouillon, T.Rangel, G.-M.Rignanese,
+- A.H.Romero, B.Rousseau, O.Rubel, A.A.Shukri, M.Stankovski, M.Torrent,
+- M.J.Van Setten, B.Van Troeye, M.J.Verstraete, D.Waroquier, J.Wiktor,
+- B.Xu, A.Zhou, J.W.Zwanziger.
+- Comment: the fourth generic paper describing the ABINIT project.
+- Note that a version of this paper, that is not formatted for Computer Phys. Comm. 
+- is available at https://www.abinit.org/sites/default/files/ABINIT16.pdf .
+- The licence allows the authors to put it on the Web.
+- DOI and bibtex: see https://docs.abinit.org/theory/bibliography/#gonze2016
+-
+- Proc.   0 individual time (sec): cpu=        814.2  wall=        815.8
+
+================================================================================
+
+ Calculation completed.
+.Delivered   0 WARNINGs and  16 COMMENTs to log file.
++Overall time at end (sec) : cpu=      13049.6  wall=      13052.0
