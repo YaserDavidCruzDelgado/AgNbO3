@@ -1,0 +1,32 @@
+AgNbO3 band-structure post-processing
+======================================
+Eigenvalues read from agnbo3_bandstructureo_DS2_EIG.nc.
+Input eigenvalues converted from hartree to eV.
+Occupied-band count supplied explicitly: 25 per spin channel.
+
+Number of spin channels: 1
+Number of k-points on path: 86
+Number of bands: 52
+Occupied bands per spin channel: [25]
+
+VBM: 6.80163637 eV (absolute eigenvalue)
+  band: 25; spin: 1; k-point index: 21
+  path position: M; reduced k: [0.5 0.5 0. ]
+CBM: 8.20269008 eV (absolute eigenvalue)
+  band: 26; spin: 1; k-point index: 11
+  path position: X; reduced k: [0.  0.5 0. ]
+Bandgap along sampled path: 1.40105371 eV (indirect)
+Minimum direct gap along sampled path: 1.57380706 eV at X
+
+Band-group threshold: 0.0500 eV between adjacent band manifolds.
+Groups are separated when min(E[n+1,k]) - max(E[n,k]) exceeds this threshold.
+Group widths are global max-minus-min energy ranges over all sampled k-points.
+
+IMPORTANT LIMITATIONS
+- The extrema are determined on the supplied high-symmetry k-path only.
+  This does not prove that these are the global extrema in the full Brillouin zone.
+- The direct/indirect label is therefore the classification on this sampled path.
+- No PDOS/orbital projections can be reconstructed from eigenvalues or DEN alone.
+  The listed files do not include the wavefunction/projection output needed for Ag 4d,
+  Nb 4d and O 2p contributions. Do not assign orbital characters from this script.
+- The number of occupied bands must be checked against the ABINIT input/output.
